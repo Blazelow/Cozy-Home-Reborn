@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "cozyhome:item/mirror_stand_quartz_item"
-  }
-}
