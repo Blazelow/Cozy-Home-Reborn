@@ -120,6 +120,15 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
             ItemStack storedItem = couchBlockEntity.getTheItem();
 
             if (stack.has(DataComponents.DYE)) {
+                if (couchBlockEntity.hasDyeableCushion()) {
+                    if (!couchBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                        player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
+                        return InteractionResult.SUCCESS;
+                    }
+                    stack.consume(1, player);
+                    world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+                    return InteractionResult.SUCCESS;
+                }
                 final int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
                 final int blockColor = ModColorHandler.getBlockColor(couchBlockEntity, -17170434);
                 final int newColor = ARGB.average(blockColor, itemColor);

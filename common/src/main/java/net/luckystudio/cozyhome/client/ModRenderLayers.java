@@ -57,7 +57,6 @@ public class ModRenderLayers {
 
     public static Block[] containsBlocks() {
         return new Block[]{
-                ModBlocks.QUARTZ_SINK_COUNTER,
                 ModBlocks.OAK_SINK_COUNTER,
                 ModBlocks.SPRUCE_SINK_COUNTER,
                 ModBlocks.BIRCH_SINK_COUNTER,
@@ -152,7 +151,6 @@ public class ModRenderLayers {
     public static Block[] dyedBlocks() {
         return new Block[]{
                 ModBlocks.TENT,
-                ModBlocks.QUARTZ_COUCH,
                 ModBlocks.OAK_FOOTSTOOL,
                 ModBlocks.SPRUCE_FOOTSTOOL,
                 ModBlocks.BIRCH_FOOTSTOOL,
@@ -196,8 +194,6 @@ public class ModRenderLayers {
     private static Item[] dyedItems() {
         return new Item[]{
                 ModBlocks.TENT.asItem(),
-                ModBlocks.QUARTZ_COUCH.asItem(),
-                ModBlocks.QUARTZ_SOFA.asItem(),
                 ModBlocks.OAK_FOOTSTOOL.asItem(),
                 ModBlocks.SPRUCE_FOOTSTOOL.asItem(),
                 ModBlocks.BIRCH_FOOTSTOOL.asItem(),

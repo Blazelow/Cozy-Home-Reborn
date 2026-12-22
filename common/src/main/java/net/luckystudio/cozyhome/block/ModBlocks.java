@@ -331,7 +331,6 @@ public class ModBlocks {
     public static final Block BAMBOO_MIRROR_STAND = registerBlock("bamboo_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
     public static final Block CRIMSON_MIRROR_STAND = registerBlock("crimson_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
     public static final Block WARPED_MIRROR_STAND = registerBlock("warped_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
-    public static final Block STUMP_CHAIR = registerBlock("stump_chair", () -> new StumpChairBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
 
     // FOOTSTOOLS
     public static final Block OAK_FOOTSTOOL = registerDyedBlock("oak_footstool", () -> new FootstoolBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
@@ -347,19 +346,6 @@ public class ModBlocks {
     public static final Block WARPED_FOOTSTOOL = registerDyedBlock("warped_footstool", () -> new FootstoolBlock(copyProps(Blocks.WARPED_PLANKS).noOcclusion().dynamicShape()));
 
     // QUARTZ SET
-    public static final Block QUARTZ_COUNTER = registerBlock("quartz_counter", () -> createCounterBlock(Blocks.QUARTZ_BLOCK, true, false));
-    public static final Block QUARTZ_STORAGE_COUNTER = registerBlock("quartz_storage_counter", () -> createStorageCounterBlock(Blocks.QUARTZ_BLOCK, true, false));
-    public static final Block QUARTZ_SINK_COUNTER = registerBlock("quartz_sink_counter", () -> createSinkCounterBlock(Blocks.QUARTZ_BLOCK));
-    public static final Block QUARTZ_CHAIR = registerBlock("quartz_chair", () -> createChair(ChairBlock.Type.QUARTZ, 0.8f, 4, SoundType.STONE, true, false));
-    public static final Block QUARTZ_BENCH = registerBlock("quartz_bench", () -> new BenchBlock(copyProps(Blocks.QUARTZ_BLOCK).requiresCorrectToolForDrops().noOcclusion().dynamicShape()));
-    public static final Block QUARTZ_WALL_CLOCK = registerBlock("quartz_wall_clock", () -> createWallClock(WallClockBlock.Type.QUARTZ, Blocks.QUARTZ_BLOCK));
-    public static final Block QUARTZ_GRANDFATHER_CLOCK = registerBlock("quartz_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.QUARTZ, SoundType.STONE));
-    public static final Block QUARTZ_SOFA = registerDyedBlock("quartz_sofa", () -> createSofa(SofaBlock.Type.QUARTZ, Blocks.QUARTZ_BLOCK));
-    public static final Block QUARTZ_COUCH = registerDyedBlock("quartz_couch", () -> createCouch(Blocks.QUARTZ_BLOCK));
-    public static final Block QUARTZ_DESK = registerBlock("quartz_desk", () -> createDesk(Blocks.QUARTZ_BLOCK));
-    public static final Block QUARTZ_DRAWER = registerBlock("quartz_drawer", () -> createDrawer(Blocks.QUARTZ_BLOCK));
-    public static final Block QUARTZ_WALL_MIRROR = registerBlock("quartz_wall_mirror", () -> new WallMirrorBlock(copyProps(Blocks.GLASS)));
-    public static final Block QUARTZ_MIRROR_STAND = registerBlock("quartz_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
 
 
 
@@ -555,17 +541,6 @@ public class ModBlocks {
             .lightLevel(ModBlockUtilities.createLightLevelFromContainsBlockState(15))));
 
     // Large Stumps
-    public static final Block OAK_LARGE_STUMP = registerBlock("oak_large_stump", () -> createLargeStump(SoundType.WOOD));
-    public static final Block SPRUCE_LARGE_STUMP = registerBlock("spruce_large_stump", () -> createLargeStump(SoundType.WOOD));
-    public static final Block BIRCH_LARGE_STUMP = registerBlock("birch_large_stump", () -> createLargeStump(SoundType.WOOD));
-    public static final Block JUNGLE_LARGE_STUMP = registerBlock("jungle_large_stump", () -> createLargeStump(SoundType.WOOD));
-    public static final Block ACACIA_LARGE_STUMP = registerBlock("acacia_large_stump", () -> createLargeStump(SoundType.WOOD));
-    public static final Block DARK_OAK_LARGE_STUMP = registerBlock("dark_oak_large_stump", () -> createLargeStump(SoundType.WOOD));
-    public static final Block MANGROVE_LARGE_STUMP = registerBlock("mangrove_large_stump", () -> createLargeStump(SoundType.WOOD));
-    public static final Block CHERRY_LARGE_STUMP = registerBlock("cherry_large_stump", () -> createLargeStump(SoundType.CHERRY_WOOD));
-    public static final Block BAMBOO_LARGE_STUMP = registerBlock("bamboo_large_stump", () -> createLargeStump(SoundType.BAMBOO_WOOD));
-    public static final Block CRIMSON_LARGE_STUMP = registerBlock("crimson_large_stump", () -> createLargeStump(SoundType.NETHER_WOOD));
-    public static final Block WARPED_LARGE_STUMP = registerBlock("warped_large_stump", () -> createLargeStump(SoundType.NETHER_WOOD));
 
     // CHIMNEYS
     public static final Block STONE_BRICK_CHIMNEY = registerBlock("stone_brick_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
