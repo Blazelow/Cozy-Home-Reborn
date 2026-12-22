@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:ominous_tool_rack"
+        "recipes": "cozyhome:ominous_tool_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.toolrack;
 
-import com.mojang.serialization.MapCodec;
+import net.minecraft.util.Prediction;
 import net.minecraft.ChatFormatting;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 import net.minecraft.core.BlockPos;
@@ -59,7 +59,6 @@ import java.util.function.Consumer;
 
 /** A wall mounted rack that displays one tool or weapon. */
 public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, ItemTooltipProvider {
-    public static final MapCodec<ToolRackBlock> CODEC = simpleCodec(ToolRackBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -91,11 +90,6 @@ public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedB
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable
@@ -218,7 +212,7 @@ public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedB
             // An empty hand takes one item back off the rack
             ItemStack give = held.copyWithCount(1);
             if (!player.getInventory().add(give)) {
-                player.drop(give, false);
+                player.drop(give, false, Prediction.SERVER_ONLY);
             }
             held.shrink(1);
             rack.setStack(held.isEmpty() ? ItemStack.EMPTY : held);

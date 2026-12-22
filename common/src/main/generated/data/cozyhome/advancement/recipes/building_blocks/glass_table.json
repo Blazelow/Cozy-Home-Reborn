@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:glass_table"
+        "recipes": "cozyhome:glass_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

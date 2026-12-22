@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:warped_grandfather_clock"
+        "recipes": "cozyhome:warped_grandfather_clock"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

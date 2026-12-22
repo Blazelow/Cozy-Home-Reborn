@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,8 +47,6 @@ import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
 import net.luckystudio.cozyhome.block.util.ModProperties;
@@ -57,9 +56,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 public class GrandfatherClockBlock extends BaseEntityBlock implements ItemTooltipProvider, SimpleWaterloggedBlock {
-    public static final MapCodec<GrandfatherClockBlock> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(GrandfatherClockType.CODEC.fieldOf("kind").forGetter(GrandfatherClockBlock::getGrandfatherClockType), propertiesCodec())
-                    .apply(instance, GrandfatherClockBlock::new));
 
     public static final EnumProperty<TripleTallBlock> TRIPLE_TALL_BLOCK = ModProperties.TRIPLE_TALL_BLOCK;
     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
@@ -87,11 +83,6 @@ public class GrandfatherClockBlock extends BaseEntityBlock implements ItemToolti
     protected RenderShape getRenderShape(BlockState state) {
         // The quartz clock has a normal block model for its body, the others are drawn completely by the block entity
         return this.type == Type.QUARTZ ? RenderShape.MODEL : RenderShape.INVISIBLE;
-    }
-
-    @Override
-    protected MapCodec<? extends GrandfatherClockBlock> codec() {
-        return CODEC;
     }
 
     public GrandfatherClockBlock(GrandfatherClockType grandfatherClockType, BlockBehaviour.Properties settings) {
@@ -285,7 +276,7 @@ public class GrandfatherClockBlock extends BaseEntityBlock implements ItemToolti
     }
 
     @Override
-    public void playerDestroy(Level world, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
+    public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
         super.playerDestroy(world, player, pos, Blocks.AIR.defaultBlockState(), blockEntity, tool);
     }
 

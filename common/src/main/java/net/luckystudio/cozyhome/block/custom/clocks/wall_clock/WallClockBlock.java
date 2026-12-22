@@ -41,8 +41,6 @@ import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
@@ -50,9 +48,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 public class WallClockBlock extends BaseEntityBlock implements ItemTooltipProvider, SimpleWaterloggedBlock{
-    public static final MapCodec<WallClockBlock> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(ClockType.CODEC.fieldOf("kind").forGetter(WallClockBlock::getClockType), propertiesCodec())
-                    .apply(instance, WallClockBlock::new));
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -68,11 +63,6 @@ public class WallClockBlock extends BaseEntityBlock implements ItemTooltipProvid
     protected RenderShape getRenderShape(BlockState state) {
         // The quartz clock has a normal block model for its body, the others are drawn completely by the block entity
         return this.type == Type.QUARTZ ? RenderShape.MODEL : RenderShape.INVISIBLE;
-    }
-
-    @Override
-    protected MapCodec<? extends WallClockBlock> codec() {
-        return CODEC;
     }
 
     public WallClockBlock(ClockType grandfatherClockType, BlockBehaviour.Properties settings) {

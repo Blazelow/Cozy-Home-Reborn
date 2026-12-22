@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:prismarine_sink"
+        "recipes": "cozyhome:prismarine_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

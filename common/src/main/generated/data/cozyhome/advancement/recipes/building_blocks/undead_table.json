@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:undead_table"
+        "recipes": "cozyhome:undead_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

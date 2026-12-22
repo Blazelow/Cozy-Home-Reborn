@@ -1,8 +1,0 @@
-{
-  "parent": "cozyhome:block/large_stump/template_large_stump",
-  "textures": {
-    "particle": "minecraft:block/jungle_log",
-    "side": "minecraft:block/jungle_log",
-    "top": "minecraft:block/jungle_log_top"
-  }
-}

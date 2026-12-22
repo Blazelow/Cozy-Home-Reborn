@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:endstone_bathtub"
+        "recipes": "cozyhome:endstone_bathtub"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

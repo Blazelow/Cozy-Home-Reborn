@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:cherry_storage_counter"
+        "recipes": "cozyhome:cherry_storage_counter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

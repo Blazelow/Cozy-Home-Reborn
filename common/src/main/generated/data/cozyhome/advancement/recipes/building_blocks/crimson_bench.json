@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:crimson_bench"
+        "recipes": "cozyhome:crimson_bench"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

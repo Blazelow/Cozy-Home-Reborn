@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:calcite_chimney"
+        "recipes": "cozyhome:calcite_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

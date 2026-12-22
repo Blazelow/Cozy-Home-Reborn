@@ -38,7 +38,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.entity.custom.SeatEntity;
 import net.luckystudio.cozyhome.block.util.ModProperties;
@@ -52,7 +51,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 public class TelescopeBlock extends BaseEntityBlock implements ItemTooltipProvider, SimpleWaterloggedBlock, SeatBlock {
-    public static final MapCodec<TelescopeBlock> CODEC = simpleCodec(TelescopeBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
@@ -144,11 +142,6 @@ public class TelescopeBlock extends BaseEntityBlock implements ItemTooltipProvid
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TelescopeBlockEntity(pos, state);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

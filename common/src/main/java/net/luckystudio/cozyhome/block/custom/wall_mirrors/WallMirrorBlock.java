@@ -24,7 +24,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.client.MirrorClientHooks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -34,7 +33,6 @@ import net.minecraft.world.InteractionResult;
 import net.luckystudio.cozyhome.block.util.enums.VerticalLinearConnectionBlock;
 import org.jetbrains.annotations.Nullable;
 public class WallMirrorBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock{
-    public static final MapCodec<WallMirrorBlock> CODEC = simpleCodec(WallMirrorBlock::new);
     public static final EnumProperty<VerticalLinearConnectionBlock> STACKABLE_BLOCK = ModProperties.VERTICAL_CONNECTION;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final VoxelShape WEST_SHAPE = Shapes.or(
@@ -45,11 +43,6 @@ public class WallMirrorBlock extends HorizontalDirectionalBlock implements Simpl
             Block.box(0, 0, 0, 2, 16, 16));
     public static final VoxelShape SOUTH_SHAPE = Shapes.or(
             Block.box(0, 0, 0, 16, 16, 2));
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
 
     public WallMirrorBlock(BlockBehaviour.Properties settings) {
         super(settings);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:blackstone_fountain_shaped"
+        "recipes": "cozyhome:blackstone_fountain_shaped"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:tuff_fountain_spout_shaped"
+        "recipes": "cozyhome:tuff_fountain_spout_shaped"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

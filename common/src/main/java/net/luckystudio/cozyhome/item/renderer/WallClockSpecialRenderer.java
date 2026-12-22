@@ -18,9 +18,9 @@ public class WallClockSpecialRenderer extends CozyItemModelRenderer {
     @Override
     protected void render(Arg arg, PoseStack matrices, SubmitNodeCollector collector, int light, int overlay, boolean hasFoil, int outlineColor) {
         matrices.translate(0.5, 1.5, 0.5);
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
+        matrices.rotate(Axis.XP.rotationDegrees(180));
         WallClockBlock.ClockType clockType = ((WallClockBlock) arg.block()).getClockType();
-        collector.submitModelPart(wallClock, matrices, RenderTypes.entityCutoutZOffset(WallClockBlockEntityRenderer.getClockTexture(clockType)), light, overlay, null, -1, null, outlineColor);
+        collector.submitModelPart(wallClock, matrices, RenderTypes.entityCutoutZOffset(WallClockBlockEntityRenderer.getClockTexture(clockType)), light, overlay, null, -1, outlineColor);
     }
 
     public record Unbaked() implements SpecialModelRenderer.Unbaked<Arg> {

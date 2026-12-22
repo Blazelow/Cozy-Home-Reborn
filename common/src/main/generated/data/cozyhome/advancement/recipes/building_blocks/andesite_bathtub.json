@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:andesite_bathtub"
+        "recipes": "cozyhome:andesite_bathtub"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

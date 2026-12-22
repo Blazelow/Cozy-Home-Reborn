@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:sandstone_sink"
+        "recipes": "cozyhome:sandstone_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

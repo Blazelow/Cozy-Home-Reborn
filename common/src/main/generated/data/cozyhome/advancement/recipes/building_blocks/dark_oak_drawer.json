@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:dark_oak_drawer"
+        "recipes": "cozyhome:dark_oak_drawer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

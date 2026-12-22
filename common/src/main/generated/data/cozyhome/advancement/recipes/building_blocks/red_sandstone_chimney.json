@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:red_sandstone_chimney"
+        "recipes": "cozyhome:red_sandstone_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:deepslate_bathtub"
+        "recipes": "cozyhome:deepslate_bathtub"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

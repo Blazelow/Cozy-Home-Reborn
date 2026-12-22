@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:birch_chair"
+        "recipes": "cozyhome:birch_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

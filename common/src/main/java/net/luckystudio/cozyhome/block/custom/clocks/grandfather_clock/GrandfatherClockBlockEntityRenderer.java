@@ -87,14 +87,20 @@ public class GrandfatherClockBlockEntityRenderer implements BlockEntityRenderer<
         if (!state.top) return;
         matrices.pushPose();
         matrices.translate(0.5, -0.5, 0.5);
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
-        matrices.mulPose(Axis.YP.rotationDegrees(state.rotationDegrees));
+        matrices.rotate(Axis.XP.rotationDegrees(180));
+        matrices.rotate(Axis.YP.rotationDegrees(state.rotationDegrees));
         if (state.handsOnly) {
             // The quartz body is the normal block model, so only the dial and the moving hands are drawn here
             matrices.translate(0.0D, -3.0D / 16.0D, -5.0D / 64.0D);
-            collector.submitModel(this.quartzDial, state, matrices, RenderTypes.entityCutoutZOffset(QUARTZ_DIAL_TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0, state.breakProgress);
+            collector.submitModel(this.quartzDial, state, matrices, RenderTypes.entityCutoutZOffset(QUARTZ_DIAL_TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0);
+            if (state.breakProgress != null) {
+                collector.order(1).submitCrumblingOverlay(this.quartzDial, state, matrices, RenderTypes.entityCutoutZOffset(QUARTZ_DIAL_TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+            }
         }
-        collector.submitModel(this.grandfather_clock, state, matrices, RenderTypes.entityCutoutZOffset(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0, state.breakProgress);
+        collector.submitModel(this.grandfather_clock, state, matrices, RenderTypes.entityCutoutZOffset(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(this.grandfather_clock, state, matrices, RenderTypes.entityCutoutZOffset(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
         matrices.popPose();
     }
 

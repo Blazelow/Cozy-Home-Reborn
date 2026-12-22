@@ -9,16 +9,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.interfaces.ConnectingBlock;
 public class LargeStumpBlock extends AbstractHorizontalConnectingBlock implements ConnectingBlock {
 
-    public static final MapCodec<LargeStumpBlock> CODEC = simpleCodec(LargeStumpBlock::new);
-
-    @Override
-    public MapCodec<LargeStumpBlock> codec() {
-        return CODEC;
-    }
 
     public static final VoxelShape TOP = Block.box(0, 10, 0, 16, 16, 16);
 

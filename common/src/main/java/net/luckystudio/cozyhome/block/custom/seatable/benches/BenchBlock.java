@@ -1,6 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.benches;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.HorizontalLinearConnectionBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.SeatBlock;
@@ -36,7 +35,6 @@ import org.jetbrains.annotations.Nullable;
 
 /** A bench with a back rest. Benches placed side by side (facing the same way) join up. */
 public class BenchBlock extends Block implements SeatBlock, SimpleWaterloggedBlock {
-    public static final MapCodec<BenchBlock> CODEC = simpleCodec(BenchBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<HorizontalLinearConnectionBlock> HORIZONTAL_CONNECTION = ModProperties.HORIZONTAL_CONNECTION;
     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
@@ -78,11 +76,6 @@ public class BenchBlock extends Block implements SeatBlock, SimpleWaterloggedBlo
                 .setValue(HORIZONTAL_CONNECTION, HorizontalLinearConnectionBlock.SINGLE)
                 .setValue(TRIGGERED, false)
                 .setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

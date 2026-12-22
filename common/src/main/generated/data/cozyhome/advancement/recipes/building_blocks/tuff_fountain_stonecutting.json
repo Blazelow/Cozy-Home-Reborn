@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:tuff_fountain_stonecutting"
+        "recipes": "cozyhome:tuff_fountain_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

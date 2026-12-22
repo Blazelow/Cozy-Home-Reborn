@@ -62,16 +62,16 @@ public class ToolRackBlockEntityRenderer implements BlockEntityRenderer<ItemRack
         switch (state.facing) {
             case NORTH -> {
                 poseStack.translate(0.5F, 0.5F, 0.5F + translation + 0.0625F);
-                poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+                poseStack.rotate(Axis.YP.rotationDegrees(180.0F));
             }
             case EAST -> {
                 poseStack.translate(translation, 0.5F, 0.5F);
-                poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.YP.rotationDegrees(90.0F));
             }
             case SOUTH -> poseStack.translate(0.5F, 0.5F, translation);
             case WEST -> {
                 poseStack.translate(0.5F + translation + 0.0625F, 0.5F, 0.5F);
-                poseStack.mulPose(Axis.YP.rotationDegrees(270.0F));
+                poseStack.rotate(Axis.YP.rotationDegrees(270.0F));
             }
             default -> {
             }
@@ -82,21 +82,21 @@ public class ToolRackBlockEntityRenderer implements BlockEntityRenderer<ItemRack
         Item item = stack.getItem();
         if (stack.is(ItemTags.SHOVELS) || stack.is(ItemTags.PICKAXES) || stack.is(ItemTags.AXES) || stack.is(ItemTags.HOES)) {
             poseStack.translate(-0.04625F, -0.0625F, 0); // These item textures aren't centered when rotated vertically so we adjust
-            poseStack.mulPose(Axis.ZP.rotationDegrees(45.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(45.0F));
         } else if (item instanceof BowItem) {
-            poseStack.mulPose(Axis.ZP.rotationDegrees(-45.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(-45.0F));
         } else if (item instanceof CrossbowItem) {
             poseStack.translate(0, -0.0625F, 0); // Move down to rest the hand guard on the rack arms
-            poseStack.mulPose(Axis.ZP.rotationDegrees(-45.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(-45.0F));
         } else if (stack.is(ItemTags.SWORDS) || stack.is(ItemTags.SPEARS)) {
             poseStack.translate(0, -0.0625F, 0);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(-135.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(-135.0F));
         } else if (item instanceof MaceItem) {
             poseStack.translate(0, 0.0625F, 0);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(45.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(45.0F));
         } else if (item instanceof SpyglassItem) {
             poseStack.translate(0, 0.125F, 0);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(90.0F));
         } else if (item instanceof InstrumentItem) {
             poseStack.translate(0, 0.5F, 0);
         } else if (item instanceof ShieldItem) {

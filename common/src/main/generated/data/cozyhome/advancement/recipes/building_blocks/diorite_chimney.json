@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:diorite_chimney"
+        "recipes": "cozyhome:diorite_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

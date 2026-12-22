@@ -41,7 +41,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.custom.horizontal_connecting_blocks.AbstractHorizontalConnectingBlock;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
@@ -49,7 +48,6 @@ import net.luckystudio.cozyhome.block.util.interfaces.AllSidesConnectingBlock;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
 import java.util.List;
 public class FountainBlock extends AbstractHorizontalConnectingBlock implements ItemTooltipProvider, AllSidesConnectingBlock {
-    public static final MapCodec<FountainBlock> CODEC = simpleCodec(FountainBlock::new);
     public static final EnumProperty<ContainsBlock> CONTAINS = ModProperties.CONTAINS;
 
     public static final VoxelShape TOP_PIECE = Block.box(0, 10, 0, 16, 16, 16);
@@ -63,11 +61,6 @@ public class FountainBlock extends AbstractHorizontalConnectingBlock implements 
         super(settings);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(CONTAINS, ContainsBlock.NONE));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:purpur_fountain_shaped"
+        "recipes": "cozyhome:purpur_fountain_shaped"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

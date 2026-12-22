@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mud_sink"
+        "recipes": "cozyhome:mud_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

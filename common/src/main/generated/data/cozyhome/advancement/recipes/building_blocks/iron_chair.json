@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:iron_chair"
+        "recipes": "cozyhome:iron_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

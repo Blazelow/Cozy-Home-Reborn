@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:granite_sink"
+        "recipes": "cozyhome:granite_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:andesite_fountain_spout_stonecutting"
+        "recipes": "cozyhome:andesite_fountain_spout_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

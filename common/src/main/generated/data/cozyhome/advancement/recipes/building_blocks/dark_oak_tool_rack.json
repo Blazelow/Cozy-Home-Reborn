@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:dark_oak_tool_rack"
+        "recipes": "cozyhome:dark_oak_tool_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

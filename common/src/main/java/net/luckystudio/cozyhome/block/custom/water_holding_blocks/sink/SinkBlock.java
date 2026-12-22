@@ -25,14 +25,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
 public class SinkBlock extends AbstractSinkBlock implements ItemTooltipProvider, SimpleWaterloggedBlock, WaterHoldingBlock {
-    public static final MapCodec<SinkBlock> CODEC = simpleCodec(SinkBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     // Integer properties
@@ -41,11 +39,6 @@ public class SinkBlock extends AbstractSinkBlock implements ItemTooltipProvider,
     public static final VoxelShape SHAPE = Shapes.or(
             Block.box(0, 14, 0, 16, 16, 16),
             Block.box(1, 8, 1, 15, 14, 15));
-
-    @Override
-    protected MapCodec<? extends SinkBlock> codec() {
-        return CODEC;
-    }
 
     public SinkBlock(BlockBehaviour.Properties settings) {
         super(settings);

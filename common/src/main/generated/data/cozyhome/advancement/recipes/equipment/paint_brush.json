@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:paint_brush"
+        "recipes": "cozyhome:paint_brush"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

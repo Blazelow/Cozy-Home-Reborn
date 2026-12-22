@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:birch_counter"
+        "recipes": "cozyhome:birch_counter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

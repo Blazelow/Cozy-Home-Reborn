@@ -1,6 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.tent;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 import net.luckystudio.cozyhome.util.ModColorHandler;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
@@ -38,7 +37,6 @@ import java.util.function.Consumer;
 
 /** A dyeable tent that can be opened and closed with an empty hand. */
 public class TentBlock extends BaseEntityBlock implements ItemTooltipProvider {
-    public static final MapCodec<TentBlock> CODEC = simpleCodec(TentBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final int DEFAULT_COLOR = -393218;
@@ -48,11 +46,6 @@ public class TentBlock extends BaseEntityBlock implements ItemTooltipProvider {
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(OPEN, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

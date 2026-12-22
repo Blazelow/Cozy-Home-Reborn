@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.sofas;
+import net.luckystudio.cozyhome.client.CrumblingParts;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelPart;
@@ -102,17 +103,20 @@ public class SofaBlockEntityRenderer implements BlockEntityRenderer<SofaBlockEnt
     public void submit(State state, PoseStack matrices, SubmitNodeCollector collector, CameraRenderState camera) {
         matrices.pushPose();
         matrices.translate(0.5, 1.5, 0.5);
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
-        matrices.mulPose(Axis.YP.rotationDegrees(state.rotationDegrees));
+        matrices.rotate(Axis.XP.rotationDegrees(180));
+        matrices.rotate(Axis.YP.rotationDegrees(state.rotationDegrees));
 
         // Render the frame (uncolored part)
-        collector.submitModelPart(this.sofa.getChild("frame"), matrices, RenderTypes.entityCutoutZOffset(state.sofaTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, -1, state.breakProgress, 0);
+        collector.submitModelPart(this.sofa.getChild("frame"), matrices, RenderTypes.entityCutoutZOffset(state.sofaTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, -1, 0);
+        CrumblingParts.submit(collector, this.sofa.getChild("frame"), matrices, RenderTypes.entityCutoutZOffset(state.sofaTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, state.breakProgress);
 
         // Render the dyeable part
-        collector.submitModelPart(this.sofa.getChild("dyeable"), matrices, RenderTypes.entityCutout(state.sofaTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.color, state.breakProgress, 0);
+        collector.submitModelPart(this.sofa.getChild("dyeable"), matrices, RenderTypes.entityCutout(state.sofaTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.color, 0);
+        CrumblingParts.submit(collector, this.sofa.getChild("dyeable"), matrices, RenderTypes.entityCutout(state.sofaTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, state.breakProgress);
 
         if (state.cushionTexture != null) {
-            collector.submitModelPart(cushion, matrices, RenderTypes.entityCutoutZOffset(state.cushionTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.cushionColor, state.breakProgress, 0);
+            collector.submitModelPart(cushion, matrices, RenderTypes.entityCutoutZOffset(state.cushionTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, null, state.cushionColor, 0);
+            CrumblingParts.submit(collector, cushion, matrices, RenderTypes.entityCutoutZOffset(state.cushionTexture), state.lightCoords, OverlayTexture.NO_OVERLAY, state.breakProgress);
         }
 
         matrices.popPose();

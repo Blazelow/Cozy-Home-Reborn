@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,8 +42,6 @@ import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.luckystudio.cozyhome.block.custom.AbstractSeatBlock;
 import net.luckystudio.cozyhome.block.util.ModProperties;
@@ -54,12 +53,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider, TuckableBlock, SimpleWaterloggedBlock {
-    public static final MapCodec<ChairBlock> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(
-                    ChairBlock.ChairType.CODEC.fieldOf("kind").forGetter(ChairBlock::getChairType),
-                    propertiesCodec() // Ensure this exists and works as expected
-            ).apply(instance, ChairBlock::new)
-    );
     public static final BooleanProperty TUCKED = ModProperties.TUCKED;
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
 
@@ -84,11 +77,6 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
                 .setValue(TUCKED, false)
                 .setValue(ROTATION, 0);
         this.type = chairType;
-    }
-
-    @Override
-    protected MapCodec<? extends AbstractSeatBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -139,6 +127,15 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
             // Get the item stack that is currently stored in the block
             ItemStack storedItem = chairBlockEntity.getTheItem();
             // Check if the item in hand is a valid tool or weapon.
+            if (stack.has(DataComponents.DYE) && chairBlockEntity.hasDyeableCushion()) {
+                if (!chairBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                    player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
+                    return InteractionResult.SUCCESS;
+                }
+                stack.consume(1, player);
+                world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+                return InteractionResult.SUCCESS;
+            }
             if (stack.getItem() instanceof CushionItem && !stack.isEmpty() && (storedItem.isEmpty())) {
                 // If the stack is not empty, and the rack is either empty or can accept the item (same type and enough space),
                 // proceed to insert the item into the block.

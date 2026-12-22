@@ -18,10 +18,10 @@ public class SofaSpecialRenderer extends CozyItemModelRenderer {
     @Override
     protected void render(Arg arg, PoseStack matrices, SubmitNodeCollector collector, int light, int overlay, boolean hasFoil, int outlineColor) {
         matrices.translate(0.5, 1.125, 0.5);
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
+        matrices.rotate(Axis.XP.rotationDegrees(180));
         matrices.scale(.85f, .85f, .85f);
         SofaBlock.SofaType sofaType = ((SofaBlock) arg.block()).getSofaType();
-        collector.submitModelPart(sofa, matrices, RenderTypes.entityCutoutZOffset(SofaBlockEntityRenderer.getSofaTexture(sofaType)), light, overlay, null, arg.color(), null, outlineColor);
+        collector.submitModelPart(sofa, matrices, RenderTypes.entityCutoutZOffset(SofaBlockEntityRenderer.getSofaTexture(sofaType)), light, overlay, null, arg.color(), outlineColor);
     }
 
     public record Unbaked() implements SpecialModelRenderer.Unbaked<Arg> {

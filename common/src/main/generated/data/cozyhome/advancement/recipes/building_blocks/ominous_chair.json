@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:ominous_chair"
+        "recipes": "cozyhome:ominous_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

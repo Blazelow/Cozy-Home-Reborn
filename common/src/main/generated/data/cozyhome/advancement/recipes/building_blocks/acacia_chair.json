@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:acacia_chair"
+        "recipes": "cozyhome:acacia_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

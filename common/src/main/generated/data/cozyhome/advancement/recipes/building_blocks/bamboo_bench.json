@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:bamboo_bench"
+        "recipes": "cozyhome:bamboo_bench"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

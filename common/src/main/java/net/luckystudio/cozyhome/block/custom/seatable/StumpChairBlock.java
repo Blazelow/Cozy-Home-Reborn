@@ -1,6 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.interfaces.SeatBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -26,7 +25,6 @@ import org.jetbrains.annotations.Nullable;
 
 /** A tree stump to sit on. */
 public class StumpChairBlock extends HorizontalDirectionalBlock implements SeatBlock {
-    public static final MapCodec<StumpChairBlock> CODEC = simpleCodec(StumpChairBlock::new);
     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 8, 14);
 
@@ -35,11 +33,6 @@ public class StumpChairBlock extends HorizontalDirectionalBlock implements SeatB
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, net.minecraft.core.Direction.NORTH)
                 .setValue(TRIGGERED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

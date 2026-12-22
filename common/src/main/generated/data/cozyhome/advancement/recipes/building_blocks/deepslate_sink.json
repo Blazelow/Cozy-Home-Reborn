@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:deepslate_sink"
+        "recipes": "cozyhome:deepslate_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

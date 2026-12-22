@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:jungle_grandfather_clock"
+        "recipes": "cozyhome:jungle_grandfather_clock"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

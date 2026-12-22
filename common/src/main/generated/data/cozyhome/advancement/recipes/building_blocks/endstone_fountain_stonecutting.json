@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:endstone_fountain_stonecutting"
+        "recipes": "cozyhome:endstone_fountain_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

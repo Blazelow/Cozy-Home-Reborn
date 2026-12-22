@@ -20,12 +20,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink.SinkCounterBlock;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.interfaces.ConnectingBlock;
 public class CounterBlock extends Block implements ConnectingBlock {
-    public static final MapCodec<CounterBlock> CODEC = simpleCodec(CounterBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
 
@@ -67,11 +65,6 @@ public class CounterBlock extends Block implements ConnectingBlock {
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(SHAPE, StairsShape.STRAIGHT));
-    }
-
-    @Override
-    public MapCodec<? extends CounterBlock> codec() {
-        return CODEC;
     }
 
     @Override

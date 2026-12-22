@@ -1,6 +1,15 @@
 package net.luckystudio.cozyhome.block.custom.chimneys;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -26,13 +35,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.VerticalWithExtraConnectionBlock;
 import org.jetbrains.annotations.Nullable;
 public class ChimneyBlock extends BaseEntityBlock {
-    public static final MapCodec<ChimneyBlock> CODEC = simpleCodec(ChimneyBlock::new);
     public static final EnumProperty<VerticalWithExtraConnectionBlock> STACKABLE_BLOCK = ModProperties.VERTICAL_WITH_EXTRA_CONNECTION;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
@@ -45,11 +52,6 @@ public class ChimneyBlock extends BaseEntityBlock {
     public static final VoxelShape BOTTOM = Shapes.or(
             Block.box(2,4,2,14,16,14),
             Block.box(0, 0, 0, 16, 4, 16));
-
-    @Override
-    public MapCodec<? extends ChimneyBlock> codec() {
-        return CODEC;
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -66,6 +68,24 @@ public class ChimneyBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(STACKABLE_BLOCK, LIT);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        // Lit with flint and steel or a fire charge and put out with a shovel, like a campfire
+        boolean lit = state.getValue(LIT);
+        boolean fireCharge = stack.is(Items.FIRE_CHARGE);
+        boolean ignites = !lit && (fireCharge || stack.is(Items.FLINT_AND_STEEL));
+        boolean extinguishes = lit && stack.is(ItemTags.SHOVELS);
+        if (!ignites && !extinguishes) return InteractionResult.TRY_WITH_EMPTY_HAND;
+
+        if (!world.isClientSide()) {
+            world.setBlock(pos, state.setValue(LIT, ignites), Block.UPDATE_ALL_IMMEDIATE);
+            world.playSound(null, pos, extinguishes ? SoundEvents.FIRE_EXTINGUISH : fireCharge ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (ignites && fireCharge) stack.consume(1, player);
+            else stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
+        }
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -115,22 +135,24 @@ public class ChimneyBlock extends BaseEntityBlock {
 
         VerticalWithExtraConnectionBlock LinearConnectionBlockType = getLinearConnectionBlockType(state, relativeHeadBlock, relativeTailBlock, horizontalSides);
 
-        return state.setValue(STACKABLE_BLOCK, LinearConnectionBlockType).setValue(LIT, isLIT(world, pos));
+        // Only what happens underneath changes the fire, so one lit or put out by hand stays that way
+        boolean lit = state.getValue(LIT);
+        if (direction == Direction.DOWN) {
+            if (isHeatSource(neighborState)) lit = neighborState.getValue(BlockStateProperties.LIT);
+            else if (neighborState.isAir()) lit = false;
+        }
+
+        return state.setValue(STACKABLE_BLOCK, LinearConnectionBlockType).setValue(LIT, lit);
     }
 
-    private boolean isLIT(LevelReader world, BlockPos pos) {
-        for (int i = 1; i < 2; i++) {
-            BlockPos blockPosBelow = pos.below(i);
-            BlockState blockStateBelow = world.getBlockState(blockPosBelow);
-            Block blockBelow = blockStateBelow.getBlock();
-            if (blockBelow == this) {
-                return blockStateBelow.getValue(LIT);
-            }
-            if (blockBelow instanceof AbstractFurnaceBlock || blockBelow instanceof CampfireBlock) {
-                return blockStateBelow.getValue(BlockStateProperties.LIT);
-            }
-        }
-        return false;
+    private static boolean isHeatSource(BlockState state) {
+        Block block = state.getBlock();
+        return block instanceof ChimneyBlock || block instanceof AbstractFurnaceBlock || block instanceof CampfireBlock;
+    }
+
+    private static boolean isLIT(LevelReader world, BlockPos pos) {
+        BlockState below = world.getBlockState(pos.below());
+        return isHeatSource(below) && below.getValue(BlockStateProperties.LIT);
     }
 
     private VerticalWithExtraConnectionBlock getLinearConnectionBlockType(BlockState state, BlockState relativeHeadBlock, BlockState relativeBlockTail , int sides) {
@@ -147,6 +169,6 @@ public class ChimneyBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-        return world.isClientSide() && state.getValue(LIT) && state.getValue(STACKABLE_BLOCK) == VerticalWithExtraConnectionBlock.HEAD ? createTickerHelper(type, ModBlockEntityTypes.CHIMNEY_BLOCK_ENTITY, ChimneyBlockEntity::clientTick) : null;
+        return world.isClientSide() && state.getValue(LIT) ? createTickerHelper(type, ModBlockEntityTypes.CHIMNEY_BLOCK_ENTITY, ChimneyBlockEntity::clientTick) : null;
     }
 }

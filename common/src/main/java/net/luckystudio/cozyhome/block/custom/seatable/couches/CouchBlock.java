@@ -43,7 +43,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.custom.AbstractSeatBlock;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.HorizontalLinearConnectionBlock;
@@ -56,7 +55,6 @@ import java.util.List;
 import java.util.Objects;
 import static net.luckystudio.cozyhome.block.util.ModProperties.setStairShapeNoFlip;
 public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider, ConnectingBlock {
-    public static final MapCodec<CouchBlock> CODEC = simpleCodec(CouchBlock::new);
 
     public static final EnumProperty<HorizontalLinearConnectionBlock> CONNECTION = ModProperties.HORIZONTAL_CONNECTION;
     public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
@@ -75,11 +73,6 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CouchBlockEntity(pos,state);
-    }
-
-    @Override
-    protected MapCodec<? extends AbstractSeatBlock> codec() {
-        return CODEC;
     }
 
     // This is the hit-box of the block, we are applying our VoxelShape to it.
@@ -120,6 +113,15 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
             ItemStack storedItem = couchBlockEntity.getTheItem();
 
             if (stack.has(DataComponents.DYE)) {
+                if (couchBlockEntity.hasDyeableCushion()) {
+                    if (!couchBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                        player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
+                        return InteractionResult.SUCCESS;
+                    }
+                    stack.consume(1, player);
+                    world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+                    return InteractionResult.SUCCESS;
+                }
                 final int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
                 final int blockColor = ModColorHandler.getBlockColor(couchBlockEntity, -17170434);
                 final int newColor = ARGB.average(blockColor, itemColor);

@@ -18,21 +18,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 public class SinkCounterBlock extends AbstractSinkBlock implements ItemTooltipProvider, WaterHoldingBlock {
-    public static final MapCodec<SinkCounterBlock> CODEC = simpleCodec(SinkCounterBlock::new);
 
     public static final VoxelShape COUNTER_TOP = Shapes.box(0, 12, 0, 16, 16, 16);
-
-    @Override
-    protected MapCodec<? extends SinkCounterBlock> codec() {
-        return CODEC;
-    }
 
     public SinkCounterBlock(BlockBehaviour.Properties settings) {
         super(settings);

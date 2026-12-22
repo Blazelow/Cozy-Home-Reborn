@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -15,10 +14,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import org.jetbrains.annotations.Nullable;
 public class IronLampBlock extends AbstractLampBlock {
-    public static final MapCodec<IronLampBlock> CODEC = simpleCodec(IronLampBlock::new);
     public static final VoxelShape SINGLE_SHAPE = Shapes.or(
             Block.box(5, 0, 5, 11, 14, 11),
             Block.box(3, 2, 3, 13, 12, 13));
@@ -26,11 +23,6 @@ public class IronLampBlock extends AbstractLampBlock {
     public static final VoxelShape BOTTOM_SHAPE = Shapes.or(MIDDLE_SHAPE, Block.box(4, 0, 4, 12, 4, 12));
     public IronLampBlock(BlockBehaviour.Properties settings) {
         super(settings);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

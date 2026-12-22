@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:birch_footstool"
+        "recipes": "cozyhome:birch_footstool"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

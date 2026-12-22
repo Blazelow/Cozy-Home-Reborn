@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:spruce_chair"
+        "recipes": "cozyhome:spruce_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

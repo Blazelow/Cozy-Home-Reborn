@@ -1,4 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.seatable;
+import net.minecraft.util.ARGB;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.luckystudio.cozyhome.item.custom.DyeableCushionItem;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
@@ -158,5 +162,19 @@ public class SeatWithCushionBlockEntity extends BlockEntity implements Randomiza
     @Override
     public boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player);
+    }
+
+    public boolean hasDyeableCushion() {
+        return this.getTheItem().getItem() instanceof DyeableCushionItem;
+    }
+
+    public boolean dyeCushion(int dyeColor) {
+        ItemStack cushion = this.getTheItem();
+        int current = DyedItemColor.getOrDefault(cushion, -393218);
+        int mixed = ARGB.average(current, dyeColor);
+        if (current == mixed) return false;
+        cushion.set(DataComponents.DYED_COLOR, new DyedItemColor(mixed));
+        this.setChanged();
+        return true;
     }
 }

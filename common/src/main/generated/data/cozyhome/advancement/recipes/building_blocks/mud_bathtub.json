@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mud_bathtub"
+        "recipes": "cozyhome:mud_bathtub"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -31,7 +31,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.ModBlocks;
 import net.luckystudio.cozyhome.block.util.ModBlockUtilities;
 import net.luckystudio.cozyhome.block.util.ModProperties;
@@ -39,7 +38,6 @@ import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.luckystudio.cozyhome.util.ModSoundEvents;
 import java.util.List;
 public class FountainSpoutBlock extends FaceAttachedHorizontalDirectionalBlock implements ItemTooltipProvider  {
-    public static final MapCodec<FountainSpoutBlock> CODEC = simpleCodec(FountainSpoutBlock::new);
     public static final EnumProperty<ContainsBlock> CONTAINS = ModProperties.CONTAINS;
     public static final BooleanProperty HAS_UNDER = ModProperties.HAS_UNDER;
 
@@ -63,11 +61,6 @@ public class FountainSpoutBlock extends FaceAttachedHorizontalDirectionalBlock i
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CONTAINS,FACE,FACING, HAS_UNDER);
         super.createBlockStateDefinition(builder);
-    }
-
-    @Override
-    protected MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {

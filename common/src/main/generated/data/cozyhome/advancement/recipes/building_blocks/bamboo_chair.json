@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:bamboo_chair"
+        "recipes": "cozyhome:bamboo_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

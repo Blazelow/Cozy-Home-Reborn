@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:prismarine_chimney"
+        "recipes": "cozyhome:prismarine_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

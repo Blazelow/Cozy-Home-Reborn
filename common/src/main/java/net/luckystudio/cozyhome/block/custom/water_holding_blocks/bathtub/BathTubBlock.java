@@ -58,7 +58,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
@@ -70,7 +69,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 // Copied from BedBlock
 public class BathTubBlock extends BaseEntityBlock implements ItemTooltipProvider, SimpleWaterloggedBlock, SeatBlock, WaterHoldingBlock {
-    public static final MapCodec<BathTubBlock> CODEC = simpleCodec(BathTubBlock::new);
 
     // Boolean properties
     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
@@ -104,11 +102,6 @@ public class BathTubBlock extends BaseEntityBlock implements ItemTooltipProvider
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BathTubBlockEntity(pos, state);
-    }
-
-    @Override
-    protected MapCodec<BathTubBlock> codec() {
-        return CODEC;
     }
 
     @Override

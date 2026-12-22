@@ -34,17 +34,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.AdvancedHorizontalLinearConnectionBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.ConnectingBlock;
 import org.jetbrains.annotations.Nullable;
 public class DrawerBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, ConnectingBlock {
-    public static final MapCodec<DrawerBlock> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(BlockState.CODEC.fieldOf("base_state").forGetter(block -> block.baseBlockState), propertiesCodec())
-                    .apply(instance, DrawerBlock::new)
-    );
 
     public static final EnumProperty<AdvancedHorizontalLinearConnectionBlock> HORIZONTAL_CONNECTION = ModProperties.ADVANCED_HORIZONTAL_CONNECTION;
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
@@ -120,11 +114,6 @@ public class DrawerBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
                 .setValue(FACING, Direction.NORTH)
                 .setValue(OPEN, Boolean.FALSE));
         this.baseBlockState = baseBlockState;
-    }
-
-    @Override
-    public MapCodec<? extends DrawerBlock> codec() {
-        return CODEC;
     }
 
     @Override

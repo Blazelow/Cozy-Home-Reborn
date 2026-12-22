@@ -24,7 +24,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.custom.seatable.chairs.ChairBlockEntity;
 import net.luckystudio.cozyhome.block.util.interfaces.SeatBlock;
 import org.jetbrains.annotations.Nullable;
@@ -40,9 +39,6 @@ public abstract class AbstractSeatBlock extends BaseEntityBlock implements SeatB
         super(settings);
         this.registerDefaultState(this.defaultBlockState().setValue(TRIGGERED, false).setValue(WATERLOGGED, false));
     }
-
-    @Override
-    protected abstract MapCodec<? extends BaseEntityBlock> codec();
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

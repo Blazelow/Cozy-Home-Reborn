@@ -74,13 +74,16 @@ public class WallClockBlockEntityRenderer implements BlockEntityRenderer<WallClo
     public void submit(WallClockRenderState state, PoseStack matrices, SubmitNodeCollector collector, CameraRenderState camera) {
         matrices.pushPose();
         matrices.translate(0.5, 1.5, 0.5);
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
-        matrices.mulPose(Axis.YP.rotationDegrees(state.rotationDegrees));
+        matrices.rotate(Axis.XP.rotationDegrees(180));
+        matrices.rotate(Axis.YP.rotationDegrees(state.rotationDegrees));
         if (state.handsOnly) {
             // The quartz body is the normal block model, so only the moving hands are drawn here
             matrices.translate(0.0D, 0.0D, -1.0D / 64.0D);
         }
-        collector.submitModel(this.wall_clock, state, matrices, RenderTypes.entityCutoutZOffset(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0, state.breakProgress);
+        collector.submitModel(this.wall_clock, state, matrices, RenderTypes.entityCutoutZOffset(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(this.wall_clock, state, matrices, RenderTypes.entityCutoutZOffset(state.texture), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
         matrices.popPose();
     }
 

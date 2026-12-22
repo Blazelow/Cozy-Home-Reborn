@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mangrove_lamp"
+        "recipes": "cozyhome:mangrove_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,13 +23,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.HorizontalLinearConnectionBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.ConnectingBlock;
 import org.jetbrains.annotations.Nullable;
 public class DeskBlock extends Block implements SimpleWaterloggedBlock, ConnectingBlock {
-    public static final MapCodec<DeskBlock> CODEC = simpleCodec(DeskBlock::new);
 
     public static final EnumProperty<HorizontalLinearConnectionBlock> HORIZONTAL_CONNECTION = ModProperties.HORIZONTAL_CONNECTION;
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

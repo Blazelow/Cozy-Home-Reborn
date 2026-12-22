@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:tuff_chimney"
+        "recipes": "cozyhome:tuff_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

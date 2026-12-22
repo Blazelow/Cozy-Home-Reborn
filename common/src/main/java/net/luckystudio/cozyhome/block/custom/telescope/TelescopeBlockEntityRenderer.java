@@ -47,10 +47,13 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
         // Move the model to the center top of the block
         matrices.translate(0.5, 2.5, 0.5);
         // Flip the model upright (rotate 180 degrees around the X axis)
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
-        matrices.mulPose(Axis.YP.rotationDegrees(state.facingDegrees));
+        matrices.rotate(Axis.XP.rotationDegrees(180));
+        matrices.rotate(Axis.YP.rotationDegrees(state.facingDegrees));
 
-        collector.submitModel(this.model, state, matrices, RenderTypes.entityCutout(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0, state.breakProgress);
+        collector.submitModel(this.model, state, matrices, RenderTypes.entityCutout(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0);
+        if (state.breakProgress != null) {
+            collector.order(1).submitCrumblingOverlay(this.model, state, matrices, RenderTypes.entityCutout(TEXTURE), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
 
         matrices.popPose();  // Restore the matrix stack
     }

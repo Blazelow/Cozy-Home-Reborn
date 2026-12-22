@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:jungle_sofa"
+        "recipes": "cozyhome:jungle_sofa"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

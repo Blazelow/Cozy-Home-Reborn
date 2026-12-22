@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:iron_table"
+        "recipes": "cozyhome:iron_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:deepslate_chimney"
+        "recipes": "cozyhome:deepslate_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

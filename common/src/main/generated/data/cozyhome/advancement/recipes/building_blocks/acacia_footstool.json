@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:acacia_footstool"
+        "recipes": "cozyhome:acacia_footstool"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

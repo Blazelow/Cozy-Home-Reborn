@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mossy_stone_brick_bathtub"
+        "recipes": "cozyhome:mossy_stone_brick_bathtub"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

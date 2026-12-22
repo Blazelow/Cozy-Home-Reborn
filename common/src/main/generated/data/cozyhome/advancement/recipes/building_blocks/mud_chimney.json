@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mud_chimney"
+        "recipes": "cozyhome:mud_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

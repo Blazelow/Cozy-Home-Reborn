@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mangrove_mirror_stand"
+        "recipes": "cozyhome:mangrove_mirror_stand"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

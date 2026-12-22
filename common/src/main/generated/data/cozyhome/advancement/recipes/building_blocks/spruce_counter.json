@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:spruce_counter"
+        "recipes": "cozyhome:spruce_counter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

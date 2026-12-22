@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:oak_lamp"
+        "recipes": "cozyhome:oak_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

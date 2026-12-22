@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:warped_wall_clock"
+        "recipes": "cozyhome:warped_wall_clock"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

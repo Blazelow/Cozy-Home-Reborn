@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:cushion"
+        "recipes": "cozyhome:cushion"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

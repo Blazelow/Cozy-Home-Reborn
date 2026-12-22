@@ -18,10 +18,10 @@ public class ChairSpecialRenderer extends CozyItemModelRenderer {
     @Override
     protected void render(Arg arg, PoseStack matrices, SubmitNodeCollector collector, int light, int overlay, boolean hasFoil, int outlineColor) {
         matrices.translate(0.5, 1.125, 0.5);
-        matrices.mulPose(Axis.XP.rotationDegrees(180));
+        matrices.rotate(Axis.XP.rotationDegrees(180));
         matrices.scale(.85f, .85f, .85f);
         ChairBlock.ChairType chairType = ((ChairBlock) arg.block()).getChairType();
-        collector.submitModelPart(chair, matrices, RenderTypes.entityCutoutZOffset(ChairBlockEntityRenderer.getChairTexture(chairType, arg.block().defaultBlockState())), light, overlay, null, -1, null, outlineColor);
+        collector.submitModelPart(chair, matrices, RenderTypes.entityCutoutZOffset(ChairBlockEntityRenderer.getChairTexture(chairType, arg.block().defaultBlockState())), light, overlay, null, -1, outlineColor);
     }
 
     public record Unbaked() implements SpecialModelRenderer.Unbaked<Arg> {

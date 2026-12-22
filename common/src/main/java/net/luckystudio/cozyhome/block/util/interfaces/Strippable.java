@@ -8,7 +8,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -39,11 +39,11 @@ public interface Strippable {
         Block strippedBlock = getStrippedVersion(state);
         if (strippedBlock != Blocks.AIR) {
             ItemStack itemStack = player.getItemInHand(hand);
-            if (itemStack.getItem() instanceof AxeItem) {
+            if (itemStack.is(ItemTags.AXES)) {
                 if (!world.isClientSide()) {
                     // Set the block state to the stripped block while keeping the original state
                     world.setBlock(pos, strippedBlock.withPropertiesOf(state), 11);  // 11 is for notifying neighbors and updating the world
-                    world.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1, 1);
+                    world.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1, 1);
                     // Damage the axe
                     itemStack.hurtAndBreak(1, player, hand.asEquipmentSlot());  // Axe durability damage
                 }

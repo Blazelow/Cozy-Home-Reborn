@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:oak_sink_counter"
+        "recipes": "cozyhome:oak_sink_counter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

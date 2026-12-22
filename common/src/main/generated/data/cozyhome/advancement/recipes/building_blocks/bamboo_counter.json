@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:bamboo_counter"
+        "recipes": "cozyhome:bamboo_counter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

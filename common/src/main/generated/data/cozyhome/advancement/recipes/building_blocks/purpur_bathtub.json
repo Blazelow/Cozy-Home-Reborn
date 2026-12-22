@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:purpur_bathtub"
+        "recipes": "cozyhome:purpur_bathtub"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

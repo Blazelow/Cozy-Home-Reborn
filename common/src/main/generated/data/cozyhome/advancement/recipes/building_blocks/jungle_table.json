@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:jungle_table"
+        "recipes": "cozyhome:jungle_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

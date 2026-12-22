@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:dark_oak_counter"
+        "recipes": "cozyhome:dark_oak_counter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

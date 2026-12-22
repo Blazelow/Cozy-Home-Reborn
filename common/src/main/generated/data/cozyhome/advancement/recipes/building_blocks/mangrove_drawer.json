@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mangrove_drawer"
+        "recipes": "cozyhome:mangrove_drawer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

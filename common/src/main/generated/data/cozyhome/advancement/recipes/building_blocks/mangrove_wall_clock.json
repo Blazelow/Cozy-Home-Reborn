@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mangrove_wall_clock"
+        "recipes": "cozyhome:mangrove_wall_clock"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

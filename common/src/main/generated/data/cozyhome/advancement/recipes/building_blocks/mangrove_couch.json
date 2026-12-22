@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:mangrove_couch"
+        "recipes": "cozyhome:mangrove_couch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -8,14 +8,11 @@ import net.minecraft.world.level.block.FireBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.platform.Platform;
 import net.luckystudio.cozyhome.util.ModFlammableBlocks;
-import net.luckystudio.cozyhome.util.ModFuels;
 
 @Mod(CozyHome.MOD_ID)
 public class CozyHomeNeoForge {
@@ -25,8 +22,6 @@ public class CozyHomeNeoForge {
 
         modEventBus.addListener(CozyHomeNeoForge::onRegister);
         modEventBus.addListener(CozyHomeNeoForge::onCommonSetup);
-
-        NeoForge.EVENT_BUS.addListener(CozyHomeNeoForge::onFurnaceFuel);
     }
 
     /**
@@ -55,10 +50,5 @@ public class CozyHomeNeoForge {
                 CozyHome.LOGGER.error("Could not register flammable blocks", e);
             }
         });
-    }
-
-    private static void onFurnaceFuel(FurnaceFuelBurnTimeEvent event) {
-        int burnTime = ModFuels.getBurnTime(event.getItemStack().getItem());
-        if (burnTime > 0) event.setBurnTime(burnTime);
     }
 }

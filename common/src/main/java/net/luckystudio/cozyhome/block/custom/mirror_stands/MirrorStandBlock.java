@@ -1,6 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.mirror_stands;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.client.MirrorClientHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
@@ -22,7 +21,6 @@ import org.jetbrains.annotations.Nullable;
 
 /** A standing mirror. Right-click it with an empty hand to see yourself in full. */
 public class MirrorStandBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<MirrorStandBlock> CODEC = simpleCodec(MirrorStandBlock::new);
 
     private static final VoxelShape NORTH_SHAPE = Block.box(0, 0, 2, 16, 16, 15);
     private static final VoxelShape SOUTH_SHAPE = Block.box(0, 0, 1, 16, 16, 14);
@@ -32,11 +30,6 @@ public class MirrorStandBlock extends HorizontalDirectionalBlock {
     public MirrorStandBlock(BlockBehaviour.Properties settings) {
         super(settings);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

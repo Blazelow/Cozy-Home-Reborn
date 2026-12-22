@@ -1,7 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.lamps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -9,9 +8,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 public class GenericLampBlock extends AbstractLampBlock {
-    public static final MapCodec<GenericLampBlock> CODEC = simpleCodec(GenericLampBlock::new);
     public static final VoxelShape TOP_PIECE = Block.box(3, 4, 3, 13, 14, 13);
     public static final VoxelShape BOTTOM_PIECE = Block.box(4, 0, 4, 12, 2, 12);
 
@@ -22,11 +19,6 @@ public class GenericLampBlock extends AbstractLampBlock {
 
     public GenericLampBlock(BlockBehaviour.Properties settings) {
         super(settings);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

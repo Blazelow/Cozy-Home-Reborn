@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:bamboo_desk"
+        "recipes": "cozyhome:bamboo_desk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

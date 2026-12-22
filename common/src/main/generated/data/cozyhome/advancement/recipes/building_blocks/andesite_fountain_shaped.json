@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:andesite_fountain_shaped"
+        "recipes": "cozyhome:andesite_fountain_shaped"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

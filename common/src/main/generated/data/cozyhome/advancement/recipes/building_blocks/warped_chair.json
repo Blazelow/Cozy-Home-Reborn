@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:warped_chair"
+        "recipes": "cozyhome:warped_chair"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:calcite_sink"
+        "recipes": "cozyhome:calcite_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

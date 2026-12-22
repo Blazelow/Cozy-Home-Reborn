@@ -1,6 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.footstool;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.interfaces.SeatBlock;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 import net.luckystudio.cozyhome.util.ModColorHandler;
@@ -42,7 +41,6 @@ import java.util.function.Consumer;
 
 /** A low cushioned footstool. Click to sit, use a dye to colour the cushion. */
 public class FootstoolBlock extends BaseEntityBlock implements SeatBlock, ItemTooltipProvider {
-    public static final MapCodec<FootstoolBlock> CODEC = simpleCodec(FootstoolBlock::new);
     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
     public static final int DEFAULT_COLOR = -393218;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 8, 16);
@@ -52,11 +50,6 @@ public class FootstoolBlock extends BaseEntityBlock implements SeatBlock, ItemTo
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH)
                 .setValue(TRIGGERED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

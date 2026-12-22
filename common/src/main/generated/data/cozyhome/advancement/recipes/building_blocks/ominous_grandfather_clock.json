@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:ominous_grandfather_clock"
+        "recipes": "cozyhome:ominous_grandfather_clock"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

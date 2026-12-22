@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:tuff_sink"
+        "recipes": "cozyhome:tuff_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

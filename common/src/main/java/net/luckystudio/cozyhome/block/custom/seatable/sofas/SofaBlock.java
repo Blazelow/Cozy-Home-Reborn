@@ -1,4 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.seatable.sofas;
+import net.minecraft.world.phys.shapes.Shapes;
+import java.util.stream.IntStream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
@@ -40,8 +42,6 @@ import java.util.function.Consumer;
 import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.luckystudio.cozyhome.block.custom.AbstractSeatBlock;
 import net.luckystudio.cozyhome.block.util.ModProperties;
@@ -52,16 +52,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.Map;
 public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider  {
-    public static final MapCodec<SofaBlock> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(
-                    SofaBlock.SofaType.CODEC.fieldOf("kind").forGetter(SofaBlock::getSofaType),
-                    propertiesCodec() // Ensure this exists and works as expected
-            ).apply(instance, SofaBlock::new)
-    );
 
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
 
     private static final VoxelShape BASE_SHAPE = SofaBlock.box(0, 2, 0, 16, 8, 16);
+    private static final VoxelShape[] SHAPES = IntStream.range(0, 16).mapToObj(SofaBlock::createShape).toArray(VoxelShape[]::new);
     private final SofaBlock.SofaType type;
 
     public SofaBlock(SofaBlock.SofaType SofaType, BlockBehaviour.Properties settings) {
@@ -73,11 +68,6 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new SofaBlockEntity(pos,state);
-    }
-
-    @Override
-    protected MapCodec<? extends AbstractSeatBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -94,10 +84,32 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
                 .setValue(ROTATION, RotationSegment.convertToSegment(ctx.getRotation() + rotationOffset));
     }
 
+    private static VoxelShape createShape(int rotation) {
+        double angle = Math.toRadians(rotation * 22.5);
+        double backX = -Math.sin(angle);
+        double backZ = Math.cos(angle);
+        VoxelShape shape = BASE_SHAPE;
+        for (int x = 0; x < 16; x += 2) {
+            for (int z = 0; z < 16; z += 2) {
+                double offsetX = x - 7;
+                double offsetZ = z - 7;
+                double depth = offsetX * backX + offsetZ * backZ;
+                double side = Math.abs(offsetX * backZ - offsetZ * backX);
+                if (side > 8) continue;
+                if (depth >= 4) {
+                    shape = Shapes.or(shape, box(x, 8, z, x + 2, 32, z + 2));
+                } else if (side >= 5) {
+                    shape = Shapes.or(shape, box(x, 8, z, x + 2, 14, z + 2));
+                }
+            }
+        }
+        return shape.optimize();
+    }
+
     // This is the hit-box of the block, we are applying our VoxelShape to it.
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return BASE_SHAPE;
+        return SHAPES[state.getValue(ROTATION)];
     }
 
     @Override
@@ -105,6 +117,15 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
         // Check if the block at the given position has an ItemRackBlockEntity associated with it.
         if (world.getBlockEntity(pos) instanceof SofaBlockEntity sofaBlockEntity) {
             if (stack.has(DataComponents.DYE)) {
+                if (sofaBlockEntity.hasDyeableCushion()) {
+                    if (!sofaBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                        player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
+                        return InteractionResult.SUCCESS;
+                    }
+                    stack.consume(1, player);
+                    world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+                    return InteractionResult.SUCCESS;
+                }
                 final int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
                 final int blockColor = ModColorHandler.getBlockColor(sofaBlockEntity, -17170434);
                 final int newColor = ARGB.average(blockColor, itemColor);

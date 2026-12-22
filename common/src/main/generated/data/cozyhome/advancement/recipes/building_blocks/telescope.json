@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:telescope"
+        "recipes": "cozyhome:telescope"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

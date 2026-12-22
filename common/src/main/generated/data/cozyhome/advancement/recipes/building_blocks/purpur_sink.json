@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:purpur_sink"
+        "recipes": "cozyhome:purpur_sink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

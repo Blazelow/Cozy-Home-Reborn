@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:spruce_couch"
+        "recipes": "cozyhome:spruce_couch"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

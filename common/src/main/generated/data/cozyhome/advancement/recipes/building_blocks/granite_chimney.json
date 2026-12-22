@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:granite_chimney"
+        "recipes": "cozyhome:granite_chimney"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

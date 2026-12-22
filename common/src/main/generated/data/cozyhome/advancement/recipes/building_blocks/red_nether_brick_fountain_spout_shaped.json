@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:red_nether_brick_fountain_spout_shaped"
+        "recipes": "cozyhome:red_nether_brick_fountain_spout_shaped"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:acacia_drawer"
+        "recipes": "cozyhome:acacia_drawer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -31,12 +31,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
 public class StorageCounterBlock extends BaseEntityBlock implements EntityBlock {
-    public static final MapCodec<StorageCounterBlock> CODEC = simpleCodec(StorageCounterBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
@@ -48,11 +46,6 @@ public class StorageCounterBlock extends BaseEntityBlock implements EntityBlock 
     public static final VoxelShape EAST_STRAIGHT = Shapes.or(COUNTER_TOP, Block.box(2, 0, 0, 16, 12, 16));
     public static final VoxelShape SOUTH_STRAIGHT = Shapes.or(COUNTER_TOP, Block.box(0, 0, 2, 16, 12, 16));
     public static final VoxelShape WEST_STRAIGHT = Shapes.or(COUNTER_TOP, Block.box(0, 0, 0, 14, 12, 16));
-
-    @Override
-    public MapCodec<? extends StorageCounterBlock> codec() {
-        return CODEC;
-    }
 
     public StorageCounterBlock(BlockBehaviour.Properties settings) {
         super(settings);

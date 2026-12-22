@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:deepslate_fountain_spout_shaped"
+        "recipes": "cozyhome:deepslate_fountain_spout_shaped"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

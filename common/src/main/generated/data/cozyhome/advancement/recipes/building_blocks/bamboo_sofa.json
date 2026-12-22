@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:bamboo_sofa"
+        "recipes": "cozyhome:bamboo_sofa"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

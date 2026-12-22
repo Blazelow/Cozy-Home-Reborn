@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,11 +16,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.enums.VerticalLinearConnectionBlock;
 import org.jetbrains.annotations.Nullable;
 public class OminousLampBlock extends AbstractLampBlock {
-    public static final MapCodec<OminousLampBlock> CODEC = simpleCodec(OminousLampBlock::new);
     public static final VoxelShape TOP_PIECE = Block.box(3, 2, 3, 13, 8, 13);
     public static final VoxelShape BOTTOM_PIECE = Block.box(5, 0, 5, 11, 2, 11);
 
@@ -37,11 +34,6 @@ public class OminousLampBlock extends AbstractLampBlock {
     @Override
     public boolean isDyeable() {
         return false;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

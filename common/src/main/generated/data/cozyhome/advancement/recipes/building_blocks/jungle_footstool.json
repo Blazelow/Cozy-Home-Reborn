@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:jungle_footstool"
+        "recipes": "cozyhome:jungle_footstool"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

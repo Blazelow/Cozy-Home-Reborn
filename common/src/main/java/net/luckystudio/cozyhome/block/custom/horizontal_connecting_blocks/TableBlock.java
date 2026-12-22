@@ -11,15 +11,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import com.mojang.serialization.MapCodec;
 public class TableBlock extends AbstractHorizontalConnectingBlock implements SimpleWaterloggedBlock {
 
-    public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
-
-    @Override
-    public MapCodec<TableBlock> codec() {
-        return CODEC;
-    }
 
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final VoxelShape TABLE_TOP = Block.box(0, 14, 0, 16, 16, 16);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "cozyhome:ominous_lamp"
+        "recipes": "cozyhome:ominous_lamp"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
