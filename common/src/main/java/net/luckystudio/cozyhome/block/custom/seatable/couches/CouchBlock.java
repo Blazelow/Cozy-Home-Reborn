@@ -120,6 +120,15 @@ public class CouchBlock extends AbstractSeatBlock implements ConnectingBlock {
             ItemStack storedItem = couchBlockEntity.getTheItem();
 
             if (stack.getItem() instanceof DyeItem dyeItem) {
+                if (couchBlockEntity.hasDyeableCushion()) {
+                    if (!couchBlockEntity.dyeCushion(dyeItem.getDyeColor().getTextureDiffuseColor())) {
+                        player.displayClientMessage(Component.translatable("message.cozyhome.same_color"), true);
+                        return ItemInteractionResult.SUCCESS;
+                    }
+                    stack.consume(1, player);
+                    world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+                    return ItemInteractionResult.SUCCESS;
+                }
                 final int itemColor = dyeItem.getDyeColor().getTextureDiffuseColor();
                 final int blockColor = ModColorHandler.getBlockColor(couchBlockEntity, -17170434);
                 final int newColor = FastColor.ARGB32.average(blockColor, itemColor);

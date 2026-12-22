@@ -7,7 +7,7 @@ version = "${mod_version}"
 group = mod_group_id
 
 base {
-	archivesName = "${mod_id}-fabric-port-${minecraft_version}"
+	archivesName = "cozy-home-reborn-fabric-${minecraft_version}"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)

@@ -59,7 +59,6 @@ public class ClientRegistrations {
     /** Items that are drawn by a block entity model instead of a regular item model. */
     public static void itemRenderers(ItemRendererRegistrar registrar) {
         registrar.register(ChairItemRenderer::new,
-                ModBlocks.QUARTZ_CHAIR.asItem(),
                 ModBlocks.OAK_CHAIR.asItem(),
                 ModBlocks.SPRUCE_CHAIR.asItem(),
                 ModBlocks.BIRCH_CHAIR.asItem(),
@@ -76,7 +75,6 @@ public class ClientRegistrations {
                 ModBlocks.UNDEAD_CHAIR.asItem(),
                 ModBlocks.OMINOUS_CHAIR.asItem());
         registrar.register(SofaItemRenderer::new,
-                ModBlocks.QUARTZ_SOFA.asItem(),
                 ModBlocks.OAK_SOFA.asItem(),
                 ModBlocks.SPRUCE_SOFA.asItem(),
                 ModBlocks.BIRCH_SOFA.asItem(),

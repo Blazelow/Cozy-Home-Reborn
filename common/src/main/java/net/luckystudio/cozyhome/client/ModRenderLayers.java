@@ -162,7 +162,6 @@ public class ModRenderLayers {
 
     public static Block[] containsBlocks() {
         return new Block[]{
-                ModBlocks.QUARTZ_SINK_COUNTER,
                 ModBlocks.OAK_SINK_COUNTER,
                 ModBlocks.SPRUCE_SINK_COUNTER,
                 ModBlocks.BIRCH_SINK_COUNTER,
@@ -257,20 +256,6 @@ public class ModRenderLayers {
     public static Block[] dyedBlocks() {
         return new Block[]{
                 ModBlocks.TENT,
-                ModBlocks.QUARTZ_COUCH,
-                ModBlocks.QUARTZ_COUNTER,
-                ModBlocks.QUARTZ_STORAGE_COUNTER,
-                ModBlocks.QUARTZ_SINK_COUNTER,
-                ModBlocks.QUARTZ_CHAIR,
-                ModBlocks.QUARTZ_BENCH,
-                ModBlocks.QUARTZ_WALL_CLOCK,
-                ModBlocks.QUARTZ_GRANDFATHER_CLOCK,
-                ModBlocks.QUARTZ_SOFA,
-                ModBlocks.QUARTZ_COUCH,
-                ModBlocks.QUARTZ_DESK,
-                ModBlocks.QUARTZ_DRAWER,
-                ModBlocks.QUARTZ_WALL_MIRROR,
-                ModBlocks.QUARTZ_MIRROR_STAND,
                 ModBlocks.OAK_FOOTSTOOL,
                 ModBlocks.SPRUCE_FOOTSTOOL,
                 ModBlocks.BIRCH_FOOTSTOOL,
@@ -293,7 +278,6 @@ public class ModRenderLayers {
                 ModBlocks.BAMBOO_MIRROR_STAND,
                 ModBlocks.CRIMSON_MIRROR_STAND,
                 ModBlocks.WARPED_MIRROR_STAND,
-                ModBlocks.STUMP_CHAIR,
                 ModBlocks.OAK_BENCH,
                 ModBlocks.SPRUCE_BENCH,
                 ModBlocks.BIRCH_BENCH,
@@ -338,8 +322,6 @@ public class ModRenderLayers {
         return new Item[]{
                 ModItems.CUSHION,
                 ModBlocks.TENT.asItem(),
-                ModBlocks.QUARTZ_COUCH.asItem(),
-                ModBlocks.QUARTZ_SOFA.asItem(),
                 ModBlocks.OAK_FOOTSTOOL.asItem(),
                 ModBlocks.SPRUCE_FOOTSTOOL.asItem(),
                 ModBlocks.BIRCH_FOOTSTOOL.asItem(),

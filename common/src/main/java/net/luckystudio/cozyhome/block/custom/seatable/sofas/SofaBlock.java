@@ -1,5 +1,7 @@
 package net.luckystudio.cozyhome.block.custom.seatable.sofas;
 
+import net.minecraft.world.phys.shapes.Shapes;
+import java.util.stream.IntStream;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -63,6 +65,7 @@ public class SofaBlock extends AbstractSeatBlock {
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
 
     private static final VoxelShape BASE_SHAPE = SofaBlock.box(0, 2, 0, 16, 8, 16);
+    private static final VoxelShape[] SHAPES = IntStream.range(0, 16).mapToObj(SofaBlock::createShape).toArray(VoxelShape[]::new);
     private final SofaBlock.SofaType type;
 
     public SofaBlock(SofaBlock.SofaType SofaType, BlockBehaviour.Properties settings) {
@@ -95,10 +98,32 @@ public class SofaBlock extends AbstractSeatBlock {
                 .setValue(ROTATION, RotationSegment.convertToSegment(ctx.getRotation() + rotationOffset));
     }
 
+    private static VoxelShape createShape(int rotation) {
+        double angle = Math.toRadians(rotation * 22.5);
+        double backX = -Math.sin(angle);
+        double backZ = Math.cos(angle);
+        VoxelShape shape = BASE_SHAPE;
+        for (int x = 0; x < 16; x += 2) {
+            for (int z = 0; z < 16; z += 2) {
+                double offsetX = x - 7;
+                double offsetZ = z - 7;
+                double depth = offsetX * backX + offsetZ * backZ;
+                double side = Math.abs(offsetX * backZ - offsetZ * backX);
+                if (side > 8) continue;
+                if (depth >= 4) {
+                    shape = Shapes.or(shape, box(x, 8, z, x + 2, 32, z + 2));
+                } else if (side >= 5) {
+                    shape = Shapes.or(shape, box(x, 8, z, x + 2, 14, z + 2));
+                }
+            }
+        }
+        return shape.optimize();
+    }
+
     // This is the hit-box of the block, we are applying our VoxelShape to it.
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return BASE_SHAPE;
+        return SHAPES[state.getValue(ROTATION)];
     }
 
     @Override
@@ -106,6 +131,15 @@ public class SofaBlock extends AbstractSeatBlock {
         // Check if the block at the given position has an ItemRackBlockEntity associated with it.
         if (world.getBlockEntity(pos) instanceof SofaBlockEntity sofaBlockEntity) {
             if (stack.getItem() instanceof DyeItem dyeItem) {
+                if (sofaBlockEntity.hasDyeableCushion()) {
+                    if (!sofaBlockEntity.dyeCushion(dyeItem.getDyeColor().getTextureDiffuseColor())) {
+                        player.displayClientMessage(Component.translatable("message.cozyhome.same_color"), true);
+                        return ItemInteractionResult.SUCCESS;
+                    }
+                    stack.consume(1, player);
+                    world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+                    return ItemInteractionResult.SUCCESS;
+                }
                 final int itemColor = dyeItem.getDyeColor().getTextureDiffuseColor();
                 final int blockColor = ModColorHandler.getBlockColor(sofaBlockEntity, -17170434);
                 final int newColor = FastColor.ARGB32.average(blockColor, itemColor);

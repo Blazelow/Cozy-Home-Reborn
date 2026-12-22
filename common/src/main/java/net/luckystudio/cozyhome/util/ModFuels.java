@@ -103,14 +103,5 @@ public class ModFuels {
         FUELS.put(ModBlocks.MANGROVE_WALL_MIRROR.asItem(), 100);
         FUELS.put(ModBlocks.CHERRY_WALL_MIRROR.asItem(), 100);
         FUELS.put(ModBlocks.BAMBOO_WALL_MIRROR.asItem(), 100);
-        FUELS.put(ModBlocks.OAK_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.SPRUCE_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.BIRCH_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.JUNGLE_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.ACACIA_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.DARK_OAK_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.MANGROVE_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.CHERRY_LARGE_STUMP.asItem(), 100);
-        FUELS.put(ModBlocks.BAMBOO_LARGE_STUMP.asItem(), 100);
     }
 }

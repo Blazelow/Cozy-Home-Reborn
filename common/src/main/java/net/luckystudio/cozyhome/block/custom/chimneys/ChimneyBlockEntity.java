@@ -13,6 +13,9 @@ public class ChimneyBlockEntity extends BlockEntity {
     }
 
     public static void clientTick(Level world, BlockPos pos, BlockState state, ChimneyBlockEntity campfire) {
+        // In a stack only the top chimney smokes
+        if (world.getBlockState(pos.above()).getBlock() instanceof ChimneyBlock) return;
+
         RandomSource random = world.random;
         if (random.nextFloat() < 0.11F) {
             for (int i = 0; i < random.nextInt(2) + 2; i++) {

@@ -138,14 +138,5 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_WALL_MIRROR, 5, 20);
         fire.accept(ModBlocks.CHERRY_WALL_MIRROR, 5, 20);
         fire.accept(ModBlocks.BAMBOO_WALL_MIRROR, 5, 20);
-        fire.accept(ModBlocks.OAK_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.SPRUCE_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.BIRCH_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.JUNGLE_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.ACACIA_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.DARK_OAK_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.MANGROVE_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.CHERRY_LARGE_STUMP, 5, 20);
-        fire.accept(ModBlocks.BAMBOO_LARGE_STUMP, 5, 20);
     }
 }

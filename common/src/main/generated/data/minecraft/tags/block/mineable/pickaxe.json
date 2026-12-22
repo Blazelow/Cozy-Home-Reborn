@@ -145,18 +145,9 @@
     "cozyhome:glass_tool_rack",
     "cozyhome:undead_tool_rack",
     "cozyhome:ominous_tool_rack",
-    "cozyhome:quartz_counter",
-    "cozyhome:quartz_storage_counter",
-    "cozyhome:quartz_sink_counter",
-    "cozyhome:quartz_chair",
-    "cozyhome:quartz_bench",
-    "cozyhome:quartz_wall_clock",
-    "cozyhome:quartz_grandfather_clock",
-    "cozyhome:quartz_sofa",
-    "cozyhome:quartz_couch",
-    "cozyhome:quartz_desk",
-    "cozyhome:quartz_drawer",
-    "cozyhome:quartz_wall_mirror",
-    "cozyhome:quartz_mirror_stand"
+    "cozyhome:iron_chair",
+    "cozyhome:glass_chair",
+    "cozyhome:undead_chair",
+    "cozyhome:ominous_chair"
   ]
 }

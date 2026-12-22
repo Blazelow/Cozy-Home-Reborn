@@ -7,6 +7,16 @@ import net.luckystudio.cozyhome.block.util.enums.VerticalWithExtraConnectionBloc
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -67,6 +77,24 @@ public class ChimneyBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        // Lit with flint and steel or a fire charge and put out with a shovel, like a campfire
+        boolean lit = state.getValue(LIT);
+        boolean fireCharge = stack.is(Items.FIRE_CHARGE);
+        boolean ignites = !lit && (fireCharge || stack.is(Items.FLINT_AND_STEEL));
+        boolean extinguishes = lit && stack.is(ItemTags.SHOVELS);
+        if (!ignites && !extinguishes) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+        if (!world.isClientSide) {
+            world.setBlock(pos, state.setValue(LIT, ignites), Block.UPDATE_ALL_IMMEDIATE);
+            world.playSound(null, pos, extinguishes ? SoundEvents.FIRE_EXTINGUISH : fireCharge ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (ignites && fireCharge) stack.consume(1, player);
+            else stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+        }
+        return ItemInteractionResult.sidedSuccess(world.isClientSide);
+    }
+
+    @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         return switch (state.getValue(STACKABLE_BLOCK)) {
             case SINGLE -> SINGLE;
@@ -113,22 +141,24 @@ public class ChimneyBlock extends BaseEntityBlock {
 
         VerticalWithExtraConnectionBlock LinearConnectionBlockType = getLinearConnectionBlockType(state, relativeHeadBlock, relativeTailBlock, horizontalSides);
 
-        return state.setValue(STACKABLE_BLOCK, LinearConnectionBlockType).setValue(LIT, isLIT(world, pos));
+        // Only what happens underneath changes the fire, so one lit or put out by hand stays that way
+        boolean lit = state.getValue(LIT);
+        if (direction == Direction.DOWN) {
+            if (isHeatSource(neighborState)) lit = neighborState.getValue(BlockStateProperties.LIT);
+            else if (neighborState.isAir()) lit = false;
+        }
+
+        return state.setValue(STACKABLE_BLOCK, LinearConnectionBlockType).setValue(LIT, lit);
     }
 
-    private boolean isLIT(LevelAccessor world, BlockPos pos) {
-        for (int i = 1; i < 2; i++) {
-            BlockPos blockPosBelow = pos.below(i);
-            BlockState blockStateBelow = world.getBlockState(blockPosBelow);
-            Block blockBelow = blockStateBelow.getBlock();
-            if (blockBelow == this) {
-                return blockStateBelow.getValue(LIT);
-            }
-            if (blockBelow instanceof AbstractFurnaceBlock || blockBelow instanceof CampfireBlock) {
-                return blockStateBelow.getValue(BlockStateProperties.LIT);
-            }
-        }
-        return false;
+    private static boolean isHeatSource(BlockState state) {
+        Block block = state.getBlock();
+        return block instanceof ChimneyBlock || block instanceof AbstractFurnaceBlock || block instanceof CampfireBlock;
+    }
+
+    private static boolean isLIT(LevelAccessor world, BlockPos pos) {
+        BlockState below = world.getBlockState(pos.below());
+        return isHeatSource(below) && below.getValue(BlockStateProperties.LIT);
     }
 
     private VerticalWithExtraConnectionBlock getLinearConnectionBlockType(BlockState state, BlockState relativeHeadBlock, BlockState relativeBlockTail , int sides) {
@@ -145,6 +175,6 @@ public class ChimneyBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
-        return world.isClientSide && state.getValue(LIT) && state.getValue(STACKABLE_BLOCK) == VerticalWithExtraConnectionBlock.HEAD ? createTickerHelper(type, ModBlockEntityTypes.CHIMNEY_BLOCK_ENTITY, ChimneyBlockEntity::clientTick) : null;
+        return world.isClientSide && state.getValue(LIT) ? createTickerHelper(type, ModBlockEntityTypes.CHIMNEY_BLOCK_ENTITY, ChimneyBlockEntity::clientTick) : null;
     }
 }
