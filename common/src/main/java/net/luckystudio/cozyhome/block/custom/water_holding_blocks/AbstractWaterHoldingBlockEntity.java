@@ -45,7 +45,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         }
 
         // If the block is not triggered, or if it's not a water holding block, return to stop the tick
-        if (!state.getValue(BlockStateProperties.TRIGGERED) && !(state.getBlock() instanceof WaterHoldingBlock)) return;
+        if (!(state.getBlock() instanceof WaterHoldingBlock) || !state.getValue(BlockStateProperties.TRIGGERED)) return;
 
         WaterHoldingBlock waterHoldingBlock = (WaterHoldingBlock) state.getBlock();
 
@@ -84,7 +84,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         // Particle positions
         double faucetHeight = state.getBlock() instanceof AbstractSinkBlock ? 0.6 : 0.4875; // Adjust this value to change the height of the faucet
         Vec3 centerTop = Vec3.atCenterOf(blockPos).add(0.0, faucetHeight, 0.0);
-        Vec3 center = Vec3.atCenterOf(blockPos).add(blockPos.getX() + 0.5, blockPos.getY() + waterHoldingBlock.getLiquidLevelHeight(state), blockPos.getZ() + 0.5);
+        Vec3 center = new Vec3(blockPos.getX() + 0.5, blockPos.getY() + waterHoldingBlock.getLiquidLevelHeight(state), blockPos.getZ() + 0.5);
 
         // Spawn particles
         world.addParticle(dripParticle, centerTop.x, centerTop.y, centerTop.z, 0.0, 0.0, 0.0);

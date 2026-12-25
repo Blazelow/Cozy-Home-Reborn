@@ -130,7 +130,7 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
         // Check if the block at the given position has an ItemRackBlockEntity associated with it.
         if (world.getBlockEntity(pos) instanceof SofaBlockEntity sofaBlockEntity) {
             if (stack.has(DataComponents.DYE)) {
-                if (sofaBlockEntity.hasDyeableCushion()) {
+                if (sofaBlockEntity.hasDyeableCushion() && sofaBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromRotation(state), 2, -0.2618F)) {
                     if (!sofaBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
                         player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
                         return InteractionResult.SUCCESS;
