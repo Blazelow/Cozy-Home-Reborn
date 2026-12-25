@@ -341,6 +341,11 @@ public class BathTubBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         return 0.2f;
     }
 
+    @Override
+    public boolean marksOccupied() {
+        return false;
+    }
+
     public static BlockPos getOtherPartPos(BlockState state, BlockPos pos) {
         Direction facing = state.getValue(FACING);
         return state.getValue(PART) == DoubleLongPart.FRONT ? pos.relative(facing) : pos.relative(facing.getOpposite());

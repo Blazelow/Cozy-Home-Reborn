@@ -30,6 +30,7 @@ public class ModRenderLayers {
 
     /** Tint for the items that are dyed. */
     public static int dyedItemColor(ItemStack stack, int tintIndex) {
+        if (tintIndex > 0 && stack.is(ModBlocks.TENT.asItem())) return -1;
         return DyedItemColor.getOrDefault(stack, -17170434);
     }
 

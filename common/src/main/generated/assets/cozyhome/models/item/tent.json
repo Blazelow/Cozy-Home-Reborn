@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "cozyhome:item/tent_white_item"
+    "layer0": "cozyhome:item/tent_white_item",
+    "layer1": "cozyhome:item/tent_white_item_wood"
   }
 }

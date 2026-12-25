@@ -1,5 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.seatable;
 
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.util.FastColor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -167,6 +170,24 @@ public class SeatWithCushionBlockEntity extends BlockEntity implements Randomiza
     @Override
     public boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player);
+    }
+
+    public boolean isCushionHit(Player player, BlockHitResult hit, float yaw, double pivotZ, float tilt) {
+        Vec3 eye = this.toCushionSpace(player.getEyePosition(), yaw, pivotZ);
+        Vec3 target = this.toCushionSpace(hit.getLocation(), yaw, pivotZ);
+        if (eye.z >= 4 - pivotZ) return false;
+        boolean behindCushion = hit.getLocation().y - this.getBlockPos().getY() > 0.5625 && Math.abs(target.x) < 5;
+        Vec3 end = behindCushion ? target.add(target.subtract(eye).normalize().scale(5)) : target;
+        return new AABB(-5, -10, -1, 5, 0, 1).clip(eye.xRot(tilt), end.xRot(tilt)).isPresent();
+    }
+
+    private Vec3 toCushionSpace(Vec3 point, float yaw, double pivotZ) {
+        Vec3 offset = point.subtract(Vec3.atLowerCornerOf(this.getBlockPos())).scale(16).subtract(8, 24, 8);
+        double cos = Math.cos(Math.toRadians(yaw));
+        double sin = Math.sin(Math.toRadians(yaw));
+        double x = offset.x * cos + offset.z * sin;
+        double z = offset.x * sin - offset.z * cos;
+        return new Vec3(x, -offset.y - 16, z - pivotZ);
     }
 
     public boolean hasDyeableCushion() {

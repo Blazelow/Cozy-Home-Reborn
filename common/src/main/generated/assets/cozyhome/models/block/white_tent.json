@@ -3,7 +3,8 @@
   "textures": {
     "all": "cozyhome:block/tent_white_closed",
     "particle": "cozyhome:block/tent_white_closed",
-    "4": "cozyhome:block/tent_white_closed"
+    "4": "cozyhome:block/tent_white_closed",
+    "wood": "cozyhome:block/tent_white_closed_wood"
   },
   "render_type": "minecraft:cutout"
 }

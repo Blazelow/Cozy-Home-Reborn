@@ -131,7 +131,7 @@ public class SofaBlock extends AbstractSeatBlock {
         // Check if the block at the given position has an ItemRackBlockEntity associated with it.
         if (world.getBlockEntity(pos) instanceof SofaBlockEntity sofaBlockEntity) {
             if (stack.getItem() instanceof DyeItem dyeItem) {
-                if (sofaBlockEntity.hasDyeableCushion()) {
+                if (sofaBlockEntity.hasDyeableCushion() && sofaBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromRotation(state), 2, -0.2618F)) {
                     if (!sofaBlockEntity.dyeCushion(dyeItem.getDyeColor().getTextureDiffuseColor())) {
                         player.displayClientMessage(Component.translatable("message.cozyhome.same_color"), true);
                         return ItemInteractionResult.SUCCESS;

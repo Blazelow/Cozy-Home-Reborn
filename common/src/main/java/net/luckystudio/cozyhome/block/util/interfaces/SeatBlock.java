@@ -1,5 +1,6 @@
 package net.luckystudio.cozyhome.block.util.interfaces;
 
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.Block;
 
 import net.luckystudio.cozyhome.entity.ModEntities;
@@ -18,12 +19,19 @@ public interface SeatBlock {
         // This method is used to get the height of the seat they are sitting on
         float getSeatHeight(BlockState state);
 
+        default boolean marksOccupied() {
+                return true;
+        }
+
         // SIT DOWN BOI
         static ItemInteractionResult sitDown(BlockState state, Level world, BlockPos pos, Player player) {
                 if (world.isClientSide) return ItemInteractionResult.SUCCESS;
                 if (state.getBlock() instanceof SeatBlock seatBlock) {
-                        if (!state.getValue(BlockStateProperties.TRIGGERED)) {
-                                world.setBlock(pos, state.setValue(BlockStateProperties.TRIGGERED, true), Block.UPDATE_ALL);
+                        boolean free = seatBlock.marksOccupied()
+                                        ? !state.getValue(BlockStateProperties.TRIGGERED)
+                                        : world.getEntitiesOfClass(SeatEntity.class, new AABB(pos)).isEmpty();
+                        if (free) {
+                                if (seatBlock.marksOccupied()) world.setBlock(pos, state.setValue(BlockStateProperties.TRIGGERED, true), Block.UPDATE_ALL);
                                 // Creates a new entity
                                 SeatEntity seat = new SeatEntity(ModEntities.SEAT_ENTITY, world);
                                 // Sets it's location

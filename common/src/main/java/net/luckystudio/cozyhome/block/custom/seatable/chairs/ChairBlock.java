@@ -213,7 +213,7 @@ public class ChairBlock extends AbstractSeatBlock implements TuckableBlock, Simp
                     // Return a success result
                     return ItemInteractionResult.SUCCESS;
                 }
-            } else if (player.isShiftKeyDown()) {
+            } else if (player.isShiftKeyDown() || state.getValue(TUCKED)) {
                 // Call tuckable logic or fallback to super
                 TuckableBlock.toggleTuck(state, world, pos, player);
                 return ItemInteractionResult.SUCCESS;
