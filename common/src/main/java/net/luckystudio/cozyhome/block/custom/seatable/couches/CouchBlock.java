@@ -1,4 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.seatable.couches;
+import net.minecraft.world.phys.shapes.Shapes;
+import java.util.stream.IntStream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -61,6 +63,13 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     private static final VoxelShape BASE_SHAPE = CouchBlock.box(0, 2, 0, 16, 8, 16);
+    private static final int[][][] PARTS = {
+            {{0, 8, 11, 16, 13, 16}, {0, 13, 13, 16, 19, 16}},
+            {{11, 8, 0, 16, 13, 16}, {13, 13, 0, 16, 19, 16}},
+            {{13, 8, 0, 16, 12, 16}},
+            {{0, 8, 0, 3, 12, 16}}
+    };
+    private static final VoxelShape[] SHAPES = IntStream.range(0, 64).mapToObj(index -> createShape(index / 4, index % 4)).toArray(VoxelShape[]::new);
 
     public CouchBlock(BlockBehaviour.Properties settings) {
         super(settings);
@@ -75,10 +84,45 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
         return new CouchBlockEntity(pos,state);
     }
 
+    private static VoxelShape createShape(int parts, int turns) {
+        VoxelShape shape = BASE_SHAPE;
+        for (int part = 0; part < PARTS.length; part++) {
+            if ((parts & 1 << part) == 0) continue;
+            for (int[] box : PARTS[part]) {
+                int x1 = box[0], z1 = box[2], x2 = box[3], z2 = box[5];
+                for (int turn = 0; turn < turns; turn++) {
+                    int oldX1 = x1, oldX2 = x2;
+                    x1 = 16 - z2;
+                    x2 = 16 - z1;
+                    z1 = oldX1;
+                    z2 = oldX2;
+                }
+                shape = Shapes.or(shape, box(x1, box[1], z1, x2, box[4], z2));
+            }
+        }
+        return shape.optimize();
+    }
+
+    private static int shapeIndex(BlockState state) {
+        StairsShape stairs = state.getValue(SHAPE);
+        int parts = switch (stairs) {
+            case OUTER_LEFT, OUTER_RIGHT -> 0;
+            case INNER_LEFT, INNER_RIGHT -> 3;
+            case STRAIGHT -> switch (state.getValue(CONNECTION)) {
+                case SINGLE -> 13;
+                case LEFT -> 5;
+                case MIDDLE -> 1;
+                case RIGHT -> 9;
+            };
+        };
+        int turns = (state.getValue(FACING).get2DDataValue() + (stairs == StairsShape.INNER_RIGHT ? 1 : 0)) % 4;
+        return parts * 4 + turns;
+    }
+
     // This is the hit-box of the block, we are applying our VoxelShape to it.
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return BASE_SHAPE;
+        return SHAPES[shapeIndex(state)];
     }
 
     @Override
@@ -113,7 +157,7 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
             ItemStack storedItem = couchBlockEntity.getTheItem();
 
             if (stack.has(DataComponents.DYE)) {
-                if (couchBlockEntity.hasDyeableCushion()) {
+                if (couchBlockEntity.hasDyeableCushion() && couchBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromShape(state) + 180, 1, -0.3927F)) {
                     if (!couchBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
                         player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
                         return InteractionResult.SUCCESS;

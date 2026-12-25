@@ -3,6 +3,7 @@
   "textures": {
     "all": "cozyhome:block/tent_white_open",
     "particle": "cozyhome:block/tent_white_closed",
-    "4": "cozyhome:block/tent_white_open"
+    "4": "cozyhome:block/tent_white_open",
+    "wood": "cozyhome:block/tent_white_open_wood"
   }
 }

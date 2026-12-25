@@ -1,4 +1,7 @@
 package net.luckystudio.cozyhome.entity.custom;
+import net.minecraft.world.entity.vehicle.DismountHelper;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -32,6 +35,7 @@ public class SeatEntity extends Entity {
     private Component moonMessage;
     private int moonMessageTick;
     private boolean wasAimedAtSun = false;
+    private int ticksWithoutSeat;
 
 
     public SeatEntity(EntityType<? extends Entity> entityType, Level world) {
@@ -73,6 +77,14 @@ public class SeatEntity extends Entity {
     public void tick() {
         super.tick();
         Level world = this.level();
+        if (!world.isClientSide()) {
+            if (world.getBlockState(blockPosition()).getBlock() instanceof SeatBlock) {
+                ticksWithoutSeat = 0;
+            } else if (++ticksWithoutSeat > 5) {
+                this.discard();
+                return;
+            }
+        }
         Entity entity = this.getFirstPassenger();
         // Delete the entity if no player is riding it
         if (entity instanceof LivingEntity livingEntity) {
@@ -83,7 +95,7 @@ public class SeatEntity extends Entity {
             if (isOffsettingBlock()) {
                 if (this.level().getBlockEntity(this.blockPosition()) instanceof TelescopeBlockEntity telescopeBlockEntity) {
                     BlockState telescopeBlockState = this.level().getBlockState(this.blockPosition());
-                    telescopeBlockEntity.setYaw(livingEntity.getYRot() + 90);
+                    telescopeBlockEntity.setYaw(livingEntity.getYRot() - telescopeBlockState.getValue(TelescopeBlock.FACING).toYRot());
                     telescopeBlockEntity.setPitch(-livingEntity.getXRot());
                     boolean aimedAtMoon = !world.isClientSide()
                             && TelescopeBlock.isFacingMoon(world, telescopeBlockState, blockPosition(), livingEntity.getYRot(), -livingEntity.getXRot());
@@ -128,15 +140,28 @@ public class SeatEntity extends Entity {
  */
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        Vec3 spot = isOffsettingBlock() ? findSpotBesideSeat(passenger) : null;
         this.remove(RemovalReason.DISCARDED);
-        return super.getDismountLocationForPassenger(passenger);
+        return spot != null ? spot : super.getDismountLocationForPassenger(passenger);
+    }
+
+    private Vec3 findSpotBesideSeat(LivingEntity passenger) {
+        Direction back = passenger.getDirection().getOpposite();
+        for (Direction side : new Direction[]{back, back.getClockWise(), back.getCounterClockWise(), back.getOpposite()}) {
+            BlockPos pos = this.blockPosition().relative(side);
+            double floor = this.level().getBlockFloorHeight(pos);
+            if (!DismountHelper.isBlockFloorValid(floor)) continue;
+            Vec3 spot = Vec3.upFromBottomCenterOf(pos, floor);
+            if (DismountHelper.canDismountTo(this.level(), passenger, passenger.getLocalBoundsForPose(Pose.STANDING).move(spot))) return spot;
+        }
+        return null;
     }
 
     @Override
     public void remove(RemovalReason reason) {
         Level world = this.level();
         BlockPos pos = this.blockPosition();
-        if (world.getBlockState(pos).getBlock() instanceof SeatBlock) {
+        if (world.getBlockState(pos).getBlock() instanceof SeatBlock seatBlock && seatBlock.marksOccupied()) {
             BlockState state = world.getBlockState(pos);
             world.setBlock(pos, state.setValue(BlockStateProperties.TRIGGERED, false), Block.UPDATE_ALL);
         }

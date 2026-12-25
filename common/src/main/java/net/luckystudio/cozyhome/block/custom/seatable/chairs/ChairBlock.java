@@ -200,7 +200,7 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
                     // Return a success result
                     return InteractionResult.SUCCESS;
                 }
-            } else if (player.isShiftKeyDown()) {
+            } else if (player.isShiftKeyDown() || state.getValue(TUCKED)) {
                 // Call tuckable logic or fallback to super
                 TuckableBlock.toggleTuck(state, world, pos, player);
                 return InteractionResult.SUCCESS;

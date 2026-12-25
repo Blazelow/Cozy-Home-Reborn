@@ -52,9 +52,9 @@ public interface WaterHoldingBlock {
         if (!player.isShiftKeyDown()) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (state.getValue(BlockStateProperties.TRIGGERED) || (waterHoldingBlock.pullingDirection(state, world, pos) != null && !waterHoldingBlock.isFull(state))) {
             world.setBlock(pos, state.cycle(BlockStateProperties.TRIGGERED), Block.UPDATE_ALL);
+        } else if (!waterHoldingBlock.isFull(state)) {
+            player.sendOverlayMessage(Component.translatable("message.cozyhome.needs_liquid"));
         }
-
-        player.sendOverlayMessage(Component.translatable("message.cozyhome.needs_liquid"));
         return InteractionResult.SUCCESS;
     }
 }
