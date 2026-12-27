@@ -29,11 +29,13 @@ jobs:
       - name: Read version
         run: echo "MOD_VERSION=$(grep '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '\r')" >> "$GITHUB_ENV"
 
-      - name: Publish Fabric to CurseForge
+      - name: Publish Fabric
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           curseforge-id: 1894833
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          modrinth-id: TUNtK8lP
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           files: fabric/build/libs/cozy-home-reborn-fabric-26.1.2-${{ env.MOD_VERSION }}.jar
           name: cozy-home-reborn-fabric-26.1.2-${{ env.MOD_VERSION }}.jar
           version: ${{ env.MOD_VERSION }}
@@ -45,11 +47,13 @@ jobs:
           dependencies: |
             fabric-api(required)
 
-      - name: Publish NeoForge to CurseForge
+      - name: Publish NeoForge
         uses: Kir-Antipov/mc-publish@v3.3
         with:
           curseforge-id: 1894833
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          modrinth-id: TUNtK8lP
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           files: neoforge/build/libs/cozy-home-reborn-neoforge-26.1.2-${{ env.MOD_VERSION }}.jar
           name: cozy-home-reborn-neoforge-26.1.2-${{ env.MOD_VERSION }}.jar
           version: ${{ env.MOD_VERSION }}
