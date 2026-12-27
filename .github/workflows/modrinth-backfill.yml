@@ -1,0 +1,56 @@
+name: modrinth-backfill
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - { mc: '1.21.1', java: 21 }
+          - { mc: '26.1.2', java: 25 }
+          - { mc: '26.2', java: 25 }
+          - { mc: '26.3', java: 25 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.0.0-${{ matrix.mc }}
+
+      - name: Download the released jars
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "v1.0.0-${{ matrix.mc }}" --dir jars
+
+      - name: Publish Fabric
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: TUNtK8lP
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: jars/cozy-home-reborn-fabric-${{ matrix.mc }}-1.0.0.jar
+          name: cozy-home-reborn-fabric-${{ matrix.mc }}-1.0.0.jar
+          version: 1.0.0
+          changelog-file: CHANGELOG.md
+          version-type: release
+          loaders: fabric
+          game-versions: ${{ matrix.mc }}
+          java: ${{ matrix.java }}
+          dependencies: |
+            fabric-api(required)
+
+      - name: Publish NeoForge
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: TUNtK8lP
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: jars/cozy-home-reborn-neoforge-${{ matrix.mc }}-1.0.0.jar
+          name: cozy-home-reborn-neoforge-${{ matrix.mc }}-1.0.0.jar
+          version: 1.0.0
+          changelog-file: CHANGELOG.md
+          version-type: release
+          loaders: neoforge
+          game-versions: ${{ matrix.mc }}
+          java: ${{ matrix.java }}
