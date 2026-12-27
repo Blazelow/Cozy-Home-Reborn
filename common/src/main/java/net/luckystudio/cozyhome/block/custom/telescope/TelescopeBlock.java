@@ -290,33 +290,30 @@ public class TelescopeBlock extends BaseEntityBlock implements SimpleWaterlogged
     /** How many degrees off the moon the telescope may point and still count as aimed at it (about what the scope shows). */
     private static final float AIM_TOLERANCE = 10.0F;
 
-    /** True when the telescope points at the sun (which is up), within the same tolerance used for the moon. */
-    public static boolean isFacingSun(Level world, float rawYaw, float pitchUp) {
-        // The sun travels in the east-west plane: straight up at noon (6000), on the horizon around 0 and 12000
-        double angle = (((world.getDayTime() % 24000L) - 6000L) / 24000.0) * 2.0 * Math.PI;
-        double sunX = -Math.sin(angle);
-        double sunY = Math.cos(angle);
-        if (sunY < 0.0) return false;
+    public static boolean isFacingSun(Level world, BlockPos pos, float rawYaw, float pitchUp, float skyTilt) {
+        if (world.dimension() != Level.OVERWORLD || world.isRaining() || !world.canSeeSky(pos)) return false;
+        return isLookingAt(Math.toDegrees(world.getSunAngle(1.0F)), skyTilt, rawYaw, pitchUp);
+    }
+
+    public static boolean isFacingMoon(Level world, BlockState state, BlockPos pos, float rawYaw, float pitch, float skyTilt) {
+        if (world.dimension() != Level.OVERWORLD) return false;
+        return isLookingAt(Math.toDegrees(world.getSunAngle(1.0F)) + 180.0, skyTilt, rawYaw, pitch);
+    }
+
+    private static boolean isLookingAt(double skyAngleDegrees, float skyTilt, float rawYaw, float pitchUp) {
+        double angle = Math.toRadians(skyAngleDegrees);
+        double tilt = Math.toRadians(skyTilt);
+        double bodyX = -Math.sin(angle);
+        double bodyY = Math.cos(tilt) * Math.cos(angle);
+        double bodyZ = -Math.sin(tilt) * Math.cos(angle);
+        if (bodyY < 0.0) return false;
         double yaw = Math.toRadians(rawYaw);
         double pitch = Math.toRadians(pitchUp);
         double lookX = -Math.sin(yaw) * Math.cos(pitch);
         double lookY = Math.sin(pitch);
         double lookZ = Math.cos(yaw) * Math.cos(pitch);
-        double dot = lookX * sunX + lookY * sunY;
+        double dot = lookX * bodyX + lookY * bodyY + lookZ * bodyZ;
         return Math.toDegrees(Math.acos(Math.max(-1.0, Math.min(1.0, dot)))) <= AIM_TOLERANCE;
-    }
-
-    public static boolean isFacingMoon(Level world, BlockState state, BlockPos pos, float rawYaw, float pitch) {
-        if (world.getBlockEntity(pos) instanceof TelescopeBlockEntity telescopeBlockEntity) {
-            float yaw360 = (rawYaw % 360 + 360) % 360; // Now in range 0 to 360
-            long timeOfDay = world.getDayTime();
-            float moonYawNeeded = timeOfDay < 18000 ? 270 : 90; // Flips the yaw depending on the time of day, as when the moon is directionly 90 degrees, the direction flips
-            float moonPitchBasedOnTime = getMoonPitchFromTime(timeOfDay);
-            boolean isYawCorrect = moonPitchBasedOnTime >= 80 || (yaw360 >= moonYawNeeded - AIM_TOLERANCE && yaw360 <= moonYawNeeded + AIM_TOLERANCE); // Give the player a small threshold in the yaw to look at the moon
-            boolean isPitchCorrect = pitch >= moonPitchBasedOnTime - AIM_TOLERANCE && pitch <= moonPitchBasedOnTime + AIM_TOLERANCE; // Give the player a small threshold in the pitch to look at the moon
-            return isYawCorrect && isPitchCorrect;
-        }
-        return false;
     }
 
     public static float getMoonYawFromTime(long timeOfDay) {

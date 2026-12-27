@@ -1,5 +1,7 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
 import net.luckystudio.cozyhome.util.ModScreenTexts;
@@ -24,6 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 public class SinkCounterBlock extends AbstractSinkBlock implements WaterHoldingBlock {
+    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
     public static final MapCodec<SinkCounterBlock> CODEC = simpleCodec(SinkCounterBlock::new);
 
     public static final VoxelShape COUNTER_TOP = Shapes.box(0, 12, 0, 16, 16, 16);
@@ -49,7 +52,7 @@ public class SinkCounterBlock extends AbstractSinkBlock implements WaterHoldingB
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return getShape(state);
+        return this.shapes.computeIfAbsent(state, this::getShape);
     }
 
     private VoxelShape getShape(BlockState state) {

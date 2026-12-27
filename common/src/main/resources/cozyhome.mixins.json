@@ -13,6 +13,9 @@
   },
   "client": [
     "AbstractClientPlayerMixin",
-    "CameraMixin"
+    "CameraMixin",
+    "GuiMixin",
+    "SodiumWaterMixin",
+    "CreativeScreenMixin"
   ]
 }

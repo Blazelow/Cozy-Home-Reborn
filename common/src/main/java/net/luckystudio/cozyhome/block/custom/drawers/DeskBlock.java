@@ -1,5 +1,7 @@
 package net.luckystudio.cozyhome.block.custom.drawers;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.HorizontalLinearConnectionBlock;
@@ -28,6 +30,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 public class DeskBlock extends Block implements SimpleWaterloggedBlock, ConnectingBlock {
+    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
     public static final MapCodec<DeskBlock> CODEC = simpleCodec(DeskBlock::new);
 
     public static final EnumProperty<HorizontalLinearConnectionBlock> HORIZONTAL_CONNECTION = ModProperties.HORIZONTAL_CONNECTION;
@@ -56,7 +59,7 @@ public class DeskBlock extends Block implements SimpleWaterloggedBlock, Connecti
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return getShape(state);
+        return this.shapes.computeIfAbsent(state, this::getShape);
     }
 
     private VoxelShape getShape(BlockState state) {

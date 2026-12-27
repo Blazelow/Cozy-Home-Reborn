@@ -23,10 +23,7 @@ public class ModProperties {
     public static final EnumProperty<ContainsBlock> CONTAINS = EnumProperty.create("contains", ContainsBlock.class);
 
     public static final BooleanProperty HAS_UNDER = BooleanProperty.create("has_under");
-    public static final BooleanProperty NORTH_EAST = BooleanProperty.create("north_east");
-    public static final BooleanProperty NORTH_WEST = BooleanProperty.create("north_west");
-    public static final BooleanProperty SOUTH_EAST = BooleanProperty.create("south_east");
-    public static final BooleanProperty SOUTH_WEST = BooleanProperty.create("south_west");
+    public static final IntegerProperty CONNECTIONS = IntegerProperty.create("connections", 0, Connections.COUNT - 1);
     public static final BooleanProperty TUCKED = BooleanProperty.create("tucked");
 
     public static final IntegerProperty FILLED_LEVEL_0_2 = IntegerProperty.create("level", 0, 2);

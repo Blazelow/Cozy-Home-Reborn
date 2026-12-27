@@ -3,7 +3,6 @@ package net.luckystudio.cozyhome.item;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
 import net.luckystudio.cozyhome.item.custom.DyeableCushionItem;
-import net.luckystudio.cozyhome.item.custom.PaintBrushItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -13,7 +12,6 @@ import net.minecraft.world.item.Rarity;
 public class ModItems {
 
     // Register Items Here
-    public static final Item PAINT_BRUSH = registerItem("paint_brush", new PaintBrushItem(new Item.Properties()));
     public static final Item CUSHION = registerItem("cushion", new DyeableCushionItem(new Item.Properties()));
     public static final Item HAY_CUSHION = registerItem("hay_cushion", new CushionItem(new Item.Properties()));
     public static final Item TRADER_CUSHION = registerItem("trader_cushion", new CushionItem(new Item.Properties().rarity(Rarity.UNCOMMON)));

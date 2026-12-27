@@ -367,7 +367,6 @@ public class ModItemGroups {
 
                         // Misc. Blocks/Items
                         output.accept(ModBlocks.TELESCOPE);
-                        output.accept(ModItems.PAINT_BRUSH);
                         output.accept(ModItems.CUSHION);
                         output.accept(ModItems.HAY_CUSHION);
                         output.accept(ModItems.TRADER_CUSHION);

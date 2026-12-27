@@ -185,6 +185,15 @@
         "contains": "chocolate",
         "level": "3"
       }
+    },
+    {
+      "when": {
+        "contains": "water",
+        "triggered": "true"
+      },
+      "apply": {
+        "model": "cozyhome:block/sink/sink_stream"
+      }
     }
   ]
 }
