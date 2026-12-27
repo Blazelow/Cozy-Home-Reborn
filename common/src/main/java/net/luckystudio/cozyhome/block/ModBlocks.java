@@ -76,11 +76,11 @@ public class ModBlocks {
     }
 
     private static Block createTable(Block block) {
-        return new TableBlock(copyProps(block).dynamicShape().forceSolidOn());
+        return new TableBlock(copyProps(block).forceSolidOn());
     }
 
     private static Block createShelfTable(Block block) {
-        return new ShelfTableBlock(copyProps(block).dynamicShape().forceSolidOn());
+        return new ShelfTableBlock(copyProps(block).forceSolidOn());
     }
 
     private static Block createWallClock(WallClockBlock.ClockType clockType, Block block) {

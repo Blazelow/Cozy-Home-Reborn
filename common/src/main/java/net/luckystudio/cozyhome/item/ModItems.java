@@ -12,11 +12,9 @@ import java.util.function.Function;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
 import net.luckystudio.cozyhome.item.custom.DyeableCushionItem;
-import net.luckystudio.cozyhome.item.custom.PaintBrushItem;
 public class ModItems {
 
     // Register Items Here
-    public static final Item PAINT_BRUSH = registerItem("paint_brush", PaintBrushItem::new, new Item.Properties());
     public static final Item CUSHION = registerItem("cushion", DyeableCushionItem::new, new Item.Properties());
     public static final Item HAY_CUSHION = registerItem("hay_cushion", CushionItem::new, new Item.Properties());
     public static final Item TRADER_CUSHION = registerItem("trader_cushion", CushionItem::new, new Item.Properties().rarity(Rarity.UNCOMMON));

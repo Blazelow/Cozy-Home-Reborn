@@ -1,4 +1,7 @@
 package net.luckystudio.cozyhome.block.custom.horizontal_connecting_blocks;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import net.luckystudio.cozyhome.block.util.Connections;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -13,6 +16,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import com.mojang.serialization.MapCodec;
 public class TableBlock extends AbstractHorizontalConnectingBlock implements SimpleWaterloggedBlock {
+    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
 
     public static final MapCodec<TableBlock> CODEC = simpleCodec(TableBlock::new);
 
@@ -34,21 +38,25 @@ public class TableBlock extends AbstractHorizontalConnectingBlock implements Sim
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return this.shapes.computeIfAbsent(state, this::buildShape);
+    }
+
+    private VoxelShape buildShape(BlockState state) {
         VoxelShape shape = TABLE_TOP;
         // Added lower part of the table.
         shape = Shapes.or(shape, Block.box(
-                state.getValue(WEST) ? 0 : 1,
+                isConnected(state, Connections.WEST) ? 0 : 1,
                 12,
-                state.getValue(NORTH) ? 0 : 1,
-                state.getValue(EAST) ? 16 : 15,
+                isConnected(state, Connections.NORTH) ? 0 : 1,
+                isConnected(state, Connections.EAST) ? 16 : 15,
                 14,
-                state.getValue(SOUTH) ? 16 : 15));
+                isConnected(state, Connections.SOUTH) ? 16 : 15));
 
         // Adding legs to the table.
-        if (state.getValue(NORTH) && state.getValue(WEST) && !state.getValue(NORTH_WEST) || !state.getValue(NORTH) && !state.getValue(WEST)) shape = Shapes.or(shape, NORTH_WEST_LEG);
-        if (state.getValue(NORTH) && state.getValue(EAST) && !state.getValue(NORTH_EAST) || !state.getValue(NORTH) && !state.getValue(EAST)) shape = Shapes.or(shape, NORTH_EAST_LEG);
-        if (state.getValue(SOUTH) && state.getValue(WEST) && !state.getValue(SOUTH_WEST) || !state.getValue(SOUTH) && !state.getValue(WEST)) shape = Shapes.or(shape, SOUTH_WEST_LEG);
-        if (state.getValue(SOUTH) && state.getValue(EAST) && !state.getValue(SOUTH_EAST) || !state.getValue(SOUTH) && !state.getValue(EAST)) shape = Shapes.or(shape, SOUTH_EAST_LEG);
+        if (isConnected(state, Connections.NORTH) && isConnected(state, Connections.WEST) && !isConnected(state, Connections.NORTH_WEST) || !isConnected(state, Connections.NORTH) && !isConnected(state, Connections.WEST)) shape = Shapes.or(shape, NORTH_WEST_LEG);
+        if (isConnected(state, Connections.NORTH) && isConnected(state, Connections.EAST) && !isConnected(state, Connections.NORTH_EAST) || !isConnected(state, Connections.NORTH) && !isConnected(state, Connections.EAST)) shape = Shapes.or(shape, NORTH_EAST_LEG);
+        if (isConnected(state, Connections.SOUTH) && isConnected(state, Connections.WEST) && !isConnected(state, Connections.SOUTH_WEST) || !isConnected(state, Connections.SOUTH) && !isConnected(state, Connections.WEST)) shape = Shapes.or(shape, SOUTH_WEST_LEG);
+        if (isConnected(state, Connections.SOUTH) && isConnected(state, Connections.EAST) && !isConnected(state, Connections.SOUTH_EAST) || !isConnected(state, Connections.SOUTH) && !isConnected(state, Connections.EAST)) shape = Shapes.or(shape, SOUTH_EAST_LEG);
 
         return shape;
     }
