@@ -33,8 +33,7 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 
 **Added**
 
-- Back from older versions: benches, mirror stands, the tent and tool racks
-- New footstools
+- Back from older versions: benches, mirror stands, tent, footstools and tool racks
 - Shader water in sinks, bathtubs and fountains, with running water from sink taps
 - Category buttons in the creative tab
 - New recipes for pieces that had none
