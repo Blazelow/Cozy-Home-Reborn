@@ -30,7 +30,6 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -163,9 +162,9 @@ public class CouchBlock extends AbstractSeatBlock implements ConnectingBlock {
             // Get the item stack that is currently stored in the block
             ItemStack storedItem = couchBlockEntity.getTheItem();
 
-            if (stack.getItem() instanceof DyeItem dyeItem) {
+            if (ModColorHandler.isDye(stack)) {
                 if (couchBlockEntity.hasDyeableCushion() && couchBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromShape(state) + 180, 1, -0.3927F)) {
-                    if (!couchBlockEntity.dyeCushion(dyeItem.getDyeColor().getTextureDiffuseColor())) {
+                    if (!couchBlockEntity.dyeCushion(ModColorHandler.dyeColor(stack))) {
                         player.displayClientMessage(Component.translatable("message.cozyhome.same_color"), true);
                         return ItemInteractionResult.SUCCESS;
                     }
@@ -173,7 +172,7 @@ public class CouchBlock extends AbstractSeatBlock implements ConnectingBlock {
                     world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
                     return ItemInteractionResult.SUCCESS;
                 }
-                final int itemColor = dyeItem.getDyeColor().getTextureDiffuseColor();
+                final int itemColor = ModColorHandler.dyeColor(stack);
                 final int blockColor = ModColorHandler.getBlockColor(couchBlockEntity, -17170434);
                 final int newColor = FastColor.ARGB32.average(blockColor, itemColor);
                 if (blockColor == newColor) {

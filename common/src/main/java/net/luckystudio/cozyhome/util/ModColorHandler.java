@@ -1,5 +1,9 @@
 package net.luckystudio.cozyhome.util;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeItem;
 import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
@@ -40,5 +44,40 @@ public class ModColorHandler {
         }
         DyedItemColor dyedColorComponent = entity.components().get(DataComponents.DYED_COLOR);
         return dyedColorComponent != null ? FastColor.ARGB32.opaque(dyedColorComponent.rgb()) : defaultColor;
+    }
+
+    private static final Map<String, Integer> DYENAMICS_COLORS = Map.ofEntries(
+            Map.entry("peach_dye", 0xFFBF9873),
+            Map.entry("aquamarine_dye", 0xFF2C7D7F),
+            Map.entry("fluorescent_dye", 0xFFEEE9B6),
+            Map.entry("mint_dye", 0xFF89E8B8),
+            Map.entry("maroon_dye", 0xFF910000),
+            Map.entry("bubblegum_dye", 0xFFF771C6),
+            Map.entry("lavender_dye", 0xFFDD99FF),
+            Map.entry("persimmon_dye", 0xFFD24119),
+            Map.entry("cherenkov_dye", 0xFF0198CF),
+            Map.entry("amber_dye", 0xFFD37319),
+            Map.entry("honey_dye", 0xFFFFB446),
+            Map.entry("ultramarine_dye", 0xFF5649FF),
+            Map.entry("spring_green_dye", 0xFFC3FF99),
+            Map.entry("rose_dye", 0xFFFF2865),
+            Map.entry("navy_dye", 0xFF1C2871),
+            Map.entry("icy_blue_dye", 0xFF9EEAFF),
+            Map.entry("wine_dye", 0xFF721E5B),
+            Map.entry("conifer_dye", 0xFFBADA55)
+    );
+
+    public static boolean isDye(ItemStack stack) {
+        return dyenamicsColor(stack) != null || stack.getItem() instanceof DyeItem;
+    }
+
+    public static int dyeColor(ItemStack stack) {
+        Integer extra = dyenamicsColor(stack);
+        return extra != null ? extra : ((DyeItem) stack.getItem()).getDyeColor().getTextureDiffuseColor();
+    }
+
+    private static Integer dyenamicsColor(ItemStack stack) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("dyenamics") ? DYENAMICS_COLORS.get(id.getPath()) : null;
     }
 }

@@ -1,6 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
 
-import net.minecraft.world.item.DyeItem;
+import net.luckystudio.cozyhome.util.ModColorHandler;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -140,8 +140,8 @@ public class ChairBlock extends AbstractSeatBlock implements TuckableBlock, Simp
             // Get the item stack that is currently stored in the block
             ItemStack storedItem = chairBlockEntity.getTheItem();
             // Check if the item in hand is a valid tool or weapon.
-            if (stack.getItem() instanceof DyeItem dyeItem && chairBlockEntity.hasDyeableCushion()) {
-                if (!chairBlockEntity.dyeCushion(dyeItem.getDyeColor().getTextureDiffuseColor())) {
+            if (ModColorHandler.isDye(stack) && chairBlockEntity.hasDyeableCushion()) {
+                if (!chairBlockEntity.dyeCushion(ModColorHandler.dyeColor(stack))) {
                     player.displayClientMessage(Component.translatable("message.cozyhome.same_color"), true);
                     return ItemInteractionResult.SUCCESS;
                 }

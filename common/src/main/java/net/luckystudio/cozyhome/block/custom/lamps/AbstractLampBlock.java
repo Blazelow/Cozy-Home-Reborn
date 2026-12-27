@@ -20,7 +20,6 @@ import net.minecraft.util.FastColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -105,8 +104,8 @@ public abstract class AbstractLampBlock extends BaseEntityBlock implements Conne
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (world.getBlockEntity(pos) instanceof LampBlockEntity lampBlockEntity) {
             VerticalLinearConnectionBlock connection = state.getValue(CONNECTION);
-                if (isDyeable() && stack.getItem() instanceof DyeItem dyeItem) {
-                    final int itemColor = dyeItem.getDyeColor().getTextureDiffuseColor();
+                if (isDyeable() && ModColorHandler.isDye(stack)) {
+                    final int itemColor = ModColorHandler.dyeColor(stack);
                     final int blockColor = ModColorHandler.getBlockColor(lampBlockEntity, -17170434);
                     final int newColor = FastColor.ARGB32.average(blockColor, itemColor);
                     if (blockColor == newColor) {

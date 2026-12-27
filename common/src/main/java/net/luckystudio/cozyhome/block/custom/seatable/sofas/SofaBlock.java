@@ -30,7 +30,6 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -130,9 +129,9 @@ public class SofaBlock extends AbstractSeatBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         // Check if the block at the given position has an ItemRackBlockEntity associated with it.
         if (world.getBlockEntity(pos) instanceof SofaBlockEntity sofaBlockEntity) {
-            if (stack.getItem() instanceof DyeItem dyeItem) {
+            if (ModColorHandler.isDye(stack)) {
                 if (sofaBlockEntity.hasDyeableCushion() && sofaBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromRotation(state), 2, -0.2618F)) {
-                    if (!sofaBlockEntity.dyeCushion(dyeItem.getDyeColor().getTextureDiffuseColor())) {
+                    if (!sofaBlockEntity.dyeCushion(ModColorHandler.dyeColor(stack))) {
                         player.displayClientMessage(Component.translatable("message.cozyhome.same_color"), true);
                         return ItemInteractionResult.SUCCESS;
                     }
@@ -140,7 +139,7 @@ public class SofaBlock extends AbstractSeatBlock {
                     world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
                     return ItemInteractionResult.SUCCESS;
                 }
-                final int itemColor = dyeItem.getDyeColor().getTextureDiffuseColor();
+                final int itemColor = ModColorHandler.dyeColor(stack);
                 final int blockColor = ModColorHandler.getBlockColor(sofaBlockEntity, -17170434);
                 final int newColor = FastColor.ARGB32.average(blockColor, itemColor);
                 if (blockColor == newColor) {

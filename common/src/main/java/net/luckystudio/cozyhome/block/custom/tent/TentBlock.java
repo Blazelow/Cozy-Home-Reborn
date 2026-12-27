@@ -14,7 +14,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -93,9 +92,9 @@ public class TentBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof DyeItem dyeItem) {
+        if (ModColorHandler.isDye(stack)) {
             if (world.getBlockEntity(pos) instanceof TentBlockEntity tent) {
-                int itemColor = dyeItem.getDyeColor().getTextureDiffuseColor();
+                int itemColor = ModColorHandler.dyeColor(stack);
                 int blockColor = ModColorHandler.getBlockColor(tent, DEFAULT_COLOR);
                 int newColor = FastColor.ARGB32.average(blockColor, itemColor);
                 if (blockColor == newColor) {
