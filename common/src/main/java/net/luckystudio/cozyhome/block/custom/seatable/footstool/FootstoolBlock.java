@@ -88,9 +88,9 @@ public class FootstoolBlock extends BaseEntityBlock implements SeatBlock, ItemTo
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.has(DataComponents.DYE)) {
+        if (ModColorHandler.isDye(stack)) {
             if (world.getBlockEntity(pos) instanceof FootstoolBlockEntity footstool) {
-                int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
+                int itemColor = ModColorHandler.dyeColor(stack);
                 int blockColor = ModColorHandler.getBlockColor(footstool, DEFAULT_COLOR);
                 int newColor = ARGB.average(blockColor, itemColor);
                 if (blockColor == newColor) {

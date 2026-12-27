@@ -163,9 +163,9 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
             // Get the item stack that is currently stored in the block
             ItemStack storedItem = couchBlockEntity.getTheItem();
 
-            if (stack.has(DataComponents.DYE)) {
+            if (ModColorHandler.isDye(stack)) {
                 if (couchBlockEntity.hasDyeableCushion() && couchBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromShape(state) + 180, 1, -0.3927F)) {
-                    if (!couchBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                    if (!couchBlockEntity.dyeCushion(ModColorHandler.dyeColor(stack))) {
                         player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
                         return InteractionResult.SUCCESS;
                     }
@@ -173,7 +173,7 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
                     world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
                     return InteractionResult.SUCCESS;
                 }
-                final int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
+                final int itemColor = ModColorHandler.dyeColor(stack);
                 final int blockColor = ModColorHandler.getBlockColor(couchBlockEntity, -17170434);
                 final int newColor = ARGB.average(blockColor, itemColor);
                 if (blockColor == newColor) {

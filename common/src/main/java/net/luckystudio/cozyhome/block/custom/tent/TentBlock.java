@@ -91,9 +91,9 @@ public class TentBlock extends BaseEntityBlock implements ItemTooltipProvider {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.has(DataComponents.DYE)) {
+        if (ModColorHandler.isDye(stack)) {
             if (world.getBlockEntity(pos) instanceof TentBlockEntity tent) {
-                int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
+                int itemColor = ModColorHandler.dyeColor(stack);
                 int blockColor = ModColorHandler.getBlockColor(tent, DEFAULT_COLOR);
                 int newColor = ARGB.average(blockColor, itemColor);
                 if (blockColor == newColor) {

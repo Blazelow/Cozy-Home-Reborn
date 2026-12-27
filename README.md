@@ -48,6 +48,11 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 - Collisions, seating, dyeing and water
 - Mirrors show your character, not the room
 
+<p align="center"><img src=".github/readme/compatibility.png" alt="Compatibility"></p>
+
+- **Create:** sinks and bathtubs take its honey and chocolate
+- **Dyenamics:** its 18 extra dyes colour seats, cushions, lamps and the tent
+
 <p align="center"><img src=".github/readme/links.png" alt="Links"></p>
 
 <p align="center">

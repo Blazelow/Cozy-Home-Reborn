@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
+import net.luckystudio.cozyhome.util.ModColorHandler;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -140,8 +141,8 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
             // Get the item stack that is currently stored in the block
             ItemStack storedItem = chairBlockEntity.getTheItem();
             // Check if the item in hand is a valid tool or weapon.
-            if (stack.has(DataComponents.DYE) && chairBlockEntity.hasDyeableCushion()) {
-                if (!chairBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+            if (ModColorHandler.isDye(stack) && chairBlockEntity.hasDyeableCushion()) {
+                if (!chairBlockEntity.dyeCushion(ModColorHandler.dyeColor(stack))) {
                     player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
                     return InteractionResult.SUCCESS;
                 }

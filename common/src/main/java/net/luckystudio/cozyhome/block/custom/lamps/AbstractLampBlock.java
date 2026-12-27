@@ -105,8 +105,8 @@ public abstract class AbstractLampBlock extends BaseEntityBlock implements ItemT
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (world.getBlockEntity(pos) instanceof LampBlockEntity lampBlockEntity) {
             VerticalLinearConnectionBlock connection = state.getValue(CONNECTION);
-                if (isDyeable() && stack.has(DataComponents.DYE)) {
-                    final int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
+                if (isDyeable() && ModColorHandler.isDye(stack)) {
+                    final int itemColor = ModColorHandler.dyeColor(stack);
                     final int blockColor = ModColorHandler.getBlockColor(lampBlockEntity, -17170434);
                     final int newColor = ARGB.average(blockColor, itemColor);
                     if (blockColor == newColor) {
