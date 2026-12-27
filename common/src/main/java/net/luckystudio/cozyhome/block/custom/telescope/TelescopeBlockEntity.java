@@ -29,6 +29,7 @@ public class TelescopeBlockEntity extends BlockEntity {
     }
 
     public void setYaw(float yaw) {
+        if (this.yaw == yaw) return;
         this.yaw = yaw;
         updateListeners();
     }
@@ -38,7 +39,9 @@ public class TelescopeBlockEntity extends BlockEntity {
     }
 
     public void setPitch(float pitch) {
-        this.pitch = Math.clamp(pitch, -maxPitchAngle, maxPitchAngle);
+        float clamped = Math.clamp(pitch, -maxPitchAngle, maxPitchAngle);
+        if (this.pitch == clamped) return;
+        this.pitch = clamped;
         updateListeners();
     }
 

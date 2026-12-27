@@ -12,7 +12,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.luckystudio.cozyhome.CozyHome;
+import net.luckystudio.cozyhome.network.SkyTiltPayload;
 import net.luckystudio.cozyhome.platform.Platform;
 import net.luckystudio.cozyhome.util.ModFlammableBlocks;
 import net.luckystudio.cozyhome.util.ModFuels;
@@ -25,6 +27,7 @@ public class CozyHomeNeoForge {
 
         modEventBus.addListener(CozyHomeNeoForge::onRegister);
         modEventBus.addListener(CozyHomeNeoForge::onCommonSetup);
+        modEventBus.addListener(CozyHomeNeoForge::onRegisterPayloads);
 
         NeoForge.EVENT_BUS.addListener(CozyHomeNeoForge::onFurnaceFuel);
     }
@@ -35,6 +38,11 @@ public class CozyHomeNeoForge {
      */
     private static void onRegister(RegisterEvent event) {
         CozyHome.registerContent();
+    }
+
+    private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").optional().playToServer(SkyTiltPayload.TYPE, SkyTiltPayload.CODEC,
+                (payload, context) -> payload.apply(context.player()));
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
