@@ -5,8 +5,7 @@
   "name": "${mod_name}",
   "description": "${mod_description}",
   "authors": [
-    "LuckyOwl",
-    "DipChip"
+    "LuckyOwl"
   ],
   "contact": {
     "sources": "https://github.com/Blazelow/Cozy-Home-Unofficial-Port"
