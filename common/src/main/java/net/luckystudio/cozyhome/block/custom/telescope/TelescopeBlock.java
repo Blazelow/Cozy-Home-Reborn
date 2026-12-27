@@ -279,38 +279,34 @@ public class TelescopeBlock extends BaseEntityBlock implements ItemTooltipProvid
     /** How many degrees off the moon the telescope may point and still count as aimed at it (about what the scope shows). */
     private static final float AIM_TOLERANCE = 10.0F;
 
-    /** True when the telescope points at the sun (which is up), using the game's own sun angle. */
-    public static boolean isFacingSun(Level world, BlockPos pos, float rawYaw, float pitchUp) {
-        if (world.dimension() != Level.OVERWORLD) return false;
-        return isLookingAt(getSkyAngle(world, pos, EnvironmentAttributes.SUN_ANGLE), rawYaw, pitchUp);
+    public static boolean isFacingSun(Level world, BlockPos pos, float rawYaw, float pitchUp, float skyTilt) {
+        if (world.dimension() != Level.OVERWORLD || world.isRaining() || !world.canSeeSky(pos)) return false;
+        return isLookingAt(getSkyAngle(world, pos, EnvironmentAttributes.SUN_ANGLE), skyTilt, rawYaw, pitchUp);
     }
 
-    /** True at night when the telescope points at the moon, using the game's own sun and moon angles. */
-    public static boolean isFacingMoon(Level world, BlockState state, BlockPos pos, float rawYaw, float pitch) {
+    public static boolean isFacingMoon(Level world, BlockState state, BlockPos pos, float rawYaw, float pitch, float skyTilt) {
         if (world.dimension() != Level.OVERWORLD) return false;
-        // Night: the sun is below (or barely above) the horizon
         if (Math.cos(Math.toRadians(getSkyAngle(world, pos, EnvironmentAttributes.SUN_ANGLE))) > 0.1) return false;
-        return isLookingAt(getSkyAngle(world, pos, EnvironmentAttributes.MOON_ANGLE), rawYaw, pitch);
+        return isLookingAt(getSkyAngle(world, pos, EnvironmentAttributes.MOON_ANGLE), skyTilt, rawYaw, pitch);
     }
 
     private static double getSkyAngle(Level world, BlockPos pos, EnvironmentAttribute<Float> attribute) {
         return world.environmentAttributes().getValue(attribute, pos);
     }
 
-    /**
-     * The sky angle (degrees) puts a body at (-sin a, cos a, 0): straight up at 0, on the east horizon at 270 and the
-     * west horizon at 90. Compares that direction with where the player looks (yaw, and pitch with up positive).
-     */
-    private static boolean isLookingAt(double skyAngleDegrees, float rawYaw, float pitchUp) {
+    private static boolean isLookingAt(double skyAngleDegrees, float skyTilt, float rawYaw, float pitchUp) {
         double angle = Math.toRadians(skyAngleDegrees);
+        double tilt = Math.toRadians(skyTilt);
         double bodyX = -Math.sin(angle);
-        double bodyY = Math.cos(angle);
-        if (bodyY < 0.0) return false; // below the horizon
+        double bodyY = Math.cos(tilt) * Math.cos(angle);
+        double bodyZ = -Math.sin(tilt) * Math.cos(angle);
+        if (bodyY < 0.0) return false;
         double yaw = Math.toRadians(rawYaw);
         double pitch = Math.toRadians(pitchUp);
         double lookX = -Math.sin(yaw) * Math.cos(pitch);
         double lookY = Math.sin(pitch);
-        double dot = lookX * bodyX + lookY * bodyY;
+        double lookZ = Math.cos(yaw) * Math.cos(pitch);
+        double dot = lookX * bodyX + lookY * bodyY + lookZ * bodyZ;
         return Math.toDegrees(Math.acos(Math.max(-1.0, Math.min(1.0, dot)))) <= AIM_TOLERANCE;
     }
 

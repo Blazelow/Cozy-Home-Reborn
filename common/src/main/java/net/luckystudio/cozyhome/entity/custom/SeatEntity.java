@@ -2,6 +2,9 @@ package net.luckystudio.cozyhome.entity.custom;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.core.Direction;
+import net.luckystudio.cozyhome.client.SkyTiltSender;
+import net.luckystudio.cozyhome.client.SunGlare;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -35,11 +38,19 @@ public class SeatEntity extends Entity {
     private Component moonMessage;
     private int moonMessageTick;
     private boolean wasAimedAtSun = false;
+    private int sunTicks;
+    private float skyTilt;
+    private static final int SUN_LIMIT_TICKS = 60;
+    private static final int SUN_DAMAGE_INTERVAL = 20;
     private int ticksWithoutSeat;
 
 
     public SeatEntity(EntityType<? extends Entity> entityType, Level world) {
         super(entityType, world);
+    }
+
+    public void setSkyTilt(float degrees) {
+        if (Float.isFinite(degrees)) this.skyTilt = Math.max(-90.0F, Math.min(90.0F, degrees));
     }
 
     @Override
@@ -97,8 +108,15 @@ public class SeatEntity extends Entity {
                     BlockState telescopeBlockState = this.level().getBlockState(this.blockPosition());
                     telescopeBlockEntity.setYaw(livingEntity.getYRot() - telescopeBlockState.getValue(TelescopeBlock.FACING).toYRot());
                     telescopeBlockEntity.setPitch(-livingEntity.getXRot());
+                    if (world.isClientSide() && this.tickCount % 10 == 1 && livingEntity instanceof Player rider && rider.isLocalPlayer()) {
+                        SkyTiltSender.send();
+                    }
+                    if (world.isClientSide() && livingEntity instanceof Player watcher && watcher.isLocalPlayer()
+                            && TelescopeBlock.isFacingSun(world, blockPosition(), livingEntity.getYRot(), -livingEntity.getXRot(), SkyTiltSender.shaderSunTilt())) {
+                        SunGlare.look();
+                    }
                     boolean aimedAtMoon = !world.isClientSide()
-                            && TelescopeBlock.isFacingMoon(world, telescopeBlockState, blockPosition(), livingEntity.getYRot(), -livingEntity.getXRot());
+                            && TelescopeBlock.isFacingMoon(world, telescopeBlockState, blockPosition(), livingEntity.getYRot(), -livingEntity.getXRot(), skyTilt);
                     // Show the moon info when the telescope gets aimed at the moon. The same text stays up (it is sent again
                     // every couple of seconds so it does not fade) and only changes to a new fact after a while.
                     if (aimedAtMoon && livingEntity instanceof Player player) {
@@ -111,13 +129,27 @@ public class SeatEntity extends Entity {
                         }
                     }
                     wasAimedAtMoon = aimedAtMoon;
-                    // Looking at the sun through the telescope is blinding
-                    boolean aimedAtSun = !world.isClientSide() && TelescopeBlock.isFacingSun(world, blockPosition(), livingEntity.getYRot(), -livingEntity.getXRot());
-                    if (aimedAtSun && livingEntity instanceof Player sunPlayer && (!wasAimedAtSun || this.tickCount % 40 == 0)) {
-                        sunPlayer.sendOverlayMessage(Component.translatable("message.cozyhome.telescope.sun_blinding"));
+                    boolean aimedAtSun = !world.isClientSide() && TelescopeBlock.isFacingSun(world, blockPosition(), livingEntity.getYRot(), -livingEntity.getXRot(), skyTilt);
+                    if (aimedAtSun && livingEntity instanceof Player sunPlayer) {
+                        if (!wasAimedAtSun || this.tickCount % 40 == 0) {
+                            sunPlayer.sendOverlayMessage(Component.translatable("message.cozyhome.telescope.sun_blinding"));
+                        }
+                        if (!sunPlayer.isCreative() && !sunPlayer.isSpectator() && ++sunTicks >= SUN_LIMIT_TICKS) {
+                            if (sunPlayer.getHealth() > 2.0F) {
+                                sunPlayer.hurtServer((ServerLevel) world, world.damageSources().magic(), 2.0F);
+                            }
+                            sunPlayer.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
+                            if (sunPlayer.getHealth() > 2.0F) {
+                                sunTicks = SUN_LIMIT_TICKS - SUN_DAMAGE_INTERVAL;
+                            } else {
+                                sunPlayer.stopRiding();
+                                sunTicks = 0;
+                            }
+                        }
+                    } else {
+                        sunTicks = 0;
                     }
                     wasAimedAtSun = aimedAtSun;
-                    telescopeBlockEntity.setChanged();
                 }
             }
         }

@@ -87,10 +87,17 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         Vec3 center = new Vec3(blockPos.getX() + 0.5, blockPos.getY() + waterHoldingBlock.getLiquidLevelHeight(state), blockPos.getZ() + 0.5);
 
         // Spawn particles
-        world.addParticle(dripParticle, centerTop.x, centerTop.y, centerTop.z, 0.0, 0.0, 0.0);
+        boolean tapStream = state.getBlock() instanceof AbstractSinkBlock && pullingLiquid == ContainsBlock.WATER;
+        if (!tapStream) world.addParticle(dripParticle, centerTop.x, centerTop.y, centerTop.z, 0.0, 0.0, 0.0);
         world.addParticle(splashParticle, center.x, center.y, center.z, 0.0, 0.0, 0.0);
 
         // Update timer and level
+        if (tapStream && state.getValue(ModProperties.FILLED_LEVEL_0_3) == 0) {
+            waterHoldingBlock.addLiquid(state, world, blockPos, pullState, pullDirection);
+            blockEntity.timer = -20;
+            return;
+        }
+
         blockEntity.timer++;
 
         if (blockEntity.timer < 20) return;

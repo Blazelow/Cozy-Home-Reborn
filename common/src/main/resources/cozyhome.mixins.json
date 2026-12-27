@@ -13,6 +13,9 @@
   "client": [
     "AbstractClientPlayerMixin",
     "ScrollWheelHandlerMixin",
-    "CameraMixin"
+    "CameraMixin",
+    "HudMixin",
+    "SodiumWaterMixin",
+    "CreativeScreenMixin"
   ]
 }

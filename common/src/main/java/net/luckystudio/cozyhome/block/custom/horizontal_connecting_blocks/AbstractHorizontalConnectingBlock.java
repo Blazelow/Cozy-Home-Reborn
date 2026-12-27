@@ -14,41 +14,29 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
+import net.luckystudio.cozyhome.block.util.Connections;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.interfaces.AllSidesConnectingBlock;
 import org.jetbrains.annotations.Nullable;
 public abstract class AbstractHorizontalConnectingBlock extends Block implements SimpleWaterloggedBlock, AllSidesConnectingBlock {
-    public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
-    public static final BooleanProperty EAST = BlockStateProperties.EAST;
-    public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
-    public static final BooleanProperty WEST = BlockStateProperties.WEST;
-    public static final BooleanProperty NORTH_EAST = ModProperties.NORTH_EAST;
-    public static final BooleanProperty NORTH_WEST = ModProperties.NORTH_WEST;
-    public static final BooleanProperty SOUTH_EAST = ModProperties.SOUTH_EAST;
-    public static final BooleanProperty SOUTH_WEST = ModProperties.SOUTH_WEST;
+    public static final IntegerProperty CONNECTIONS = ModProperties.CONNECTIONS;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public AbstractHorizontalConnectingBlock(BlockBehaviour.Properties settings) {
         super(settings);
         this.registerDefaultState(
                 this.stateDefinition.any()
-                        .setValue(NORTH, false)
-                        .setValue(EAST, false)
-                        .setValue(SOUTH, false)
-                        .setValue(WEST, false)
-                        .setValue(NORTH_EAST, false)
-                        .setValue(NORTH_WEST, false)
-                        .setValue(SOUTH_EAST, false)
-                        .setValue(SOUTH_WEST, false)
+                        .setValue(CONNECTIONS, 0)
                         .setValue(WATERLOGGED, false)
         );
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(NORTH, EAST, SOUTH, WEST, NORTH_EAST, NORTH_WEST, SOUTH_EAST, SOUTH_WEST, WATERLOGGED);
+        builder.add(CONNECTIONS, WATERLOGGED);
     }
 
     @Override
@@ -59,14 +47,7 @@ public abstract class AbstractHorizontalConnectingBlock extends Block implements
         FluidState fluidState = ctx.getLevel().getFluidState(ctx.getClickedPos());
         boolean bl = fluidState.getType() == Fluids.WATER;
         return state
-                .setValue(NORTH, checkDirectionalNeighbor(state, Direction.NORTH, world, pos))
-                .setValue(EAST, checkDirectionalNeighbor(state, Direction.EAST, world, pos))
-                .setValue(SOUTH, checkDirectionalNeighbor(state, Direction.SOUTH, world, pos))
-                .setValue(WEST, checkDirectionalNeighbor(state, Direction.WEST, world, pos))
-                .setValue(NORTH_EAST, checkDiagonalNeighbor(state, Direction.NORTH, Direction.EAST, world, pos))
-                .setValue(NORTH_WEST, checkDiagonalNeighbor(state, Direction.NORTH, Direction.WEST, world, pos))
-                .setValue(SOUTH_EAST, checkDiagonalNeighbor(state, Direction.SOUTH, Direction.EAST, world, pos))
-                .setValue(SOUTH_WEST, checkDiagonalNeighbor(state, Direction.SOUTH, Direction.WEST, world, pos))
+                .setValue(CONNECTIONS, connectionsAt(state, world, pos))
                 .setValue(WATERLOGGED, bl);
     }
 
@@ -75,42 +56,28 @@ public abstract class AbstractHorizontalConnectingBlock extends Block implements
         if (state.getValue(WATERLOGGED)) {
             tickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
         }
-        return state
-                .setValue(NORTH, checkDirectionalNeighbor(state, Direction.NORTH, world, pos))
-                .setValue(EAST, checkDirectionalNeighbor(state, Direction.EAST, world, pos))
-                .setValue(SOUTH, checkDirectionalNeighbor(state, Direction.SOUTH, world, pos))
-                .setValue(WEST, checkDirectionalNeighbor(state, Direction.WEST, world, pos))
-                .setValue(NORTH_EAST, checkDiagonalNeighbor(state, Direction.NORTH, Direction.EAST, world, pos))
-                .setValue(NORTH_WEST, checkDiagonalNeighbor(state, Direction.NORTH, Direction.WEST, world, pos))
-                .setValue(SOUTH_EAST, checkDiagonalNeighbor(state, Direction.SOUTH, Direction.EAST, world, pos))
-                .setValue(SOUTH_WEST, checkDiagonalNeighbor(state, Direction.SOUTH, Direction.WEST, world, pos));
+        return state.setValue(CONNECTIONS, connectionsAt(state, world, pos));
     }
 
-    private boolean checkDirectionalNeighbor(BlockState state, Direction direction, LevelReader world, BlockPos pos) {
-        BlockPos targetPos = pos.relative(direction);
-        return isMatchingBlock(state, world.getBlockState(targetPos));
+    private int connectionsAt(BlockState state, LevelReader world, BlockPos pos) {
+        int mask = 0;
+        if (connectsTo(state, world, pos.north())) mask |= Connections.NORTH;
+        if (connectsTo(state, world, pos.east())) mask |= Connections.EAST;
+        if (connectsTo(state, world, pos.south())) mask |= Connections.SOUTH;
+        if (connectsTo(state, world, pos.west())) mask |= Connections.WEST;
+        if (Connections.hasAll(mask, Connections.NORTH | Connections.EAST) && connectsTo(state, world, pos.north().east())) mask |= Connections.NORTH_EAST;
+        if (Connections.hasAll(mask, Connections.SOUTH | Connections.EAST) && connectsTo(state, world, pos.south().east())) mask |= Connections.SOUTH_EAST;
+        if (Connections.hasAll(mask, Connections.SOUTH | Connections.WEST) && connectsTo(state, world, pos.south().west())) mask |= Connections.SOUTH_WEST;
+        if (Connections.hasAll(mask, Connections.NORTH | Connections.WEST) && connectsTo(state, world, pos.north().west())) mask |= Connections.NORTH_WEST;
+        return Connections.index(mask);
     }
 
-    private boolean checkDiagonalNeighbor(BlockState state, Direction direction1, Direction direction2, LevelReader world, BlockPos pos) {
-        // Ensure both adjacent directions (e.g., NORTH and EAST) are set to true in the state
-        BooleanProperty property1 = getDirectionalProperty(direction1);
-        BooleanProperty property2 = getDirectionalProperty(direction2);
-
-        if (!state.getValue(property1) || !state.getValue(property2)) return false;
-
-        // Check the diagonal position offset by direction1 and direction2
-        BlockPos targetPos = pos.relative(direction1).relative(direction2);
-        return isMatchingBlock(state, world.getBlockState(targetPos));
+    private boolean connectsTo(BlockState state, LevelReader world, BlockPos target) {
+        return isMatchingBlock(state, world.getBlockState(target));
     }
 
-    private BooleanProperty getDirectionalProperty(Direction direction) {
-        return switch (direction) {
-            case NORTH -> NORTH;
-            case EAST -> EAST;
-            case SOUTH -> SOUTH;
-            case WEST -> WEST;
-            default -> throw new IllegalArgumentException("Invalid direction for diagonal neighbor check");
-        };
+    public static boolean isConnected(BlockState state, int side) {
+        return Connections.hasAll(Connections.mask(state.getValue(CONNECTIONS)), side);
     }
 
     @Override
@@ -125,63 +92,11 @@ public abstract class AbstractHorizontalConnectingBlock extends Block implements
 
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {
-        switch (rotation) {
-            case CLOCKWISE_180:
-                return state
-                        .setValue(NORTH, state.getValue(SOUTH))
-                        .setValue(SOUTH, state.getValue(NORTH))
-                        .setValue(EAST, state.getValue(WEST))
-                        .setValue(WEST, state.getValue(EAST))
-                        .setValue(NORTH_EAST, state.getValue(SOUTH_WEST))
-                        .setValue(NORTH_WEST, state.getValue(SOUTH_EAST))
-                        .setValue(SOUTH_EAST, state.getValue(NORTH_WEST))
-                        .setValue(SOUTH_WEST, state.getValue(NORTH_EAST));
-            case COUNTERCLOCKWISE_90:
-                return state
-                        .setValue(NORTH, state.getValue(EAST))
-                        .setValue(SOUTH, state.getValue(WEST))
-                        .setValue(EAST, state.getValue(SOUTH))
-                        .setValue(WEST, state.getValue(NORTH))
-                        .setValue(NORTH_EAST, state.getValue(SOUTH_EAST))
-                        .setValue(SOUTH_EAST, state.getValue(SOUTH_WEST))
-                        .setValue(SOUTH_WEST, state.getValue(NORTH_WEST))
-                        .setValue(NORTH_WEST, state.getValue(NORTH_EAST));
-            case CLOCKWISE_90:
-                return state
-                        .setValue(NORTH, state.getValue(WEST))
-                        .setValue(SOUTH, state.getValue(EAST))
-                        .setValue(EAST, state.getValue(NORTH))
-                        .setValue(WEST, state.getValue(SOUTH))
-                        .setValue(NORTH_EAST, state.getValue(NORTH_WEST))
-                        .setValue(NORTH_WEST, state.getValue(SOUTH_WEST))
-                        .setValue(SOUTH_WEST, state.getValue(SOUTH_EAST))
-                        .setValue(SOUTH_EAST, state.getValue(NORTH_EAST));
-            default:
-                return state;
-        }
+        return state.setValue(CONNECTIONS, Connections.rotate(state.getValue(CONNECTIONS), rotation));
     }
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        switch (mirror) {
-            case LEFT_RIGHT:
-                return state
-                        .setValue(NORTH, state.getValue(SOUTH))
-                        .setValue(SOUTH, state.getValue(NORTH))
-                        .setValue(NORTH_EAST, state.getValue(SOUTH_EAST))
-                        .setValue(SOUTH_EAST, state.getValue(NORTH_EAST))
-                        .setValue(NORTH_WEST, state.getValue(SOUTH_WEST))
-                        .setValue(SOUTH_WEST, state.getValue(NORTH_WEST));
-            case FRONT_BACK:
-                return state
-                        .setValue(EAST, state.getValue(WEST))
-                        .setValue(WEST, state.getValue(EAST))
-                        .setValue(NORTH_EAST, state.getValue(NORTH_WEST))
-                        .setValue(NORTH_WEST, state.getValue(NORTH_EAST))
-                        .setValue(SOUTH_EAST, state.getValue(SOUTH_WEST))
-                        .setValue(SOUTH_WEST, state.getValue(SOUTH_EAST));
-            default:
-                return super.mirror(state, mirror);
-        }
+        return state.setValue(CONNECTIONS, Connections.mirror(state.getValue(CONNECTIONS), mirror));
     }
 }

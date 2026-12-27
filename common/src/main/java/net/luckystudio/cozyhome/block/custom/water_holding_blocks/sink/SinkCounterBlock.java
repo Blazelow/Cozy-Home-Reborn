@@ -1,4 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +26,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 public class SinkCounterBlock extends AbstractSinkBlock implements ItemTooltipProvider, WaterHoldingBlock {
+    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
 
     public static final VoxelShape COUNTER_TOP = Shapes.box(0, 12, 0, 16, 16, 16);
 
@@ -43,7 +46,7 @@ public class SinkCounterBlock extends AbstractSinkBlock implements ItemTooltipPr
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return getShape(state);
+        return this.shapes.computeIfAbsent(state, this::getShape);
     }
 
     private VoxelShape getShape(BlockState state) {
