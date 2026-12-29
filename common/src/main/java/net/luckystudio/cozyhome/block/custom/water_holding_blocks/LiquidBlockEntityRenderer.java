@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.block.state.BlockState;
@@ -72,7 +71,7 @@ public class LiquidBlockEntityRenderer<T extends AbstractWaterHoldingBlockEntity
         }
         boolean tub = state.tub;
         float height = tub ? (state.level == 1 ? 7 : 11) : 9 + state.level * 2;
-        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), (matrix, buffer) -> {
+        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(sprite.atlasLocation()), (matrix, buffer) -> {
             if (tub) {
                 surface(matrix, buffer, sprite, color, light, height, 2, 2, 14, 16, 2, 0, 14, 14);
                 surface(matrix, buffer, sprite, color, light, height, 2, 16, 14, 30, 2, 2, 14, 16);
