@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:warped_stem"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cozyhome:warped_stump_chair"
+  }
+}

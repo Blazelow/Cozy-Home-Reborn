@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:crimson_stem"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cozyhome:crimson_stump_chair"
+  }
+}

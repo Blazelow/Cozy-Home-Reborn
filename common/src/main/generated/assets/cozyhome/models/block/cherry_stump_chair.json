@@ -1,0 +1,9 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/cherry_stump",
+    "particle": "minecraft:block/stripped_cherry_log",
+    "1": "cozyhome:block/cherry_stump"
+  },
+  "render_type": "minecraft:cutout"
+}

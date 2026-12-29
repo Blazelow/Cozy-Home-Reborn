@@ -1,5 +1,10 @@
 package net.luckystudio.cozyhome.neoforge;
 
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.client.Minecraft;
+import net.luckystudio.cozyhome.client.FluidLooks;
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.LiquidBlockEntityRenderer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
@@ -46,6 +51,12 @@ public class CozyHomeNeoForgeClient {
 
     private static void clientSetup(FMLClientSetupEvent event) {
         ClientRegistrations.mirrorScreen();
+        FluidLooks.set((fluid, level, pos) -> {
+            IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(fluid);
+            return new FluidLooks.Look(
+                    Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(look.getStillTexture(fluid, level, pos)),
+                    look.getTintColor(fluid, level, pos));
+        });
         event.enqueueWork(() -> {
             for (Block block : ModRenderLayers.cutoutBlocks()) {
                 ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout());
@@ -77,6 +88,8 @@ public class CozyHomeNeoForgeClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.SEAT_ENTITY, SeatRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.TELESCOPE_BLOCK_ENTITY, TelescopeBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.SINK_BLOCK_ENTITY, LiquidBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.BATHTUB_BLOCK_ENTITY, LiquidBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.ITEM_RACK_BLOCK_ENTITY, ToolRackBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.SOFA_BLOCK_ENTITY, SofaBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.COUCH_BLOCK_ENTITY, CouchBlockEntityRenderer::new);

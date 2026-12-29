@@ -1,11 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.toolrack;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.CommonComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -24,7 +21,6 @@ import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SpyglassItem;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -52,10 +48,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 
 /** A wall mounted rack that displays one tool or weapon. */
 public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
@@ -257,13 +251,6 @@ public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedB
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag type) {
-        super.appendHoverText(stack, context, tooltip, type);
-        tooltip.add(CommonComponents.EMPTY);
-        tooltip.add(Component.translatable("tooltip.cozyhome.block.can_hold").withStyle(ChatFormatting.GRAY));
-        tooltip.add(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.weapons_and_tools")));
-    }
 
     // Drops the displayed item when the rack is broken
     @Override

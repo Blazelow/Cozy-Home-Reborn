@@ -1,0 +1,9 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/dark_oak_stump",
+    "particle": "minecraft:block/stripped_dark_oak_log",
+    "1": "cozyhome:block/dark_oak_stump"
+  },
+  "render_type": "minecraft:cutout"
+}

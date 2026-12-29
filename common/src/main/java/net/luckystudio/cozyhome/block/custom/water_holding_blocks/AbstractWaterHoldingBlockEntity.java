@@ -1,5 +1,10 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks;
 
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderLookup;
 
 import net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink.AbstractSinkBlock;
@@ -29,6 +34,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
 
     public int timer;
     public int soupTime;
+    private Fluid liquid = Fluids.EMPTY;
 
     public AbstractWaterHoldingBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -36,11 +42,26 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         this.soupTime = 0;
     }
 
+    public Fluid getLiquid() {
+        return this.liquid;
+    }
+
+    public static Fluid getLiquid(BlockGetter world, BlockPos pos) {
+        return world.getBlockEntity(pos) instanceof AbstractWaterHoldingBlockEntity blockEntity ? blockEntity.liquid : Fluids.EMPTY;
+    }
+
+    public static void setLiquid(BlockGetter world, BlockPos pos, Fluid fluid) {
+        if (world.getBlockEntity(pos) instanceof AbstractWaterHoldingBlockEntity blockEntity) {
+            blockEntity.liquid = fluid;
+            blockEntity.setChanged();
+        }
+    }
+
     public static void tick(Level world, BlockPos blockPos, BlockState state, AbstractWaterHoldingBlockEntity blockEntity) {
 
         // Handle soup time
         if (blockEntity.soupTime > 0) {
-            if (state.getValue(ModProperties.CONTAINS) != ContainsBlock.WATER) blockEntity.soupTime = 0;
+            if (state.getValue(ModProperties.CONTAINS_ANY) != ContainsBlock.WATER) blockEntity.soupTime = 0;
             blockEntity.soupTime--;
         }
 
@@ -84,8 +105,8 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
 
         // Spawn particles
         boolean tapStream = state.getBlock() instanceof AbstractSinkBlock && pullingLiquid == ContainsBlock.WATER;
-        if (!tapStream) world.addParticle(dripParticle, centerTop.x, centerTop.y, centerTop.z, 0.0, 0.0, 0.0);
-        world.addParticle(splashParticle, center.x, center.y, center.z, 0.0, 0.0, 0.0);
+        if (!tapStream && pullingLiquid != ContainsBlock.OTHER) world.addParticle(dripParticle, centerTop.x, centerTop.y, centerTop.z, 0.0, 0.0, 0.0);
+        if (pullingLiquid != ContainsBlock.OTHER) world.addParticle(splashParticle, center.x, center.y, center.z, 0.0, 0.0, 0.0);
 
         // Update timer and level
         if (tapStream && state.getValue(ModProperties.FILLED_LEVEL_0_3) == 0) {
@@ -106,6 +127,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         super.saveAdditional(nbt, registryLookup);
         nbt.putInt("timer", this.timer);
         nbt.putInt("soupTime", this.soupTime);
+        if (this.liquid != Fluids.EMPTY) nbt.putString("liquid", BuiltInRegistries.FLUID.getKey(this.liquid).toString());
     }
 
     @Override
@@ -113,6 +135,8 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         super.loadAdditional(nbt, registryLookup);
         this.timer = nbt.getInt("timer");
         this.soupTime = nbt.getInt("soupTime");
+        ResourceLocation id = ResourceLocation.tryParse(nbt.getString("liquid"));
+        this.liquid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(id);
     }
 
     @Nullable

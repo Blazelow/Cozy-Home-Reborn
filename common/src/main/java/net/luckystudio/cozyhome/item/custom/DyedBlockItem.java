@@ -1,5 +1,8 @@
 package net.luckystudio.cozyhome.item.custom;
 
+import net.minecraft.world.item.TooltipFlag;
+import java.util.List;
+import net.luckystudio.cozyhome.util.ModTooltips;
 import net.minecraft.world.item.Item;
 
 import net.luckystudio.cozyhome.util.ModColorHandler;
@@ -21,5 +24,10 @@ public class DyedBlockItem extends BlockItem {
         int color = DyedItemColor.getOrDefault(stack, -393218); // Using 'this' as the BlockEntity
         Component colorName = ModColorHandler.getColorName(color);
         return colorName.copy().append(Component.literal(" ")).append(super.getName(stack));
+    }
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        ModTooltips.append(getBlock(), tooltip::add);
     }
 }

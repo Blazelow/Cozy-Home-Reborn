@@ -1,9 +1,7 @@
 package net.luckystudio.cozyhome.item.custom;
 
-import net.luckystudio.cozyhome.util.ModScreenTexts;
+import net.luckystudio.cozyhome.util.ModTooltips;
 import java.util.List;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.TooltipContext;
@@ -18,10 +16,6 @@ public class CushionItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
         super.appendHoverText(stack, context, tooltip, type);
-        tooltip.add(CommonComponents.EMPTY);
-        tooltip.add(Component.translatable("tooltip.cozyhome.applied_when_interacted_with").withStyle(ChatFormatting.GRAY));
-        tooltip.add(ModScreenTexts.entry().append(Component.translatable("blocks.cozyhome.chairs")));
-        tooltip.add(ModScreenTexts.entry().append(Component.translatable("blocks.cozyhome.sofas")));
-        tooltip.add(ModScreenTexts.entry().append(Component.translatable("blocks.cozyhome.couches")));
+        ModTooltips.cushion(tooltip::add);
     }
 }

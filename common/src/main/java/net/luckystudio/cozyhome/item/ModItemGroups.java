@@ -148,6 +148,17 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_MIRROR_STAND);
                         output.accept(ModBlocks.CRIMSON_MIRROR_STAND);
                         output.accept(ModBlocks.WARPED_MIRROR_STAND);
+                        output.accept(ModBlocks.STUMP_CHAIR);
+                        output.accept(ModBlocks.SPRUCE_STUMP_CHAIR);
+                        output.accept(ModBlocks.BIRCH_STUMP_CHAIR);
+                        output.accept(ModBlocks.JUNGLE_STUMP_CHAIR);
+                        output.accept(ModBlocks.ACACIA_STUMP_CHAIR);
+                        output.accept(ModBlocks.DARK_OAK_STUMP_CHAIR);
+                        output.accept(ModBlocks.MANGROVE_STUMP_CHAIR);
+                        output.accept(ModBlocks.CHERRY_STUMP_CHAIR);
+                        output.accept(ModBlocks.BAMBOO_STUMP_CHAIR);
+                        output.accept(ModBlocks.CRIMSON_STUMP_CHAIR);
+                        output.accept(ModBlocks.WARPED_STUMP_CHAIR);
                         output.accept(ModBlocks.OAK_BENCH);
                         output.accept(ModBlocks.SPRUCE_BENCH);
                         output.accept(ModBlocks.BIRCH_BENCH);
@@ -302,6 +313,17 @@ public class ModItemGroups {
                         output.accept(ModBlocks.GOLD_BATHTUB);
 
                         // LARGE STUMPS
+                        output.accept(ModBlocks.OAK_LARGE_STUMP);
+                        output.accept(ModBlocks.SPRUCE_LARGE_STUMP);
+                        output.accept(ModBlocks.BIRCH_LARGE_STUMP);
+                        output.accept(ModBlocks.JUNGLE_LARGE_STUMP);
+                        output.accept(ModBlocks.ACACIA_LARGE_STUMP);
+                        output.accept(ModBlocks.DARK_OAK_LARGE_STUMP);
+                        output.accept(ModBlocks.MANGROVE_LARGE_STUMP);
+                        output.accept(ModBlocks.CHERRY_LARGE_STUMP);
+                        output.accept(ModBlocks.BAMBOO_LARGE_STUMP);
+                        output.accept(ModBlocks.CRIMSON_LARGE_STUMP);
+                        output.accept(ModBlocks.WARPED_LARGE_STUMP);
 
                         // FOUNTAINS
                         output.accept(ModBlocks.STONE_BRICK_FOUNTAIN);

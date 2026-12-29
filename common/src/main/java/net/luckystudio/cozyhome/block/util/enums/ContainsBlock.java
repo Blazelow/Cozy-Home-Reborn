@@ -7,7 +7,8 @@ public enum ContainsBlock implements StringRepresentable {
     WATER("water"),
     LAVA("lava"),
     HONEY("honey"),
-    CHOCOLATE("chocolate");
+    CHOCOLATE("chocolate"),
+    OTHER("other");
 
     private final String name;
 

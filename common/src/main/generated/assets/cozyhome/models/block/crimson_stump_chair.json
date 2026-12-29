@@ -1,0 +1,9 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/crimson_stump",
+    "particle": "minecraft:block/stripped_crimson_stem",
+    "1": "cozyhome:block/crimson_stump"
+  },
+  "render_type": "minecraft:cutout"
+}

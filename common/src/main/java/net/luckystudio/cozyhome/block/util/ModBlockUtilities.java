@@ -25,7 +25,7 @@ public class ModBlockUtilities {
 
     // Returning a light level if the block contain LAVA
     public static ToIntFunction<BlockState> createLightLevelFromContainsBlockState(int litLevel) {
-        return state -> state.getValue(ModProperties.CONTAINS) == ContainsBlock.LAVA ? litLevel : 0;
+        return state -> contentsOf(state) == ContainsBlock.LAVA ? litLevel : 0;
     }
 
     public static void tryMelt(BlockState state, Level world, BlockPos pos, BlockState getMeltedState) {
@@ -64,8 +64,12 @@ public class ModBlockUtilities {
         return pos.below().getY() > world.getMinBuildHeight() + 1 && world.getBlockState(pos.below()).canBeReplaced();
     }
 
+    public static ContainsBlock contentsOf(BlockState state) {
+        return state.getValue(state.hasProperty(ModProperties.CONTAINS_ANY) ? ModProperties.CONTAINS_ANY : ModProperties.CONTAINS);
+    }
+
     public static int getColorFromContainsState(BlockState state, BlockAndTintGetter world, BlockPos pos) {
-        if (state.getValue(ModProperties.CONTAINS) == ContainsBlock.WATER){
+        if (contentsOf(state) == ContainsBlock.WATER){
             return BiomeColors.getAverageWaterColor(world, pos);
         }
         return -17170434;

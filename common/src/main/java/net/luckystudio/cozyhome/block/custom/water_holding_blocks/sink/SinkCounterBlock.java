@@ -4,17 +4,11 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -77,13 +71,6 @@ public class SinkCounterBlock extends AbstractSinkBlock implements WaterHoldingB
         return Shapes.join(baseShape, holeShape, BooleanOp.ONLY_FIRST);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag type) {
-        super.appendHoverText(stack, context, tooltip, type);
-        tooltip.add(Component.translatable("tooltip.cozyhome.pulls_water_from").withStyle(ChatFormatting.GRAY));
-        tooltip.add(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.behind")));
-        tooltip.add(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.below")));
-    }
 
     @Override
     public List<Direction> getDirectionsToPull(BlockState state) {

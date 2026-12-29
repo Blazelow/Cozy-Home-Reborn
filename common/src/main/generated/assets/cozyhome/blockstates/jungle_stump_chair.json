@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhome:block/jungle_stump_chair"
+    },
+    "facing=east": {
+      "model": "cozyhome:block/jungle_stump_chair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhome:block/jungle_stump_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhome:block/jungle_stump_chair",
+      "y": 270
+    }
+  }
+}

@@ -6,7 +6,8 @@
   "mixins": [
     "PlayerMixin",
     "InventoryMixin",
-    "EntityMixin"
+    "EntityMixin",
+    "BucketItemAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -16,6 +17,8 @@
     "CameraMixin",
     "GuiMixin",
     "SodiumWaterMixin",
-    "CreativeScreenMixin"
+    "CreativeScreenMixin",
+    "GuiGraphicsMixin",
+    "ClientTextTooltipAccessor"
   ]
 }

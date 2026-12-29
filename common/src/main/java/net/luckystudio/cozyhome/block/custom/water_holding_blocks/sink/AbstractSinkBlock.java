@@ -1,16 +1,14 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink;
 
-import net.luckystudio.cozyhome.platform.Platform;
+import net.minecraft.world.level.material.Fluid;
 import net.luckystudio.cozyhome.block.custom.water_holding_blocks.AbstractWaterHoldingBlockEntity;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
 import net.luckystudio.cozyhome.block.util.ModLiquidCompat;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.BlockPos;
@@ -19,8 +17,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.CommonComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -37,7 +33,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -70,7 +65,7 @@ public abstract class AbstractSinkBlock extends BaseEntityBlock implements Water
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     // Enum properties
-    public static final EnumProperty<ContainsBlock> CONTAINS = ModProperties.CONTAINS;
+    public static final EnumProperty<ContainsBlock> CONTAINS = ModProperties.CONTAINS_ANY;
 
     // Integer properties
     public static final IntegerProperty LEVEL = ModProperties.FILLED_LEVEL_0_3;
@@ -102,9 +97,10 @@ public abstract class AbstractSinkBlock extends BaseEntityBlock implements Water
 
         // --- 1. Filling a bucket from a full block ---
         if (item == Items.BUCKET && level == 3 && contents != ContainsBlock.NONE) {
-            ItemStack filledBucket = ModLiquidCompat.getFilledBucket(contents);
+            Fluid fluid = AbstractWaterHoldingBlockEntity.getLiquid(world, pos);
+            ItemStack filledBucket = ModLiquidCompat.getFilledBucket(contents, fluid);
             if (filledBucket.isEmpty()) return WaterHoldingBlock.toggleSwitch(state, world, pos, player);
-            SoundEvent soundEvent = ModLiquidCompat.getFillSound(contents);
+            SoundEvent soundEvent = ModLiquidCompat.getFillSound(contents, fluid);
             player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, filledBucket));
             player.awardStat(Stats.USE_CAULDRON);
             player.awardStat(Stats.ITEM_USED.get(item));
@@ -121,6 +117,7 @@ public abstract class AbstractSinkBlock extends BaseEntityBlock implements Water
             player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
             player.awardStat(Stats.FILL_CAULDRON);
             player.awardStat(Stats.ITEM_USED.get(item));
+            AbstractWaterHoldingBlockEntity.setLiquid(world, pos, ModLiquidCompat.getFluidFromBucket(item));
             world.setBlock(pos, state.setValue(LEVEL, 3).setValue(CONTAINS, newContents), 3);
             world.playSound(null, pos, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
             world.gameEvent(null, GameEvent.FLUID_PLACE, pos);
@@ -157,8 +154,6 @@ public abstract class AbstractSinkBlock extends BaseEntityBlock implements Water
         }
         return WaterHoldingBlock.toggleSwitch(state, world, pos, player);
     }
-
-    // CARLOS IS GAY
 
     @Nullable
     @Override
@@ -215,6 +210,7 @@ public abstract class AbstractSinkBlock extends BaseEntityBlock implements Water
         }
 
         int newLevel = ModLiquidCompat.isFinite(contains) ? 3 : Math.min(3, state.getValue(LEVEL) + 1);
+        AbstractWaterHoldingBlockEntity.setLiquid(world, pos, pullState.getFluidState().getType());
         world.setBlock(pos, state.setValue(LEVEL, newLevel).setValue(CONTAINS, contains), 3);
     }
 
@@ -280,15 +276,4 @@ public abstract class AbstractSinkBlock extends BaseEntityBlock implements Water
         }
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag type) {
-        super.appendHoverText(stack, context, tooltip, type);
-        tooltip.add(CommonComponents.EMPTY);
-        tooltip.add(Component.translatable("tooltip.cozyhome.interact_with_hand_while_sneaking").withStyle(ChatFormatting.GRAY));
-        tooltip.add(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.toggle_switch")));
-        if (Platform.isModLoaded("supplementaries")) {
-            tooltip.add(Component.translatable("tooltip.cozyhome.interact_with_soup").withStyle(ChatFormatting.GRAY));
-            tooltip.add(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.add_bubbles")));
-        }
-    }
 }

@@ -1,5 +1,9 @@
 package net.luckystudio.cozyhome.fabric;
 
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
+import net.luckystudio.cozyhome.client.FluidLooks;
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.LiquidBlockEntityRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
@@ -36,6 +40,13 @@ public class CozyHomeFabricClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.DRAWER_SCREEN_HANDLER, DrawerScreen::new);
 
         ClientRegistrations.mirrorScreen();
+        BlockEntityRendererRegistry.register(ModBlockEntityTypes.SINK_BLOCK_ENTITY, LiquidBlockEntityRenderer::new);
+        BlockEntityRendererRegistry.register(ModBlockEntityTypes.BATHTUB_BLOCK_ENTITY, LiquidBlockEntityRenderer::new);
+        FluidLooks.set((fluid, level, pos) -> {
+            FluidRenderHandler handler = FluidRenderHandlerRegistry.INSTANCE.get(fluid.getType());
+            if (handler == null) return null;
+            return new FluidLooks.Look(handler.getFluidSprites(level, pos, fluid)[0], 0xFF000000 | handler.getFluidColor(level, pos, fluid));
+        });
         ClientRegistrations.layerDefinitions((layer, definition) -> EntityModelLayerRegistry.registerModelLayer(layer, definition::get));
 
         EntityRendererRegistry.register(ModEntities.SEAT_ENTITY, SeatRenderer::new);

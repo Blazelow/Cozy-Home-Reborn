@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:birch_log"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cozyhome:birch_stump_chair"
+  }
+}
