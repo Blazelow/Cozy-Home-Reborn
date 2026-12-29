@@ -1,8 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -42,8 +40,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -52,11 +48,9 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.TripleTallBlock;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
 import java.util.Map;
-public class GrandfatherClockBlock extends BaseEntityBlock implements ItemTooltipProvider, SimpleWaterloggedBlock {
+public class GrandfatherClockBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final MapCodec<GrandfatherClockBlock> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(GrandfatherClockType.CODEC.fieldOf("kind").forGetter(GrandfatherClockBlock::getGrandfatherClockType), propertiesCodec())
                     .apply(instance, GrandfatherClockBlock::new));
@@ -352,12 +346,6 @@ public class GrandfatherClockBlock extends BaseEntityBlock implements ItemToolti
         Codec<GrandfatherClockType> CODEC = Codec.stringResolver(StringRepresentable::getSerializedName, TYPES::get);
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(CommonComponents.EMPTY);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_hand").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.tells_time")));
-    }
 
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {

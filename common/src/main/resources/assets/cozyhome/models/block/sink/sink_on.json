@@ -41,7 +41,6 @@
 				"east": {"uv": [15, 9, 16, 16], "rotation": 90, "texture": "#extra"},
 				"south": {"uv": [0, 0, 2, 1], "texture": "#extra"},
 				"west": {"uv": [14, 9, 15, 16], "rotation": 270, "texture": "#extra"},
-				"up": {"uv": [0, 0, 2, 7], "texture": "#missing"},
 				"down": {"uv": [14, 16, 16, 9], "texture": "#extra"}
 			}
 		},
@@ -130,9 +129,7 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [10, 14, 0]},
 			"faces": {
 				"north": {"uv": [3, 0, 13, 2], "texture": "#inner_side"},
-				"east": {"uv": [0, 0, 3, 2], "texture": "#missing"},
 				"south": {"uv": [3, 0, 13, 2], "texture": "#side", "cullface": "south"},
-				"west": {"uv": [0, 0, 3, 2], "texture": "#missing"},
 				"up": {"uv": [3, 13, 13, 16], "texture": "#top", "cullface": "up"},
 				"down": {"uv": [3, 16, 13, 13], "texture": "#bottom"}
 			}
@@ -143,9 +140,7 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [10, 14, -13]},
 			"faces": {
 				"north": {"uv": [3, 0, 13, 2], "texture": "#side", "cullface": "north"},
-				"east": {"uv": [0, 0, 3, 2], "texture": "#missing"},
 				"south": {"uv": [3, 0, 13, 2], "texture": "#inner_side"},
-				"west": {"uv": [0, 0, 3, 2], "texture": "#missing"},
 				"up": {"uv": [3, 0, 13, 3], "texture": "#top", "cullface": "up"},
 				"down": {"uv": [3, 3, 13, 0], "texture": "#bottom"}
 			}

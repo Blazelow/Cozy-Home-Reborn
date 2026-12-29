@@ -16,6 +16,8 @@
     "CameraMixin",
     "GuiMixin",
     "SodiumWaterMixin",
-    "CreativeScreenMixin"
+    "CreativeScreenMixin",
+    "GuiGraphicsExtractorMixin",
+    "ClientTextTooltipAccessor"
   ]
 }

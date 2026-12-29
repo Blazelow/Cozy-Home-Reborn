@@ -1,6 +1,6 @@
 <h1 align="center">Cozy Home: Reborn</h1>
 
-<p align="center"><img src=".github/readme/versions.png" alt="Minecraft 1.21.1, 26.1.2, 26.2 and 26.3"></p>
+<p align="center"><img src=".github/readme/versions.png" alt="Minecraft 1.21.1, 26.1.2, 26.2, 26.3 and 26.4.1"></p>
 
 <p align="center">An unofficial port of <a href="https://www.curseforge.com/minecraft/mc-mods/cozy-home">Lucky's Cozy Home</a> for <b>NeoForge and Fabric</b>.<br>
 Original mod and art by <a href="https://www.curseforge.com/members/luckyowl/projects">LuckyOwl</a>.</p>
@@ -50,7 +50,7 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 
 <p align="center"><img src=".github/readme/compatibility.png" alt="Compatibility"></p>
 
-- **[Create](https://www.curseforge.com/minecraft/mc-mods/create) 6.0.10** (1.21.1, NeoForge): sinks and bathtubs take its honey and chocolate
+- **Modded liquids**: sinks and bathtubs take any liquid that has a bucket, such as Create's honey and chocolate
 - **[Dyenamics](https://www.curseforge.com/minecraft/mc-mods/dyenamics) 3.5.0** (1.21.1 and 26.1.2, NeoForge): its 18 extra dyes colour seats, cushions, lamps and the tent
 
 <p align="center"><img src=".github/readme/links.png" alt="Links"></p>

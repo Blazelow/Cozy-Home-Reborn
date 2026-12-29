@@ -15,6 +15,8 @@ public enum CreativeCategory {
     BENCHES(() -> ModBlocks.OAK_BENCH),
     FOOTSTOOLS(() -> ModBlocks.OAK_FOOTSTOOL),
     TABLES(() -> ModBlocks.OAK_TABLE),
+    STUMPS(() -> ModBlocks.OAK_LARGE_STUMP),
+    STUMP_CHAIRS(() -> ModBlocks.STUMP_CHAIR),
     DESKS(() -> ModBlocks.OAK_DESK),
     COUNTERS(() -> ModBlocks.OAK_COUNTER),
     STORAGE_COUNTERS(() -> ModBlocks.OAK_STORAGE_COUNTER),
@@ -51,7 +53,9 @@ public enum CreativeCategory {
         return of(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath()) == this;
     }
 
-    private static CreativeCategory of(String path) {
+    public static CreativeCategory of(String path) {
+        if (ends(path, "stump_chair")) return STUMP_CHAIRS;
+        if (ends(path, "_large_stump")) return STUMPS;
         if (ends(path, "_storage_counter")) return STORAGE_COUNTERS;
         if (ends(path, "_sink_counter")) return SINK_COUNTERS;
         if (ends(path, "_chair")) return CHAIRS;

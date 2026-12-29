@@ -1,10 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
 import net.luckystudio.cozyhome.util.ModColorHandler;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -39,8 +37,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -51,11 +47,9 @@ import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.interfaces.TuckableBlock;
 import net.luckystudio.cozyhome.item.ModItems;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider, TuckableBlock, SimpleWaterloggedBlock {
+public class ChairBlock extends AbstractSeatBlock implements TuckableBlock, SimpleWaterloggedBlock {
     public static final MapCodec<ChairBlock> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                     ChairBlock.ChairType.CODEC.fieldOf("kind").forGetter(ChairBlock::getChairType),
@@ -277,13 +271,6 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
         Codec<ChairType> CODEC = Codec.stringResolver(StringRepresentable::getSerializedName, TYPES::get);
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(CommonComponents.EMPTY);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_hand_while_sneaking").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.can_tuck_into_certain_blocks")));
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_cushion").withStyle(ChatFormatting.GRAY));
-    }
 
     @Override
     public float getSeatHeight(BlockState state) {

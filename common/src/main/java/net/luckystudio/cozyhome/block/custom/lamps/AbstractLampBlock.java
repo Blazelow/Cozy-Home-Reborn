@@ -1,10 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.lamps;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ARGB;
@@ -34,18 +32,14 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.VerticalLinearConnectionBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.ConnectingBlock;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import net.luckystudio.cozyhome.util.ModSoundEvents;
 import net.luckystudio.cozyhome.util.ModColorHandler;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
-public abstract class AbstractLampBlock extends BaseEntityBlock implements ItemTooltipProvider, ConnectingBlock {
+public abstract class AbstractLampBlock extends BaseEntityBlock implements ConnectingBlock {
     public static final EnumProperty<VerticalLinearConnectionBlock> CONNECTION = ModProperties.VERTICAL_CONNECTION;
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = RedstoneTorchBlock.LIT;
@@ -170,14 +164,4 @@ public abstract class AbstractLampBlock extends BaseEntityBlock implements ItemT
         return true;
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        if (isDyeable()) tooltip.accept(Component.translatable("tooltip.cozyhome.dyeable").withStyle(ChatFormatting.GRAY).append(""));
-        tooltip.accept(CommonComponents.EMPTY);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_hand").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.toggle_light")));
-        if (!isDyeable()) return;
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_dye").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.sets_block_color")));
-    }
 }

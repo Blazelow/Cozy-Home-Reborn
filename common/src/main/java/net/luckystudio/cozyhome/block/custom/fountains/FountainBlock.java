@@ -1,9 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.fountains;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.CommonComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -38,17 +35,13 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.custom.horizontal_connecting_blocks.AbstractHorizontalConnectingBlock;
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.enums.ContainsBlock;
 import net.luckystudio.cozyhome.block.util.interfaces.AllSidesConnectingBlock;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
-import java.util.List;
-public class FountainBlock extends AbstractHorizontalConnectingBlock implements ItemTooltipProvider, AllSidesConnectingBlock {
+public class FountainBlock extends AbstractHorizontalConnectingBlock implements AllSidesConnectingBlock {
     public static final MapCodec<FountainBlock> CODEC = simpleCodec(FountainBlock::new);
     public static final EnumProperty<ContainsBlock> CONTAINS = ModProperties.CONTAINS;
 
@@ -155,13 +148,6 @@ public class FountainBlock extends AbstractHorizontalConnectingBlock implements 
         return false;
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(CommonComponents.EMPTY);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.block.can_hold").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("block.minecraft.water")));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("block.minecraft.lava")));
-    }
 
     @Override
     public void destroy(LevelAccessor worldAccess, BlockPos pos, BlockState state) {

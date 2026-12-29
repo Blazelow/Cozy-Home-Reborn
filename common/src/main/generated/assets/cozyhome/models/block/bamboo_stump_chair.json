@@ -1,0 +1,8 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/bamboo_stump",
+    "particle": "minecraft:block/stripped_bamboo_block",
+    "1": "cozyhome:block/bamboo_stump"
+  }
+}

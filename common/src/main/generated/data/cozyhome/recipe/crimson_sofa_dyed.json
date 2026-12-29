@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "cozyhome_dyed",
+  "result": {
+    "id": "cozyhome:crimson_sofa"
+  },
+  "target": "cozyhome:crimson_sofa"
+}

@@ -1,7 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.seatable.couches;
 import net.minecraft.world.phys.shapes.Shapes;
 import java.util.stream.IntStream;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
@@ -42,8 +41,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.custom.AbstractSeatBlock;
@@ -54,10 +51,9 @@ import net.luckystudio.cozyhome.item.ModItems;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
 import net.luckystudio.cozyhome.util.ModColorHandler;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
 import java.util.Objects;
 import static net.luckystudio.cozyhome.block.util.ModProperties.setStairShapeNoFlip;
-public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider, ConnectingBlock {
+public class CouchBlock extends AbstractSeatBlock implements ConnectingBlock {
     public static final MapCodec<CouchBlock> CODEC = simpleCodec(CouchBlock::new);
 
     public static final EnumProperty<HorizontalLinearConnectionBlock> CONNECTION = ModProperties.HORIZONTAL_CONNECTION;
@@ -308,8 +304,4 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(Component.translatable("tooltip.cozyhome.dyeable").withStyle(ChatFormatting.GRAY));
-    }
 }
