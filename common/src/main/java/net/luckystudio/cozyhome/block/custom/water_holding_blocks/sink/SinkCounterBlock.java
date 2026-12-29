@@ -1,11 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -17,16 +14,13 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.MapCodec;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-public class SinkCounterBlock extends AbstractSinkBlock implements ItemTooltipProvider, WaterHoldingBlock {
+public class SinkCounterBlock extends AbstractSinkBlock implements WaterHoldingBlock {
     private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
     public static final MapCodec<SinkCounterBlock> CODEC = simpleCodec(SinkCounterBlock::new);
 
@@ -78,13 +72,6 @@ public class SinkCounterBlock extends AbstractSinkBlock implements ItemTooltipPr
         return Shapes.join(baseShape, holeShape, BooleanOp.ONLY_FIRST);
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        super.appendTooltip(stack, tooltip);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.pulls_water_from").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.behind")));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.below")));
-    }
 
     @Override
     public List<Direction> getDirectionsToPull(BlockState state) {

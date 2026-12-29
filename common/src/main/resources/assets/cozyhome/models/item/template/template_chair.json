@@ -1,5 +1,5 @@
 {
-  "parent": "builtin/entity",
+  "textures": {"particle": "minecraft:block/oak_planks"},
   "gui_light": "front",
   "display": {
     "thirdperson_righthand": {

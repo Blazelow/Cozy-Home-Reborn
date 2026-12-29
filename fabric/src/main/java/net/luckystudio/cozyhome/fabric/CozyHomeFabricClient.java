@@ -1,5 +1,8 @@
 package net.luckystudio.cozyhome.fabric;
 
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.LiquidBlockEntityRenderer;
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink.SinkBlockEntity;
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.bathtub.BathTubBlockEntity;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
@@ -36,6 +39,8 @@ public class CozyHomeFabricClient implements ClientModInitializer {
 
         EntityRenderers.register(ModEntities.SEAT_ENTITY, SeatRenderer::new);
         BlockEntityRenderers.register(ModBlockEntityTypes.TELESCOPE_BLOCK_ENTITY, TelescopeBlockEntityRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntityTypes.SINK_BLOCK_ENTITY, LiquidBlockEntityRenderer<SinkBlockEntity>::new);
+        BlockEntityRenderers.register(ModBlockEntityTypes.BATHTUB_BLOCK_ENTITY, LiquidBlockEntityRenderer<BathTubBlockEntity>::new);
         BlockEntityRenderers.register(ModBlockEntityTypes.ITEM_RACK_BLOCK_ENTITY, ToolRackBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntityTypes.SOFA_BLOCK_ENTITY, SofaBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntityTypes.COUCH_BLOCK_ENTITY, CouchBlockEntityRenderer::new);

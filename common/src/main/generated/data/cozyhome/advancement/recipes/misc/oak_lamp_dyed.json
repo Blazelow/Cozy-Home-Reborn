@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oak_lamp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cozyhome:oak_lamp"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cozyhome:oak_lamp_dyed"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oak_lamp"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cozyhome:oak_lamp_dyed"
+    ]
+  }
+}

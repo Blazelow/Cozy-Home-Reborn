@@ -1,0 +1,8 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/acacia_stump",
+    "particle": "minecraft:block/stripped_acacia_log",
+    "1": "cozyhome:block/acacia_stump"
+  }
+}

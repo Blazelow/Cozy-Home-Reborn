@@ -1,5 +1,8 @@
 package net.luckystudio.cozyhome.neoforge;
 
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.LiquidBlockEntityRenderer;
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink.SinkBlockEntity;
+import net.luckystudio.cozyhome.block.custom.water_holding_blocks.bathtub.BathTubBlockEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -49,6 +52,8 @@ public class CozyHomeNeoForgeClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.SEAT_ENTITY, SeatRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.TELESCOPE_BLOCK_ENTITY, TelescopeBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.SINK_BLOCK_ENTITY, LiquidBlockEntityRenderer<SinkBlockEntity>::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.BATHTUB_BLOCK_ENTITY, LiquidBlockEntityRenderer<BathTubBlockEntity>::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.ITEM_RACK_BLOCK_ENTITY, ToolRackBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.SOFA_BLOCK_ENTITY, SofaBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.COUCH_BLOCK_ENTITY, CouchBlockEntityRenderer::new);

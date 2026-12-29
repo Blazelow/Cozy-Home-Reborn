@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spruce_sofa": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cozyhome:spruce_sofa"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "cozyhome:spruce_sofa_dyed"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spruce_sofa"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cozyhome:spruce_sofa_dyed"
+    ]
+  }
+}

@@ -1,12 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.toolrack;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.ChatFormatting;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.CommonComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -52,13 +48,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Consumer;
 
 /** A wall mounted rack that displays one tool or weapon. */
-public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, ItemTooltipProvider {
+public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final MapCodec<ToolRackBlock> CODEC = simpleCodec(ToolRackBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -257,10 +251,4 @@ public class ToolRackBlock extends BaseEntityBlock implements SimpleWaterloggedB
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(CommonComponents.EMPTY);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.block.can_hold").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.weapons_and_tools")));
-    }
 }

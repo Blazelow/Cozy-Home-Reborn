@@ -1,4 +1,5 @@
 {
+	"textures": {"particle": "#up"},
 	"credit": "Made with Blockbench",
 	"elements": [
 		{
