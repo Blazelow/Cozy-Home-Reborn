@@ -2,7 +2,7 @@ package net.luckystudio.cozyhome.block.custom.wall_mirrors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -18,8 +18,8 @@ public class MirrorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         int heightOffset = face ? 0 : 125;
         // Changing the size of the model based on whether it is a face or full body mirror
         float percentage = face ? .4f : .8f;
@@ -27,7 +27,7 @@ public class MirrorScreen extends Screen {
 
         // The entity is drawn centered in this box and clipped to it, so the box grows downwards
         // instead of being moved: the model sits lower without its head getting cut off at the top
-        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, 0, 0, this.width, this.height + heightOffset * 2, size, 0.0625F, mouseX, mouseY, this.player);
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(graphics, 0, 0, this.width, this.height + heightOffset * 2, size, 0.0625F, this.player);
     }
 
     // So when the player presses any button the screen closes

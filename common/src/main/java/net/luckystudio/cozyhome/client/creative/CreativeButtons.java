@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -47,10 +47,10 @@ public final class CreativeButtons {
         for (AbstractButton button : buttons) {
             if (button instanceof CategoryButton entry) {
                 int slot = entry.category.ordinal() - offset;
-                entry.visible = shown && slot >= 0 && slot < SHOWN;
+                entry.setVisible(shown && slot >= 0 && slot < SHOWN);
                 entry.setY(entry.first + slot * STEP);
             } else if (button instanceof ArrowButton arrow) {
-                arrow.visible = shown;
+                arrow.setVisible(shown);
                 arrow.active = arrow.direction < 0 ? offset > 0 : offset < lastOffset();
             }
         }
@@ -89,11 +89,11 @@ public final class CreativeButtons {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             boolean active = selected == category;
             int x = active ? getX() - 2 : getX();
             String name = category.name().toLowerCase(Locale.ROOT);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture(active ? name + "_selected" : name), x, getY(), 0, 0, width, height, width, height);
+            graphics.blit(GuiPipeline.TEXTURED, texture(active ? name + "_selected" : name), x, getY(), 0, 0, width, height, width, height);
             if (isHovered()) graphics.fill(x + 2, getY() + 2, x + width - 2, getY() + height - 2, 0x30FFFFFF);
             graphics.item(category.icon(), x + 6, getY() + 4);
         }
@@ -121,8 +121,8 @@ public final class CreativeButtons {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, texture(direction < 0 ? "arrow_up" : "arrow_down"), getX(), getY(), 0, 0, width, height, width, height);
+        protected void extractContents(GuiGraphicsExtractor graphics) {
+            graphics.blit(GuiPipeline.TEXTURED, texture(direction < 0 ? "arrow_up" : "arrow_down"), getX(), getY(), 0, 0, width, height, width, height);
             if (!active) graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, 0x90202020);
             else if (isHovered()) graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, 0x40FFFFFF);
         }

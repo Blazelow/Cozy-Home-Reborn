@@ -1,7 +1,7 @@
 package net.luckystudio.cozyhome.block.custom.seatable.sofas;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.phys.shapes.Shapes;
 import java.util.stream.IntStream;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -38,8 +38,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
@@ -49,9 +47,8 @@ import net.luckystudio.cozyhome.item.ModItems;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
 import net.luckystudio.cozyhome.util.ModColorHandler;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
 import java.util.Map;
-public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider  {
+public class SofaBlock extends AbstractSeatBlock  {
 
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
 
@@ -118,7 +115,7 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
         if (world.getBlockEntity(pos) instanceof SofaBlockEntity sofaBlockEntity) {
             if (stack.has(DataComponents.DYE)) {
                 if (sofaBlockEntity.hasDyeableCushion() && sofaBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromRotation(state), 2, -0.2618F)) {
-                    if (!sofaBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                    if (!sofaBlockEntity.dyeCushion(CommonColors.TEXTURE_TINT_COLORS.pick(stack.get(DataComponents.DYE)))) {
                         player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
                         return InteractionResult.SUCCESS;
                     }
@@ -126,7 +123,7 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
                     world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
                     return InteractionResult.SUCCESS;
                 }
-                final int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
+                final int itemColor = CommonColors.TEXTURE_TINT_COLORS.pick(stack.get(DataComponents.DYE));
                 final int blockColor = ModColorHandler.getBlockColor(sofaBlockEntity, -17170434);
                 final int newColor = ARGB.average(blockColor, itemColor);
                 if (blockColor == newColor) {
@@ -160,9 +157,9 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
                 }
 
                 if (sofaBlockEntity.getTheItem() == ModItems.HAY_CUSHION.getDefaultInstance()) {
-                    world.playSound(player, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    world.playSound(player, pos, SoundEvents.GRASS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 } else {
-                    world.playSound(player, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    world.playSound(player, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
 
                 // Mark the block entity as dirty, indicating it has changed.
@@ -267,10 +264,6 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
         return ModProperties.setSeatRotationFromRotation(state);
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(Component.translatable("tooltip.cozyhome.dyeable").withStyle(ChatFormatting.GRAY));
-    }
 
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {

@@ -1,8 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.toolrack;
 
+import net.minecraft.core.HolderGetter;
 import net.luckystudio.cozyhome.block.util.ModBlockEntityTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -46,7 +46,7 @@ public class ItemRackBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 

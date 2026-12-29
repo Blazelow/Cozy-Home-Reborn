@@ -1,8 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks.sink;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -22,15 +19,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.interfaces.WaterHoldingBlock;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
-public class SinkBlock extends AbstractSinkBlock implements ItemTooltipProvider, SimpleWaterloggedBlock, WaterHoldingBlock {
+public class SinkBlock extends AbstractSinkBlock implements SimpleWaterloggedBlock, WaterHoldingBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     // Integer properties
@@ -72,16 +65,10 @@ public class SinkBlock extends AbstractSinkBlock implements ItemTooltipProvider,
         return super.getStateForPlacement(ctx).setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        super.appendTooltip(stack, tooltip);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.pulls_water_from").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.behind")));
-    }
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override

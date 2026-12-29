@@ -53,9 +53,9 @@ public abstract class CreativeScreenMixin extends AbstractContainerScreen<Creati
     }
 
     @Inject(method = "hasClickedOutside", at = @At("HEAD"), cancellable = true)
-    private void cozyhome$keepCarriedItem(double mouseX, double mouseY, int guiLeft, int guiTop, CallbackInfoReturnable<Boolean> cir) {
+    private void cozyhome$keepCarriedItem(double mouseX, double mouseY, CallbackInfoReturnable<Boolean> cir) {
         for (AbstractButton widget : this.cozyhome$buttons) {
-            if (widget.visible && widget.isMouseOver(mouseX, mouseY)) cir.setReturnValue(false);
+            if (widget.isVisible() && widget.isMouseOver(mouseX, mouseY)) cir.setReturnValue(false);
         }
     }
 

@@ -1,9 +1,9 @@
 package net.luckystudio.cozyhome.block.custom.telescope;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -68,7 +68,7 @@ public class TelescopeBlockEntity extends BlockEntity {
 
     // This Syncs the Client and Server
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 

@@ -4,7 +4,8 @@ import net.minecraft.util.StringRepresentable;
 public enum ContainsBlock implements StringRepresentable {
     NONE("none"),
     WATER("water"),
-    LAVA("lava");
+    LAVA("lava"),
+    OTHER("other");
 
     private final String name;
 

@@ -1,23 +1,19 @@
 ## What's Changed
 
-Port of Lucky's Cozy Home, with new things added.
-
 **Added**
 
-- NeoForge and Fabric support
-- Back from older versions: benches, mirror stands, tent, footstools and tool racks
-- Shader water in sinks, bathtubs and fountains, with running water from sink taps
-- Category buttons in the creative tab
-- New recipes for pieces that had none
+- Minecraft 26.4.1 (NeoForge and Fabric)
+- Oak Stump Chair, from an older version, plus 10 new stump chairs with vanilla wood
+
+  ![Stump chairs in 11 woods](https://raw.githubusercontent.com/Blazelow/Cozy-Home-Reborn/1.21.1/.github/readme/changelog-stump-chairs.jpg)
+
+- Large stumps, from an older version
+
+  ![Large stumps in 11 woods](https://raw.githubusercontent.com/Blazelow/Cozy-Home-Reborn/1.21.1/.github/readme/changelog-large-stumps.jpg)
+
+- "Stumps" and "Stump Chairs" buttons in the creative tab
+- Sinks and bathtubs take any liquid that has a bucket
 
 **Improved**
 
-- Telescope works as a spyglass, with moon facts (do not stare at the sun!)
-- Chimneys can be lit and put out
-- Cushion and seat are dyed separately
-- Reduced blockstates and code optimisation
-
-**Fixed**
-
-- Collisions, seating, dyeing and water
-- Mirrors show your character, not the room
+- New tooltips that say what each piece does

@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.luckystudio.cozyhome.util.ModFuels;
 import net.luckystudio.cozyhome.item.custom.CozyBlockItem;
@@ -11,7 +12,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -69,7 +71,7 @@ public class ModBlocks {
                 .lightLevel(ModBlockUtilities.createLightLevelFromContainsBlockState(15)));
     }
 
-    private static Block createChair(ChairBlock.ChairType chairType, float hardness, float resistance, SoundType soundGroup, Boolean requiresTool, Boolean burnable) {
+    private static Block createChair(ChairBlock.ChairType chairType, float hardness, float resistance, ResourceKey<BlockSoundSet> soundGroup, Boolean requiresTool, Boolean burnable) {
         BlockBehaviour.Properties settings = props();
         if (requiresTool) settings.requiresCorrectToolForDrops();
         if (burnable) settings.ignitedByLava();
@@ -91,7 +93,7 @@ public class ModBlocks {
                         .dynamicShape());
     }
 
-    private static Block createGrandfatherClock(GrandfatherClockBlock.GrandfatherClockType grandfatherClockType, SoundType soundGroup) {
+    private static Block createGrandfatherClock(GrandfatherClockBlock.GrandfatherClockType grandfatherClockType, ResourceKey<BlockSoundSet> soundGroup) {
         return new GrandfatherClockBlock(grandfatherClockType,
                 props()
                         .destroyTime(2)
@@ -107,7 +109,7 @@ public class ModBlocks {
                 .emissiveRendering(state -> state.getValue(BlockStateProperties.LIT))
                 .instabreak()
                 .dynamicShape()
-                .sound(SoundType.LANTERN));
+                .sound(BlockSoundSets.LANTERN));
     }
 
     private static Block createSofa(SofaBlock.SofaType sofaType, Block block) {
@@ -140,7 +142,7 @@ public class ModBlocks {
                 .requiresCorrectToolForDrops());
     }
 
-    private static Block createFountain(float hardness, float resistance, SoundType soundGroup) {
+    private static Block createFountain(float hardness, float resistance, ResourceKey<BlockSoundSet> soundGroup) {
         return new FountainBlock(
                 props()
                         .randomTicks()
@@ -153,7 +155,7 @@ public class ModBlocks {
                         .dynamicShape());
     }
 
-    private static Block createFountainSpout(float hardness, float resistance, SoundType soundGroup) {
+    private static Block createFountainSpout(float hardness, float resistance, ResourceKey<BlockSoundSet> soundGroup) {
         return new FountainSpoutBlock(
                 props()
                         .lightLevel(ModBlockUtilities.createLightLevelFromContainsBlockState(15))
@@ -164,7 +166,7 @@ public class ModBlocks {
                         .dynamicShape());
     }
 
-    private static Block createChimney(float hardness, float resistance, SoundType soundGroup) {
+    private static Block createChimney(float hardness, float resistance, ResourceKey<BlockSoundSet> soundGroup) {
         return new ChimneyBlock(
                 props()
                         .forceSolidOn()
@@ -175,7 +177,7 @@ public class ModBlocks {
                         .dynamicShape());
     }
 
-    private static Block createLargeStump(SoundType soundGroup) {
+    private static Block createLargeStump(ResourceKey<BlockSoundSet> soundGroup) {
         return new LargeStumpBlock(
                 props()
                         .forceSolidOn()
@@ -243,7 +245,7 @@ public class ModBlocks {
             props()
                     .destroyTime(5)
                     .explosionResistance(5)
-                    .sound(SoundType.VAULT)
+                    .sound(BlockSoundSets.VAULT)
                     .dynamicShape()
     ));
 
@@ -251,26 +253,26 @@ public class ModBlocks {
             props()
                     .destroyTime(5)
                     .explosionResistance(5)
-                    .sound(SoundType.TRIAL_SPAWNER)
+                    .sound(BlockSoundSets.TRIAL_SPAWNER)
                     .dynamicShape()
     ));
 
     // CHAIRS
-    public static final Block OAK_CHAIR = registerBlock("oak_chair", () -> createChair(ChairBlock.Type.OAK, 2, 3, SoundType.WOOD, false, true));
-    public static final Block SPRUCE_CHAIR = registerBlock("spruce_chair", () -> createChair(ChairBlock.Type.SPRUCE,  2, 3, SoundType.WOOD, false, true));
-    public static final Block BIRCH_CHAIR = registerBlock("birch_chair", () -> createChair(ChairBlock.Type.BIRCH,  2, 3, SoundType.WOOD, false, true));
-    public static final Block JUNGLE_CHAIR = registerBlock("jungle_chair", () -> createChair(ChairBlock.Type.JUNGLE,  2, 3, SoundType.WOOD, false, true));
-    public static final Block ACACIA_CHAIR = registerBlock("acacia_chair", () -> createChair(ChairBlock.Type.ACACIA,  2, 3, SoundType.WOOD, false, true));
-    public static final Block DARK_OAK_CHAIR = registerBlock("dark_oak_chair", () -> createChair(ChairBlock.Type.DARK_OAK,  2, 3, SoundType.WOOD, false, true));
-    public static final Block MANGROVE_CHAIR = registerBlock("mangrove_chair", () -> createChair(ChairBlock.Type.MANGROVE,  2, 3, SoundType.WOOD, false, true));
-    public static final Block CHERRY_CHAIR = registerBlock("cherry_chair", () -> createChair(ChairBlock.Type.CHERRY,  2, 3, SoundType.CHERRY_WOOD, false, true));
-    public static final Block BAMBOO_CHAIR = registerBlock("bamboo_chair", () -> createChair(ChairBlock.Type.BAMBOO,  2, 3, SoundType.BAMBOO_WOOD, false, true));
-    public static final Block CRIMSON_CHAIR = registerBlock("crimson_chair", () -> createChair(ChairBlock.Type.CRIMSON,  2, 3, SoundType.NETHER_WOOD, false, false));
-    public static final Block WARPED_CHAIR = registerBlock("warped_chair", () -> createChair(ChairBlock.Type.WARPED,  2, 3, SoundType.NETHER_WOOD, false, false));
-    public static final Block IRON_CHAIR = registerBlock("iron_chair", () -> createChair(ChairBlock.Type.IRON,  5, 6, SoundType.METAL, true, false));
-    public static final Block GLASS_CHAIR = registerBlock("glass_chair", () -> createChair(ChairBlock.Type.GLASS,  5, 6, SoundType.GLASS, true, false));
-    public static final Block UNDEAD_CHAIR = registerBlock("undead_chair", () -> createChair(ChairBlock.Type.UNDEAD,  5, 6, SoundType.VAULT, true, false));
-    public static final Block OMINOUS_CHAIR = registerBlock("ominous_chair", () -> createChair(ChairBlock.Type.OMINOUS, 5, 6, SoundType.TRIAL_SPAWNER, true, false));
+    public static final Block OAK_CHAIR = registerBlock("oak_chair", () -> createChair(ChairBlock.Type.OAK, 2, 3, BlockSoundSets.WOOD, false, true));
+    public static final Block SPRUCE_CHAIR = registerBlock("spruce_chair", () -> createChair(ChairBlock.Type.SPRUCE,  2, 3, BlockSoundSets.WOOD, false, true));
+    public static final Block BIRCH_CHAIR = registerBlock("birch_chair", () -> createChair(ChairBlock.Type.BIRCH,  2, 3, BlockSoundSets.WOOD, false, true));
+    public static final Block JUNGLE_CHAIR = registerBlock("jungle_chair", () -> createChair(ChairBlock.Type.JUNGLE,  2, 3, BlockSoundSets.WOOD, false, true));
+    public static final Block ACACIA_CHAIR = registerBlock("acacia_chair", () -> createChair(ChairBlock.Type.ACACIA,  2, 3, BlockSoundSets.WOOD, false, true));
+    public static final Block DARK_OAK_CHAIR = registerBlock("dark_oak_chair", () -> createChair(ChairBlock.Type.DARK_OAK,  2, 3, BlockSoundSets.WOOD, false, true));
+    public static final Block MANGROVE_CHAIR = registerBlock("mangrove_chair", () -> createChair(ChairBlock.Type.MANGROVE,  2, 3, BlockSoundSets.WOOD, false, true));
+    public static final Block CHERRY_CHAIR = registerBlock("cherry_chair", () -> createChair(ChairBlock.Type.CHERRY,  2, 3, BlockSoundSets.CHERRY_WOOD, false, true));
+    public static final Block BAMBOO_CHAIR = registerBlock("bamboo_chair", () -> createChair(ChairBlock.Type.BAMBOO,  2, 3, BlockSoundSets.BAMBOO_WOOD, false, true));
+    public static final Block CRIMSON_CHAIR = registerBlock("crimson_chair", () -> createChair(ChairBlock.Type.CRIMSON,  2, 3, BlockSoundSets.NETHER_WOOD, false, false));
+    public static final Block WARPED_CHAIR = registerBlock("warped_chair", () -> createChair(ChairBlock.Type.WARPED,  2, 3, BlockSoundSets.NETHER_WOOD, false, false));
+    public static final Block IRON_CHAIR = registerBlock("iron_chair", () -> createChair(ChairBlock.Type.IRON,  5, 6, BlockSoundSets.METAL, true, false));
+    public static final Block GLASS_CHAIR = registerBlock("glass_chair", () -> createChair(ChairBlock.Type.GLASS,  5, 6, BlockSoundSets.GLASS, true, false));
+    public static final Block UNDEAD_CHAIR = registerBlock("undead_chair", () -> createChair(ChairBlock.Type.UNDEAD,  5, 6, BlockSoundSets.VAULT, true, false));
+    public static final Block OMINOUS_CHAIR = registerBlock("ominous_chair", () -> createChair(ChairBlock.Type.OMINOUS, 5, 6, BlockSoundSets.TRIAL_SPAWNER, true, false));
 
     // WALL CLOCKS
     public static final Block OAK_WALL_CLOCK = registerBlock("oak_wall_clock", () -> createWallClock(WallClockBlock.Type.OAK, Blocks.OAK_PLANKS));
@@ -287,26 +289,26 @@ public class ModBlocks {
     public static final Block IRON_WALL_CLOCK = registerBlock("iron_wall_clock", () -> createWallClock(WallClockBlock.Type.IRON, Blocks.IRON_BLOCK));
     public static final Block GLASS_WALL_CLOCK = registerBlock("glass_wall_clock", () -> createWallClock(WallClockBlock.Type.GLASS, Blocks.GLASS));
     public static final Block UNDEAD_WALL_CLOCK = registerBlock("undead_wall_clock", () -> new WallClockBlock(WallClockBlock.Type.UNDEAD,
-            props().instabreak().sound(SoundType.VAULT).destroyTime(5).explosionResistance(6).requiresCorrectToolForDrops()));
+            props().instabreak().sound(BlockSoundSets.VAULT).destroyTime(5).explosionResistance(6).requiresCorrectToolForDrops()));
     public static final Block OMINOUS_WALL_CLOCK = registerBlock("ominous_wall_clock", () -> new WallClockBlock(WallClockBlock.Type.OMINOUS,
-            props().sound(SoundType.TRIAL_SPAWNER).destroyTime(5).explosionResistance(6).requiresCorrectToolForDrops()));
+            props().sound(BlockSoundSets.TRIAL_SPAWNER).destroyTime(5).explosionResistance(6).requiresCorrectToolForDrops()));
 
     // GRANDFATHER CLOCKS
-    public static final Block OAK_GRANDFATHER_CLOCK = registerBlock("oak_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.OAK, SoundType.WOOD));
-    public static final Block SPRUCE_GRANDFATHER_CLOCK = registerBlock("spruce_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.SPRUCE, SoundType.WOOD));
-    public static final Block BIRCH_GRANDFATHER_CLOCK = registerBlock("birch_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.BIRCH, SoundType.WOOD));
-    public static final Block JUNGLE_GRANDFATHER_CLOCK = registerBlock("jungle_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.JUNGLE, SoundType.WOOD));
-    public static final Block ACACIA_GRANDFATHER_CLOCK = registerBlock("acacia_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.ACACIA, SoundType.WOOD));
-    public static final Block DARK_OAK_GRANDFATHER_CLOCK = registerBlock("dark_oak_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.DARK_OAK, SoundType.WOOD));
-    public static final Block MANGROVE_GRANDFATHER_CLOCK = registerBlock("mangrove_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.MANGROVE, SoundType.WOOD));
-    public static final Block CHERRY_GRANDFATHER_CLOCK = registerBlock("cherry_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.CHERRY, SoundType.CHERRY_WOOD));
-    public static final Block BAMBOO_GRANDFATHER_CLOCK = registerBlock("bamboo_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.BAMBOO, SoundType.BAMBOO_WOOD));
-    public static final Block CRIMSON_GRANDFATHER_CLOCK = registerBlock("crimson_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.CRIMSON, SoundType.NETHER_WOOD));
-    public static final Block WARPED_GRANDFATHER_CLOCK = registerBlock("warped_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.WARPED, SoundType.NETHER_WOOD));
-    public static final Block IRON_GRANDFATHER_CLOCK = registerBlock("iron_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.IRON, SoundType.METAL));
-    public static final Block GLASS_GRANDFATHER_CLOCK = registerBlock("glass_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.GLASS, SoundType.GLASS));
-    public static final Block UNDEAD_GRANDFATHER_CLOCK = registerBlock("undead_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.UNDEAD, SoundType.VAULT));
-    public static final Block OMINOUS_GRANDFATHER_CLOCK = registerBlock("ominous_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.OMINOUS, SoundType.TRIAL_SPAWNER));
+    public static final Block OAK_GRANDFATHER_CLOCK = registerBlock("oak_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.OAK, BlockSoundSets.WOOD));
+    public static final Block SPRUCE_GRANDFATHER_CLOCK = registerBlock("spruce_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.SPRUCE, BlockSoundSets.WOOD));
+    public static final Block BIRCH_GRANDFATHER_CLOCK = registerBlock("birch_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.BIRCH, BlockSoundSets.WOOD));
+    public static final Block JUNGLE_GRANDFATHER_CLOCK = registerBlock("jungle_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.JUNGLE, BlockSoundSets.WOOD));
+    public static final Block ACACIA_GRANDFATHER_CLOCK = registerBlock("acacia_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.ACACIA, BlockSoundSets.WOOD));
+    public static final Block DARK_OAK_GRANDFATHER_CLOCK = registerBlock("dark_oak_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.DARK_OAK, BlockSoundSets.WOOD));
+    public static final Block MANGROVE_GRANDFATHER_CLOCK = registerBlock("mangrove_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.MANGROVE, BlockSoundSets.WOOD));
+    public static final Block CHERRY_GRANDFATHER_CLOCK = registerBlock("cherry_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.CHERRY, BlockSoundSets.CHERRY_WOOD));
+    public static final Block BAMBOO_GRANDFATHER_CLOCK = registerBlock("bamboo_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.BAMBOO, BlockSoundSets.BAMBOO_WOOD));
+    public static final Block CRIMSON_GRANDFATHER_CLOCK = registerBlock("crimson_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.CRIMSON, BlockSoundSets.NETHER_WOOD));
+    public static final Block WARPED_GRANDFATHER_CLOCK = registerBlock("warped_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.WARPED, BlockSoundSets.NETHER_WOOD));
+    public static final Block IRON_GRANDFATHER_CLOCK = registerBlock("iron_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.IRON, BlockSoundSets.METAL));
+    public static final Block GLASS_GRANDFATHER_CLOCK = registerBlock("glass_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.GLASS, BlockSoundSets.GLASS));
+    public static final Block UNDEAD_GRANDFATHER_CLOCK = registerBlock("undead_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.UNDEAD, BlockSoundSets.VAULT));
+    public static final Block OMINOUS_GRANDFATHER_CLOCK = registerBlock("ominous_grandfather_clock", () -> createGrandfatherClock(GrandfatherClockBlock.Type.OMINOUS, BlockSoundSets.TRIAL_SPAWNER));
 
     // BENCHES
     public static final Block OAK_BENCH = registerBlock("oak_bench", () -> new BenchBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
@@ -333,6 +335,17 @@ public class ModBlocks {
     public static final Block BAMBOO_MIRROR_STAND = registerBlock("bamboo_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
     public static final Block CRIMSON_MIRROR_STAND = registerBlock("crimson_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
     public static final Block WARPED_MIRROR_STAND = registerBlock("warped_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
+    public static final Block STUMP_CHAIR = registerBlock("stump_chair", () -> new StumpChairBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block SPRUCE_STUMP_CHAIR = registerBlock("spruce_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.SPRUCE_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block BIRCH_STUMP_CHAIR = registerBlock("birch_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.BIRCH_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block JUNGLE_STUMP_CHAIR = registerBlock("jungle_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.JUNGLE_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block ACACIA_STUMP_CHAIR = registerBlock("acacia_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.ACACIA_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block DARK_OAK_STUMP_CHAIR = registerBlock("dark_oak_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.DARK_OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block MANGROVE_STUMP_CHAIR = registerBlock("mangrove_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.MANGROVE_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block CHERRY_STUMP_CHAIR = registerBlock("cherry_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.CHERRY_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block BAMBOO_STUMP_CHAIR = registerBlock("bamboo_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.BAMBOO_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block CRIMSON_STUMP_CHAIR = registerBlock("crimson_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.CRIMSON_PLANKS).noOcclusion().dynamicShape()));
+    public static final Block WARPED_STUMP_CHAIR = registerBlock("warped_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.WARPED_PLANKS).noOcclusion().dynamicShape()));
 
     // FOOTSTOOLS
     public static final Block OAK_FOOTSTOOL = registerDyedBlock("oak_footstool", () -> new FootstoolBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
@@ -369,8 +382,8 @@ public class ModBlocks {
     public static final Block WARPED_TOOL_RACK = registerBlock("warped_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.WARPED_PLANKS).noOcclusion()));
     public static final Block IRON_TOOL_RACK = registerBlock("iron_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.IRON_BLOCK).noOcclusion()));
     public static final Block GLASS_TOOL_RACK = registerBlock("glass_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.GLASS).noOcclusion()));
-    public static final Block UNDEAD_TOOL_RACK = registerBlock("undead_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.IRON_BLOCK).sound(SoundType.VAULT).noOcclusion()));
-    public static final Block OMINOUS_TOOL_RACK = registerBlock("ominous_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.IRON_BLOCK).sound(SoundType.TRIAL_SPAWNER).noOcclusion()));
+    public static final Block UNDEAD_TOOL_RACK = registerBlock("undead_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.IRON_BLOCK).sound(BlockSoundSets.VAULT).noOcclusion()));
+    public static final Block OMINOUS_TOOL_RACK = registerBlock("ominous_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.IRON_BLOCK).sound(BlockSoundSets.TRIAL_SPAWNER).noOcclusion()));
 
     // LAMPS
     public static final Block OAK_LAMP = registerDyedBlock("oak_lamp", () -> createGenericLamp());
@@ -499,77 +512,88 @@ public class ModBlocks {
     public static final Block GOLD_BATHTUB = registerBlock("gold_bathtub", () -> createBathTub(Blocks.GOLD_BLOCK));
 
     // Fountains
-    public static final Block STONE_BRICK_FOUNTAIN = registerBlock("stone_brick_fountain", () -> createFountain(1.5f,6, SoundType.STONE));
-    public static final Block MOSSY_STONE_BRICK_FOUNTAIN = registerBlock("mossy_stone_brick_fountain", () -> createFountain(1.5f,6, SoundType.STONE));
-    public static final Block GRANITE_FOUNTAIN = registerBlock("granite_fountain", () -> createFountain(1.5f,6, SoundType.STONE));
-    public static final Block DIORITE_FOUNTAIN = registerBlock("diorite_fountain", () -> createFountain(1.5f,6, SoundType.STONE));
-    public static final Block ANDESITE_FOUNTAIN = registerBlock("andesite_fountain", () -> createFountain(1.5f,6, SoundType.STONE));
-    public static final Block DEEPSLATE_FOUNTAIN = registerBlock("deepslate_fountain", () -> createFountain(3,6, SoundType.DEEPSLATE_BRICKS));
-    public static final Block CALCITE_FOUNTAIN = registerBlock("calcite_fountain", () -> createFountain(0.75f,0.75f, SoundType.CALCITE));
-    public static final Block TUFF_FOUNTAIN = registerBlock("tuff_fountain", () -> createFountain(1.5f,6, SoundType.POLISHED_TUFF));
-    public static final Block BRICK_FOUNTAIN = registerBlock("brick_fountain", () -> createFountain(2,6, SoundType.STONE));
-    public static final Block MUD_FOUNTAIN = registerBlock("mud_fountain", () -> createFountain(1.5f,3, SoundType.MUD_BRICKS));
-    public static final Block SANDSTONE_FOUNTAIN = registerBlock("sandstone_fountain", () -> createFountain(2,6, SoundType.STONE));
-    public static final Block RED_SANDSTONE_FOUNTAIN = registerBlock("red_sandstone_fountain", () -> createFountain(2,6, SoundType.STONE));
-    public static final Block PRISMARINE_FOUNTAIN = registerBlock("prismarine_fountain", () -> createFountain(1.5f,6, SoundType.STONE));
-    public static final Block NETHER_BRICK_FOUNTAIN = registerBlock("nether_brick_fountain", () -> createFountain(2,6, SoundType.NETHER_BRICKS));
-    public static final Block RED_NETHER_BRICK_FOUNTAIN = registerBlock("red_nether_brick_fountain", () -> createFountain(2,6, SoundType.NETHER_BRICKS));
-    public static final Block BLACKSTONE_FOUNTAIN = registerBlock("blackstone_fountain", () -> createFountain(1.5f,6, SoundType.GILDED_BLACKSTONE));
-    public static final Block ENDSTONE_FOUNTAIN = registerBlock("endstone_fountain", () -> createFountain(3,9, SoundType.STONE));
-    public static final Block PURPUR_FOUNTAIN = registerBlock("purpur_fountain", () -> createFountain(1.5f,6, SoundType.STONE));
+    public static final Block STONE_BRICK_FOUNTAIN = registerBlock("stone_brick_fountain", () -> createFountain(1.5f,6, BlockSoundSets.STONE));
+    public static final Block MOSSY_STONE_BRICK_FOUNTAIN = registerBlock("mossy_stone_brick_fountain", () -> createFountain(1.5f,6, BlockSoundSets.STONE));
+    public static final Block GRANITE_FOUNTAIN = registerBlock("granite_fountain", () -> createFountain(1.5f,6, BlockSoundSets.STONE));
+    public static final Block DIORITE_FOUNTAIN = registerBlock("diorite_fountain", () -> createFountain(1.5f,6, BlockSoundSets.STONE));
+    public static final Block ANDESITE_FOUNTAIN = registerBlock("andesite_fountain", () -> createFountain(1.5f,6, BlockSoundSets.STONE));
+    public static final Block DEEPSLATE_FOUNTAIN = registerBlock("deepslate_fountain", () -> createFountain(3,6, BlockSoundSets.DEEPSLATE_BRICKS));
+    public static final Block CALCITE_FOUNTAIN = registerBlock("calcite_fountain", () -> createFountain(0.75f,0.75f, BlockSoundSets.CALCITE));
+    public static final Block TUFF_FOUNTAIN = registerBlock("tuff_fountain", () -> createFountain(1.5f,6, BlockSoundSets.POLISHED_TUFF));
+    public static final Block BRICK_FOUNTAIN = registerBlock("brick_fountain", () -> createFountain(2,6, BlockSoundSets.STONE));
+    public static final Block MUD_FOUNTAIN = registerBlock("mud_fountain", () -> createFountain(1.5f,3, BlockSoundSets.MUD_BRICKS));
+    public static final Block SANDSTONE_FOUNTAIN = registerBlock("sandstone_fountain", () -> createFountain(2,6, BlockSoundSets.STONE));
+    public static final Block RED_SANDSTONE_FOUNTAIN = registerBlock("red_sandstone_fountain", () -> createFountain(2,6, BlockSoundSets.STONE));
+    public static final Block PRISMARINE_FOUNTAIN = registerBlock("prismarine_fountain", () -> createFountain(1.5f,6, BlockSoundSets.STONE));
+    public static final Block NETHER_BRICK_FOUNTAIN = registerBlock("nether_brick_fountain", () -> createFountain(2,6, BlockSoundSets.NETHER_BRICKS));
+    public static final Block RED_NETHER_BRICK_FOUNTAIN = registerBlock("red_nether_brick_fountain", () -> createFountain(2,6, BlockSoundSets.NETHER_BRICKS));
+    public static final Block BLACKSTONE_FOUNTAIN = registerBlock("blackstone_fountain", () -> createFountain(1.5f,6, BlockSoundSets.GILDED_BLACKSTONE));
+    public static final Block ENDSTONE_FOUNTAIN = registerBlock("endstone_fountain", () -> createFountain(3,9, BlockSoundSets.STONE));
+    public static final Block PURPUR_FOUNTAIN = registerBlock("purpur_fountain", () -> createFountain(1.5f,6, BlockSoundSets.STONE));
 
     // Fountains spouts
-    public static final Block STONE_BRICK_FOUNTAIN_SPOUT = registerBlock("stone_brick_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.STONE));
-    public static final Block MOSSY_STONE_BRICK_FOUNTAIN_SPOUT = registerBlock("mossy_stone_brick_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.STONE));
-    public static final Block GRANITE_FOUNTAIN_SPOUT = registerBlock("granite_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.STONE));
-    public static final Block DIORITE_FOUNTAIN_SPOUT = registerBlock("diorite_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.STONE));
-    public static final Block ANDESITE_FOUNTAIN_SPOUT = registerBlock("andesite_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.STONE));
-    public static final Block DEEPSLATE_FOUNTAIN_SPOUT = registerBlock("deepslate_fountain_spout", () -> createFountainSpout(3,6, SoundType.DEEPSLATE_BRICKS));
-    public static final Block CALCITE_FOUNTAIN_SPOUT = registerBlock("calcite_fountain_spout", () -> createFountainSpout(0.75f,0.75f, SoundType.CALCITE));
-    public static final Block TUFF_FOUNTAIN_SPOUT = registerBlock("tuff_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.POLISHED_TUFF));
-    public static final Block BRICK_FOUNTAIN_SPOUT = registerBlock("brick_fountain_spout", () -> createFountainSpout(2,6, SoundType.STONE));
-    public static final Block MUD_FOUNTAIN_SPOUT = registerBlock("mud_fountain_spout", () -> createFountainSpout(1.5f,3, SoundType.MUD_BRICKS));
-    public static final Block SANDSTONE_FOUNTAIN_SPOUT = registerBlock("sandstone_fountain_spout", () -> createFountainSpout(2,6, SoundType.STONE));
-    public static final Block RED_SANDSTONE_FOUNTAIN_SPOUT = registerBlock("red_sandstone_fountain_spout", () -> createFountainSpout(2,6, SoundType.STONE));
-    public static final Block PRISMARINE_FOUNTAIN_SPOUT = registerBlock("prismarine_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.STONE));
-    public static final Block NETHER_BRICK_FOUNTAIN_SPOUT = registerBlock("nether_brick_fountain_spout", () -> createFountainSpout(2,6, SoundType.NETHER_BRICKS));
-    public static final Block RED_NETHER_BRICK_FOUNTAIN_SPOUT = registerBlock("red_nether_brick_fountain_spout", () -> createFountainSpout(2,6, SoundType.NETHER_BRICKS));
-    public static final Block BLACKSTONE_FOUNTAIN_SPOUT = registerBlock("blackstone_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.GILDED_BLACKSTONE));
-    public static final Block ENDSTONE_FOUNTAIN_SPOUT = registerBlock("endstone_fountain_spout", () -> createFountainSpout(3,9, SoundType.STONE));
-    public static final Block PURPUR_FOUNTAIN_SPOUT = registerBlock("purpur_fountain_spout", () -> createFountainSpout(1.5f,6, SoundType.STONE));
+    public static final Block STONE_BRICK_FOUNTAIN_SPOUT = registerBlock("stone_brick_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.STONE));
+    public static final Block MOSSY_STONE_BRICK_FOUNTAIN_SPOUT = registerBlock("mossy_stone_brick_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.STONE));
+    public static final Block GRANITE_FOUNTAIN_SPOUT = registerBlock("granite_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.STONE));
+    public static final Block DIORITE_FOUNTAIN_SPOUT = registerBlock("diorite_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.STONE));
+    public static final Block ANDESITE_FOUNTAIN_SPOUT = registerBlock("andesite_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.STONE));
+    public static final Block DEEPSLATE_FOUNTAIN_SPOUT = registerBlock("deepslate_fountain_spout", () -> createFountainSpout(3,6, BlockSoundSets.DEEPSLATE_BRICKS));
+    public static final Block CALCITE_FOUNTAIN_SPOUT = registerBlock("calcite_fountain_spout", () -> createFountainSpout(0.75f,0.75f, BlockSoundSets.CALCITE));
+    public static final Block TUFF_FOUNTAIN_SPOUT = registerBlock("tuff_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.POLISHED_TUFF));
+    public static final Block BRICK_FOUNTAIN_SPOUT = registerBlock("brick_fountain_spout", () -> createFountainSpout(2,6, BlockSoundSets.STONE));
+    public static final Block MUD_FOUNTAIN_SPOUT = registerBlock("mud_fountain_spout", () -> createFountainSpout(1.5f,3, BlockSoundSets.MUD_BRICKS));
+    public static final Block SANDSTONE_FOUNTAIN_SPOUT = registerBlock("sandstone_fountain_spout", () -> createFountainSpout(2,6, BlockSoundSets.STONE));
+    public static final Block RED_SANDSTONE_FOUNTAIN_SPOUT = registerBlock("red_sandstone_fountain_spout", () -> createFountainSpout(2,6, BlockSoundSets.STONE));
+    public static final Block PRISMARINE_FOUNTAIN_SPOUT = registerBlock("prismarine_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.STONE));
+    public static final Block NETHER_BRICK_FOUNTAIN_SPOUT = registerBlock("nether_brick_fountain_spout", () -> createFountainSpout(2,6, BlockSoundSets.NETHER_BRICKS));
+    public static final Block RED_NETHER_BRICK_FOUNTAIN_SPOUT = registerBlock("red_nether_brick_fountain_spout", () -> createFountainSpout(2,6, BlockSoundSets.NETHER_BRICKS));
+    public static final Block BLACKSTONE_FOUNTAIN_SPOUT = registerBlock("blackstone_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.GILDED_BLACKSTONE));
+    public static final Block ENDSTONE_FOUNTAIN_SPOUT = registerBlock("endstone_fountain_spout", () -> createFountainSpout(3,9, BlockSoundSets.STONE));
+    public static final Block PURPUR_FOUNTAIN_SPOUT = registerBlock("purpur_fountain_spout", () -> createFountainSpout(1.5f,6, BlockSoundSets.STONE));
 
     public static final Block FALLING_LIQUID = registerBlock("falling_liquid", () -> new FallingLiquidBlock(props()
             .replaceable()
             .lightLevel(ModBlockUtilities.createLightLevelFromContainsBlockState(15))));
 
     // Large Stumps
+    public static final Block OAK_LARGE_STUMP = registerBlock("oak_large_stump", () -> createLargeStump(BlockSoundSets.WOOD));
+    public static final Block SPRUCE_LARGE_STUMP = registerBlock("spruce_large_stump", () -> createLargeStump(BlockSoundSets.WOOD));
+    public static final Block BIRCH_LARGE_STUMP = registerBlock("birch_large_stump", () -> createLargeStump(BlockSoundSets.WOOD));
+    public static final Block JUNGLE_LARGE_STUMP = registerBlock("jungle_large_stump", () -> createLargeStump(BlockSoundSets.WOOD));
+    public static final Block ACACIA_LARGE_STUMP = registerBlock("acacia_large_stump", () -> createLargeStump(BlockSoundSets.WOOD));
+    public static final Block DARK_OAK_LARGE_STUMP = registerBlock("dark_oak_large_stump", () -> createLargeStump(BlockSoundSets.WOOD));
+    public static final Block MANGROVE_LARGE_STUMP = registerBlock("mangrove_large_stump", () -> createLargeStump(BlockSoundSets.WOOD));
+    public static final Block CHERRY_LARGE_STUMP = registerBlock("cherry_large_stump", () -> createLargeStump(BlockSoundSets.CHERRY_WOOD));
+    public static final Block BAMBOO_LARGE_STUMP = registerBlock("bamboo_large_stump", () -> createLargeStump(BlockSoundSets.BAMBOO_WOOD));
+    public static final Block CRIMSON_LARGE_STUMP = registerBlock("crimson_large_stump", () -> createLargeStump(BlockSoundSets.NETHER_WOOD));
+    public static final Block WARPED_LARGE_STUMP = registerBlock("warped_large_stump", () -> createLargeStump(BlockSoundSets.NETHER_WOOD));
 
     // CHIMNEYS
-    public static final Block STONE_BRICK_CHIMNEY = registerBlock("stone_brick_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
-    public static final Block MOSSY_STONE_BRICK_CHIMNEY = registerBlock("mossy_stone_brick_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
-    public static final Block GRANITE_CHIMNEY = registerBlock("granite_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
-    public static final Block DIORITE_CHIMNEY = registerBlock("diorite_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
-    public static final Block ANDESITE_CHIMNEY = registerBlock("andesite_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
-    public static final Block DEEPSLATE_CHIMNEY = registerBlock("deepslate_chimney", () -> createChimney(3,6, SoundType.DEEPSLATE_BRICKS));
-    public static final Block CALCITE_CHIMNEY = registerBlock("calcite_chimney", () -> createChimney(0.75f,0.75f, SoundType.CALCITE));
-    public static final Block TUFF_CHIMNEY = registerBlock("tuff_chimney", () -> createChimney(1.5f,6, SoundType.POLISHED_TUFF));
-    public static final Block BRICK_CHIMNEY = registerBlock("brick_chimney", () -> createChimney(2,6, SoundType.STONE));
-    public static final Block MUD_CHIMNEY = registerBlock("mud_chimney", () -> createChimney(1.5f,3, SoundType.MUD_BRICKS));
-    public static final Block SANDSTONE_CHIMNEY = registerBlock("sandstone_chimney", () -> createChimney(2,6, SoundType.STONE));
-    public static final Block RED_SANDSTONE_CHIMNEY = registerBlock("red_sandstone_chimney", () -> createChimney(2,6, SoundType.STONE));
-    public static final Block PRISMARINE_CHIMNEY = registerBlock("prismarine_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
-    public static final Block NETHER_BRICK_CHIMNEY = registerBlock("nether_brick_chimney", () -> createChimney(2,6, SoundType.NETHER_BRICKS));
-    public static final Block RED_NETHER_BRICK_CHIMNEY = registerBlock("red_nether_brick_chimney", () -> createChimney(2,6, SoundType.NETHER_BRICKS));
-    public static final Block BLACKSTONE_CHIMNEY = registerBlock("blackstone_chimney", () -> createChimney(1.5f,6, SoundType.GILDED_BLACKSTONE));
-    public static final Block ENDSTONE_CHIMNEY = registerBlock("endstone_chimney", () -> createChimney(3,9, SoundType.STONE));
-    public static final Block PURPUR_CHIMNEY = registerBlock("purpur_chimney", () -> createChimney(1.5f,6, SoundType.STONE));
-    public static final Block IRON_CHIMNEY = registerBlock("iron_chimney", () -> createChimney(1.5f,6, SoundType.METAL));
-    public static final Block GOLD_CHIMNEY = registerBlock("gold_chimney", () -> createChimney(1.5f,6, SoundType.METAL));
+    public static final Block STONE_BRICK_CHIMNEY = registerBlock("stone_brick_chimney", () -> createChimney(1.5f,6, BlockSoundSets.STONE));
+    public static final Block MOSSY_STONE_BRICK_CHIMNEY = registerBlock("mossy_stone_brick_chimney", () -> createChimney(1.5f,6, BlockSoundSets.STONE));
+    public static final Block GRANITE_CHIMNEY = registerBlock("granite_chimney", () -> createChimney(1.5f,6, BlockSoundSets.STONE));
+    public static final Block DIORITE_CHIMNEY = registerBlock("diorite_chimney", () -> createChimney(1.5f,6, BlockSoundSets.STONE));
+    public static final Block ANDESITE_CHIMNEY = registerBlock("andesite_chimney", () -> createChimney(1.5f,6, BlockSoundSets.STONE));
+    public static final Block DEEPSLATE_CHIMNEY = registerBlock("deepslate_chimney", () -> createChimney(3,6, BlockSoundSets.DEEPSLATE_BRICKS));
+    public static final Block CALCITE_CHIMNEY = registerBlock("calcite_chimney", () -> createChimney(0.75f,0.75f, BlockSoundSets.CALCITE));
+    public static final Block TUFF_CHIMNEY = registerBlock("tuff_chimney", () -> createChimney(1.5f,6, BlockSoundSets.POLISHED_TUFF));
+    public static final Block BRICK_CHIMNEY = registerBlock("brick_chimney", () -> createChimney(2,6, BlockSoundSets.STONE));
+    public static final Block MUD_CHIMNEY = registerBlock("mud_chimney", () -> createChimney(1.5f,3, BlockSoundSets.MUD_BRICKS));
+    public static final Block SANDSTONE_CHIMNEY = registerBlock("sandstone_chimney", () -> createChimney(2,6, BlockSoundSets.STONE));
+    public static final Block RED_SANDSTONE_CHIMNEY = registerBlock("red_sandstone_chimney", () -> createChimney(2,6, BlockSoundSets.STONE));
+    public static final Block PRISMARINE_CHIMNEY = registerBlock("prismarine_chimney", () -> createChimney(1.5f,6, BlockSoundSets.STONE));
+    public static final Block NETHER_BRICK_CHIMNEY = registerBlock("nether_brick_chimney", () -> createChimney(2,6, BlockSoundSets.NETHER_BRICKS));
+    public static final Block RED_NETHER_BRICK_CHIMNEY = registerBlock("red_nether_brick_chimney", () -> createChimney(2,6, BlockSoundSets.NETHER_BRICKS));
+    public static final Block BLACKSTONE_CHIMNEY = registerBlock("blackstone_chimney", () -> createChimney(1.5f,6, BlockSoundSets.GILDED_BLACKSTONE));
+    public static final Block ENDSTONE_CHIMNEY = registerBlock("endstone_chimney", () -> createChimney(3,9, BlockSoundSets.STONE));
+    public static final Block PURPUR_CHIMNEY = registerBlock("purpur_chimney", () -> createChimney(1.5f,6, BlockSoundSets.STONE));
+    public static final Block IRON_CHIMNEY = registerBlock("iron_chimney", () -> createChimney(1.5f,6, BlockSoundSets.METAL));
+    public static final Block GOLD_CHIMNEY = registerBlock("gold_chimney", () -> createChimney(1.5f,6, BlockSoundSets.METAL));
 
     public static final Block TELESCOPE = registerBlock("telescope", () -> new TelescopeBlock(props()
             .instabreak()
-            .mapColor(DyeColor.ORANGE)
-            .sound(SoundType.COPPER)));
+            .mapColor(MapColor.COLOR_ORANGE)
+            .sound(BlockSoundSets.COPPER)));
 
     private static Identifier currentId;
 

@@ -1,5 +1,5 @@
 package net.luckystudio.cozyhome.item.custom;
-import net.minecraft.ChatFormatting;
+import net.luckystudio.cozyhome.util.ModTooltips;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +31,7 @@ public class DyeableCushionItem extends CushionItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag type) {
-        tooltip.accept(Component.translatable("tooltip.cozyhome.dyeable").withStyle(ChatFormatting.GRAY));
+        ModTooltips.dyeable(tooltip);
         super.appendHoverText(stack, context, display, tooltip, type);
     }
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": "minecraft:acacia_log"
+  },
+  "result": {
+    "count": 1,
+    "id": "cozyhome:acacia_stump_chair"
+  }
+}

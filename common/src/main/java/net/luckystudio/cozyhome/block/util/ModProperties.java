@@ -20,7 +20,8 @@ public class ModProperties {
     public static final EnumProperty<VerticalLinearConnectionBlock> VERTICAL_CONNECTION = EnumProperty.create("vertical_connection", VerticalLinearConnectionBlock.class);
     public static final EnumProperty<VerticalWithExtraConnectionBlock> VERTICAL_WITH_EXTRA_CONNECTION = EnumProperty.create("vertical_with_extra_connection", VerticalWithExtraConnectionBlock.class);
     public static final EnumProperty<TripleTallBlock> TRIPLE_TALL_BLOCK = EnumProperty.create("part", TripleTallBlock.class);
-    public static final EnumProperty<ContainsBlock> CONTAINS = EnumProperty.create("contains", ContainsBlock.class);
+    public static final EnumProperty<ContainsBlock> CONTAINS = EnumProperty.create("contains", ContainsBlock.class, contents -> contents != ContainsBlock.OTHER);
+    public static final EnumProperty<ContainsBlock> CONTAINS_ANY = EnumProperty.create("contains", ContainsBlock.class);
 
     public static final BooleanProperty HAS_UNDER = BooleanProperty.create("has_under");
     public static final IntegerProperty CONNECTIONS = IntegerProperty.create("connections", 0, Connections.COUNT - 1);

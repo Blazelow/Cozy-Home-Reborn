@@ -33,18 +33,18 @@ public class StorageCounterScreenHandler extends AbstractContainerMenu {
                 int y = 17 + m * 18;
 
                 // x is left and right, y is up and down
-                this.addSlot(new Slot(inventory, l + m * 8, x, y));
+                this.addSlot(new Slot(inventory, l + m * 8, x, y, Slot.Section.CONTAINER));
             }
         }
         // The player inventory
         for (m = 0; m < 3; ++m) {
             for (l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18));
+                this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18, Slot.Section.INVENTORY));
             }
         }
         // The player Hotbar
         for (m = 0; m < 9; ++m) {
-            this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142));
+            this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142, Slot.Section.HOTBAR));
         }
 
     }

@@ -1,7 +1,7 @@
 package net.luckystudio.cozyhome.block.custom.seatable.couches;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.phys.shapes.Shapes;
 import java.util.stream.IntStream;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
@@ -42,8 +42,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import net.luckystudio.cozyhome.block.custom.AbstractSeatBlock;
 import net.luckystudio.cozyhome.block.util.ModProperties;
@@ -53,10 +51,9 @@ import net.luckystudio.cozyhome.item.ModItems;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
 import net.luckystudio.cozyhome.util.ModColorHandler;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
 import java.util.Objects;
 import static net.luckystudio.cozyhome.block.util.ModProperties.setStairShapeNoFlip;
-public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider, ConnectingBlock {
+public class CouchBlock extends AbstractSeatBlock implements ConnectingBlock {
 
     public static final EnumProperty<HorizontalLinearConnectionBlock> CONNECTION = ModProperties.HORIZONTAL_CONNECTION;
     public static final EnumProperty<StairsShape> SHAPE = BlockStateProperties.STAIRS_SHAPE;
@@ -158,7 +155,7 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
 
             if (stack.has(DataComponents.DYE)) {
                 if (couchBlockEntity.hasDyeableCushion() && couchBlockEntity.isCushionHit(player, hit, ModProperties.setSeatRotationFromShape(state) + 180, 1, -0.3927F)) {
-                    if (!couchBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                    if (!couchBlockEntity.dyeCushion(CommonColors.TEXTURE_TINT_COLORS.pick(stack.get(DataComponents.DYE)))) {
                         player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
                         return InteractionResult.SUCCESS;
                     }
@@ -166,7 +163,7 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
                     world.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
                     return InteractionResult.SUCCESS;
                 }
-                final int itemColor = stack.get(DataComponents.DYE).getTextureDiffuseColor();
+                final int itemColor = CommonColors.TEXTURE_TINT_COLORS.pick(stack.get(DataComponents.DYE));
                 final int blockColor = ModColorHandler.getBlockColor(couchBlockEntity, -17170434);
                 final int newColor = ARGB.average(blockColor, itemColor);
                 if (blockColor == newColor) {
@@ -199,9 +196,9 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
                 }
 
                 if (couchBlockEntity.getTheItem() == ModItems.HAY_CUSHION.getDefaultInstance()) {
-                    world.playSound(player, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    world.playSound(player, pos, SoundEvents.GRASS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 } else {
-                    world.playSound(player, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    world.playSound(player, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
 
                 // Mark the block entity as dirty, indicating it has changed.
@@ -285,8 +282,4 @@ public class CouchBlock extends AbstractSeatBlock implements ItemTooltipProvider
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(Component.translatable("tooltip.cozyhome.dyeable").withStyle(ChatFormatting.GRAY));
-    }
 }

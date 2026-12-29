@@ -3,7 +3,6 @@ package net.luckystudio.cozyhome.mixin;
 import net.luckystudio.cozyhome.client.SunGlare;
 import net.minecraft.resources.Identifier;
 import net.luckystudio.cozyhome.block.custom.telescope.TelescopeBlock;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -25,22 +24,22 @@ public abstract class HudMixin {
     private boolean isHidden;
 
     @Shadow
-    private void extractCameraOverlays(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private void extractCameraOverlays(GuiGraphicsExtractor graphics) {
     }
 
     @Shadow
-    private void extractOverlayMessage(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private void extractOverlayMessage(GuiGraphicsExtractor graphics) {
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void cozyhome$onlyScopeThroughTelescope(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void cozyhome$onlyScopeThroughTelescope(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (this.minecraft.player == null || this.isHidden || this.minecraft.gui.screen() instanceof ChatScreen
                 || !this.minecraft.options.getCameraType().isFirstPerson()
                 || !TelescopeBlock.isLookingThrough(this.minecraft.player)) return;
         this.minecraft.gameRenderer.gameRenderState().guiRenderState.isHudHidden = false;
-        this.extractCameraOverlays(graphics, deltaTracker);
+        this.extractCameraOverlays(graphics);
         graphics.nextStratum();
-        this.extractOverlayMessage(graphics, deltaTracker);
+        this.extractOverlayMessage(graphics);
         ci.cancel();
     }
 
@@ -49,7 +48,7 @@ public abstract class HudMixin {
     }
 
     @Inject(method = "extractCameraOverlays", at = @At("TAIL"))
-    private void cozyhome$sunGlare(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void cozyhome$sunGlare(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         float glare = SunGlare.strength();
         if (glare <= 0.0F || this.minecraft.player == null) return;
         this.extractTextureOverlay(graphics, Identifier.fromNamespaceAndPath("cozyhome", "textures/gui/sun_glare.png"), glare * 0.85F);

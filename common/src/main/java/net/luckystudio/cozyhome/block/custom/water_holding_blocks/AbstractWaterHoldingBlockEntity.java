@@ -1,11 +1,17 @@
 package net.luckystudio.cozyhome.block.custom.water_holding_blocks;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.luckystudio.cozyhome.block.util.ModLiquidCompat;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.core.BlockPos;
 import net.luckystudio.cozyhome.block.ModBlocks;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -29,6 +35,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
 
     public int timer;
     public int soupTime;
+    private Fluid liquid = Fluids.EMPTY;
 
     public AbstractWaterHoldingBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -36,11 +43,26 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         this.soupTime = 0;
     }
 
+    public Fluid getLiquid() {
+        return this.liquid;
+    }
+
+    public static Fluid getLiquid(BlockGetter world, BlockPos pos) {
+        return world.getBlockEntity(pos) instanceof AbstractWaterHoldingBlockEntity blockEntity ? blockEntity.liquid : Fluids.EMPTY;
+    }
+
+    public static void setLiquid(BlockGetter world, BlockPos pos, Fluid fluid) {
+        if (world.getBlockEntity(pos) instanceof AbstractWaterHoldingBlockEntity blockEntity) {
+            blockEntity.liquid = fluid;
+            blockEntity.setChanged();
+        }
+    }
+
     public static void tick(Level world, BlockPos blockPos, BlockState state, AbstractWaterHoldingBlockEntity blockEntity) {
 
         // Handle soup time
         if (blockEntity.soupTime > 0) {
-            if (state.getValue(ModProperties.CONTAINS) != ContainsBlock.WATER) blockEntity.soupTime = 0;
+            if (state.getValue(ModProperties.CONTAINS_ANY) != ContainsBlock.WATER) blockEntity.soupTime = 0;
             blockEntity.soupTime--;
         }
 
@@ -60,14 +82,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         // Determine the liquid we should be pulling
         BlockPos pullPos = blockPos.relative(pullDirection);
         BlockState pullState = world.getBlockState(pullPos);
-        ContainsBlock pullingLiquid;
-        if (pullState.getFluidState().is(FluidTags.WATER) || pullState.hasProperty(BlockStateProperties.WATERLOGGED) && pullState.getValue(BlockStateProperties.WATERLOGGED) || pullState.getBlock() == Blocks.WATER_CAULDRON) {
-            pullingLiquid = ContainsBlock.WATER;
-        } else if (pullState.getFluidState().is(FluidTags.LAVA) || pullState.getBlock() == Blocks.LAVA_CAULDRON) {
-            pullingLiquid = ContainsBlock.LAVA;
-        }else {
-            pullingLiquid = ContainsBlock.NONE;
-        }
+        ContainsBlock pullingLiquid = ModLiquidCompat.getLiquidFromSource(pullState);
 
         // Choose the correct particles
         ParticleOptions dripParticle;
@@ -88,8 +103,8 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
 
         // Spawn particles
         boolean tapStream = state.getBlock() instanceof AbstractSinkBlock && pullingLiquid == ContainsBlock.WATER;
-        if (!tapStream) world.addParticle(dripParticle, centerTop.x, centerTop.y, centerTop.z, 0.0, 0.0, 0.0);
-        world.addParticle(splashParticle, center.x, center.y, center.z, 0.0, 0.0, 0.0);
+        if (!tapStream && pullingLiquid != ContainsBlock.OTHER) world.addParticle(dripParticle, centerTop.x, centerTop.y, centerTop.z, 0.0, 0.0, 0.0);
+        if (pullingLiquid != ContainsBlock.OTHER) world.addParticle(splashParticle, center.x, center.y, center.z, 0.0, 0.0, 0.0);
 
         // Update timer and level
         if (tapStream && state.getValue(ModProperties.FILLED_LEVEL_0_3) == 0) {
@@ -110,6 +125,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.putInt("timer", this.timer);
         output.putInt("soupTime", this.soupTime);
+        if (this.liquid != Fluids.EMPTY) output.putString("liquid", BuiltInRegistries.FLUID.getKey(this.liquid).toString());
     }
 
     @Override
@@ -117,6 +133,8 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
         super.loadAdditional(input);
         this.timer = input.getIntOr("timer", 0);
         this.soupTime = input.getIntOr("soupTime", 0);
+        Identifier id = Identifier.tryParse(input.getStringOr("liquid", ""));
+        this.liquid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.getValue(id);
     }
 
     @Nullable
@@ -127,7 +145,7 @@ public class AbstractWaterHoldingBlockEntity extends BlockEntity {
 
     // This Syncs the Client and Server
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return saveWithoutMetadata(registryLookup);
     }
 }

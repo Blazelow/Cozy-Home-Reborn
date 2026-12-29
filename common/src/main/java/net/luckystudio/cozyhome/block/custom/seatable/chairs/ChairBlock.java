@@ -1,9 +1,8 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
+import net.minecraft.util.CommonColors;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -38,8 +37,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
@@ -48,11 +45,9 @@ import net.luckystudio.cozyhome.block.util.ModProperties;
 import net.luckystudio.cozyhome.block.util.interfaces.TuckableBlock;
 import net.luckystudio.cozyhome.item.ModItems;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider, TuckableBlock, SimpleWaterloggedBlock {
+public class ChairBlock extends AbstractSeatBlock implements TuckableBlock, SimpleWaterloggedBlock {
     public static final BooleanProperty TUCKED = ModProperties.TUCKED;
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
 
@@ -128,7 +123,7 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
             ItemStack storedItem = chairBlockEntity.getTheItem();
             // Check if the item in hand is a valid tool or weapon.
             if (stack.has(DataComponents.DYE) && chairBlockEntity.hasDyeableCushion()) {
-                if (!chairBlockEntity.dyeCushion(stack.get(DataComponents.DYE).getTextureDiffuseColor())) {
+                if (!chairBlockEntity.dyeCushion(CommonColors.TEXTURE_TINT_COLORS.pick(stack.get(DataComponents.DYE)))) {
                     player.sendOverlayMessage(Component.translatable("message.cozyhome.same_color"));
                     return InteractionResult.SUCCESS;
                 }
@@ -152,9 +147,9 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
                 }
 
                 if (chairBlockEntity.getTheItem() == ModItems.HAY_CUSHION.getDefaultInstance()) {
-                    world.playSound(player, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    world.playSound(player, pos, SoundEvents.GRASS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 } else {
-                    world.playSound(player, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    world.playSound(player, pos, SoundEvents.WOOL.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
 
                 // Mark the block entity as dirty, indicating it has changed.
@@ -263,13 +258,6 @@ public class ChairBlock extends AbstractSeatBlock implements ItemTooltipProvider
         Codec<ChairType> CODEC = Codec.stringResolver(StringRepresentable::getSerializedName, TYPES::get);
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(CommonComponents.EMPTY);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_hand_while_sneaking").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.can_tuck_into_certain_blocks")));
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_cushion").withStyle(ChatFormatting.GRAY));
-    }
 
     @Override
     public float getSeatHeight(BlockState state) {

@@ -28,18 +28,18 @@ public class DrawerScreenHandler extends AbstractContainerMenu {
         for (int l = 0; l < 9; ++l) {
             int x = left_padding + l * 18;
             int y = 17 + vertical_offset; // Add the offset here
-            this.addSlot(new Slot(inventory, l, x, y));
+            this.addSlot(new Slot(inventory, l, x, y, Slot.Section.CONTAINER));
         }
 
         // The player inventory
         for (int m = 0; m < 3; ++m) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18));
+                this.addSlot(new Slot(playerInventory, l + m * 9 + 9, 8 + l * 18, 84 + m * 18, Slot.Section.INVENTORY));
             }
         }
         // The player Hotbar
         for (int m = 0; m < 9; ++m) {
-            this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142));
+            this.addSlot(new Slot(playerInventory, m, 8 + m * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

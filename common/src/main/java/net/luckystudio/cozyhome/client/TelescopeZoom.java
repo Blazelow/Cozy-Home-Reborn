@@ -1,6 +1,5 @@
 package net.luckystudio.cozyhome.client;
 
-import net.minecraft.util.Mth;
 
 /** How far the telescope zooms in, adjusted with the scroll wheel while looking through it. */
 public final class TelescopeZoom {
@@ -21,6 +20,6 @@ public final class TelescopeZoom {
     /** Positive steps (scrolling up) zoom in, negative steps zoom out. */
     public static void scroll(int steps) {
         if (steps == 0) return;
-        fov = Mth.clamp(fov * (float) Math.pow(STEP, steps), MIN_FOV, MAX_FOV);
+        fov = Math.clamp(fov * (float) Math.pow(STEP, steps), MIN_FOV, MAX_FOV);
     }
 }
