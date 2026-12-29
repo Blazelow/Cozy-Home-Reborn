@@ -9,11 +9,7 @@ Original mod and art by <a href="https://www.curseforge.com/members/luckyowl/pro
 
 Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 
-- Chairs, sofas, couches, benches and footstools
-- Cushions, lamps, chimneys and a tent
-- Drawers, counters and tool racks
-- Sinks, bathtubs and fountains
-- Tables, clocks, mirrors and a telescope
+<p align="center"><img src=".github/readme/objects.png" alt="Every piece, by category: chairs, sofas and cushions, couches, benches, footstools, tables, stumps, stump chairs, desks, counters, storage counters, drawers, tool racks, sinks, sink counters, bathtubs, fountains, fountain spouts, lamps, chimneys, wall clocks, grandfather clocks, wall mirrors, mirror stands, tent and telescope"></p>
 
 <p align="center"><img src=".github/readme/how-to-use.png" alt="How to use it"></p>
 
@@ -35,6 +31,8 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 - Shader water in sinks, bathtubs and fountains, with running water from sink taps
 - Category buttons in the creative tab
 - New recipes for pieces that had none
+- Large stumps and the Oak Stump Chair, from an older version
+- 10 new stump chairs in vanilla woods
 
 **Improved**
 
@@ -42,6 +40,7 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 - Chimneys can be lit and put out
 - Cushion and seat are dyed separately
 - Reduced blockstates and code optimisation
+- Tooltips that say what each piece does
 
 **Fixed**
 
@@ -56,8 +55,8 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 <p align="center"><img src=".github/readme/links.png" alt="Links"></p>
 
 <p align="center">
-<a href="https://github.com/Blazelow/Cozy-Home-Reborn/issues"><img src=".github/readme/link-bugs.png" alt="Report a bug" height="32"></a>
-<a href="https://github.com/Blazelow/Cozy-Home-Reborn"><img src=".github/readme/link-source.png" alt="Source code" height="32"></a>
-<a href="https://github.com/Blazelow"><img src=".github/readme/link-github.png" alt="My GitHub" height="32"></a>
-<a href="https://www.curseforge.com/minecraft/mc-mods/cozy-home"><img src=".github/readme/link-original.png" alt="The original Lucky's Cozy Home by LuckyOwl" height="32"></a>
+<a href="https://github.com/Blazelow/Cozy-Home-Reborn/issues"><img src=".github/readme/link-bugs.png" alt="Report a bug" height="38"></a>
+<a href="https://github.com/Blazelow/Cozy-Home-Reborn"><img src=".github/readme/link-source.png" alt="Source code" height="38"></a>
+<a href="https://github.com/Blazelow"><img src=".github/readme/link-github.png" alt="My GitHub" height="38"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/cozy-home"><img src=".github/readme/link-original.png" alt="The original Lucky's Cozy Home by LuckyOwl" height="38"></a>
 </p>
