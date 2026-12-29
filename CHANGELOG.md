@@ -17,6 +17,8 @@
 
 - New tooltips that say what each piece does
 
+  ![New tooltips](https://raw.githubusercontent.com/Blazelow/Cozy-Home-Reborn/1.21.1/.github/readme/changelog-tooltip.jpg)
+
 **Fixed**
 
 - Dyeing in the crafting table
