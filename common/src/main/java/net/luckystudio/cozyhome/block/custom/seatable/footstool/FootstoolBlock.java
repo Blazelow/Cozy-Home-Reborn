@@ -1,15 +1,11 @@
 package net.luckystudio.cozyhome.block.custom.seatable.footstool;
 
 import net.luckystudio.cozyhome.block.util.interfaces.SeatBlock;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 import net.luckystudio.cozyhome.util.ModColorHandler;
-import net.luckystudio.cozyhome.util.ModScreenTexts;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.InteractionHand;
@@ -37,10 +33,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Consumer;
 
 /** A low cushioned footstool. Click to sit, use a dye to colour the cushion. */
-public class FootstoolBlock extends BaseEntityBlock implements SeatBlock, ItemTooltipProvider {
+public class FootstoolBlock extends BaseEntityBlock implements SeatBlock {
     public static final BooleanProperty TRIGGERED = BlockStateProperties.TRIGGERED;
     public static final int DEFAULT_COLOR = -393218;
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 8, 16);
@@ -120,13 +115,4 @@ public class FootstoolBlock extends BaseEntityBlock implements SeatBlock, ItemTo
         return state.rotate(mirror.getRotation(state.getValue(HorizontalDirectionalBlock.FACING)));
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(Component.translatable("tooltip.cozyhome.dyeable").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(CommonComponents.EMPTY);
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_hand").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.sit_down")));
-        tooltip.accept(Component.translatable("tooltip.cozyhome.interact_with_dye").withStyle(ChatFormatting.GRAY));
-        tooltip.accept(ModScreenTexts.entry().append(Component.translatable("tooltip.cozyhome.sets_block_color")));
-    }
 }

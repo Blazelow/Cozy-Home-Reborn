@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.item.custom;
+import net.luckystudio.cozyhome.util.ModTooltips;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -26,6 +27,6 @@ public class DyedBlockItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, display, tooltip, flag);
-        if (getBlock() instanceof ItemTooltipProvider provider) provider.appendTooltip(stack, tooltip);
+        ModTooltips.append(getBlock(), tooltip);
     }
 }

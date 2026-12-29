@@ -1,7 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.seatable.sofas;
 import net.minecraft.world.phys.shapes.Shapes;
 import java.util.stream.IntStream;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -38,8 +37,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.Consumer;
-import net.luckystudio.cozyhome.item.custom.ItemTooltipProvider;
 
 import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
@@ -49,9 +46,8 @@ import net.luckystudio.cozyhome.item.ModItems;
 import net.luckystudio.cozyhome.item.custom.CushionItem;
 import net.luckystudio.cozyhome.util.ModColorHandler;
 import org.jetbrains.annotations.Nullable;
-import java.util.List;
 import java.util.Map;
-public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider  {
+public class SofaBlock extends AbstractSeatBlock  {
 
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
 
@@ -267,10 +263,6 @@ public class SofaBlock extends AbstractSeatBlock implements ItemTooltipProvider 
         return ModProperties.setSeatRotationFromRotation(state);
     }
 
-    @Override
-    public void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
-        tooltip.accept(Component.translatable("tooltip.cozyhome.dyeable").withStyle(ChatFormatting.GRAY));
-    }
 
     @Override
     protected BlockState rotate(BlockState state, Rotation rotation) {

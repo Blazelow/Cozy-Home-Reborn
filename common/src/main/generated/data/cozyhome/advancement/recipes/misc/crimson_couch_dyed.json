@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crimson_couch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "cozyhome:crimson_couch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cozyhome:crimson_couch_dyed"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crimson_couch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cozyhome:crimson_couch_dyed"
+    ]
+  }
+}

@@ -333,6 +333,17 @@ public class ModBlocks {
     public static final Block BAMBOO_MIRROR_STAND = registerBlock("bamboo_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
     public static final Block CRIMSON_MIRROR_STAND = registerBlock("crimson_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
     public static final Block WARPED_MIRROR_STAND = registerBlock("warped_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape()));
+    public static final Block STUMP_CHAIR = registerBlock("stump_chair", () -> new StumpChairBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block SPRUCE_STUMP_CHAIR = registerBlock("spruce_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.SPRUCE_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block BIRCH_STUMP_CHAIR = registerBlock("birch_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.BIRCH_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block JUNGLE_STUMP_CHAIR = registerBlock("jungle_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.JUNGLE_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block ACACIA_STUMP_CHAIR = registerBlock("acacia_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.ACACIA_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block DARK_OAK_STUMP_CHAIR = registerBlock("dark_oak_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.DARK_OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block MANGROVE_STUMP_CHAIR = registerBlock("mangrove_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.MANGROVE_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block CHERRY_STUMP_CHAIR = registerBlock("cherry_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.CHERRY_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block BAMBOO_STUMP_CHAIR = registerBlock("bamboo_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.BAMBOO_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
+    public static final Block CRIMSON_STUMP_CHAIR = registerBlock("crimson_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.CRIMSON_PLANKS).noOcclusion().dynamicShape()));
+    public static final Block WARPED_STUMP_CHAIR = registerBlock("warped_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.WARPED_PLANKS).noOcclusion().dynamicShape()));
 
     // FOOTSTOOLS
     public static final Block OAK_FOOTSTOOL = registerDyedBlock("oak_footstool", () -> new FootstoolBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape()));
@@ -543,6 +554,17 @@ public class ModBlocks {
             .lightLevel(ModBlockUtilities.createLightLevelFromContainsBlockState(15))));
 
     // Large Stumps
+    public static final Block OAK_LARGE_STUMP = registerBlock("oak_large_stump", () -> createLargeStump(SoundType.WOOD));
+    public static final Block SPRUCE_LARGE_STUMP = registerBlock("spruce_large_stump", () -> createLargeStump(SoundType.WOOD));
+    public static final Block BIRCH_LARGE_STUMP = registerBlock("birch_large_stump", () -> createLargeStump(SoundType.WOOD));
+    public static final Block JUNGLE_LARGE_STUMP = registerBlock("jungle_large_stump", () -> createLargeStump(SoundType.WOOD));
+    public static final Block ACACIA_LARGE_STUMP = registerBlock("acacia_large_stump", () -> createLargeStump(SoundType.WOOD));
+    public static final Block DARK_OAK_LARGE_STUMP = registerBlock("dark_oak_large_stump", () -> createLargeStump(SoundType.WOOD));
+    public static final Block MANGROVE_LARGE_STUMP = registerBlock("mangrove_large_stump", () -> createLargeStump(SoundType.WOOD));
+    public static final Block CHERRY_LARGE_STUMP = registerBlock("cherry_large_stump", () -> createLargeStump(SoundType.CHERRY_WOOD));
+    public static final Block BAMBOO_LARGE_STUMP = registerBlock("bamboo_large_stump", () -> createLargeStump(SoundType.BAMBOO_WOOD));
+    public static final Block CRIMSON_LARGE_STUMP = registerBlock("crimson_large_stump", () -> createLargeStump(SoundType.NETHER_WOOD));
+    public static final Block WARPED_LARGE_STUMP = registerBlock("warped_large_stump", () -> createLargeStump(SoundType.NETHER_WOOD));
 
     // CHIMNEYS
     public static final Block STONE_BRICK_CHIMNEY = registerBlock("stone_brick_chimney", () -> createChimney(1.5f,6, SoundType.STONE));

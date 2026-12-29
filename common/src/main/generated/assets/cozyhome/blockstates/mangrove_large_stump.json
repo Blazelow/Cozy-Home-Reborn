@@ -1,0 +1,204 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump"
+      },
+      "when": {
+        "connections": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_double"
+      },
+      "when": {
+        "connections": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_double",
+        "y": 90
+      },
+      "when": {
+        "connections": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_double",
+        "y": 180
+      },
+      "when": {
+        "connections": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_double",
+        "y": 270
+      },
+      "when": {
+        "connections": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_middle"
+      },
+      "when": {
+        "connections": "10"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_middle",
+        "y": 90
+      },
+      "when": {
+        "connections": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_inner_corner_piece"
+      },
+      "when": {
+        "connections": "20|21|22|23|24|25|31|32|33|40|41|45|46"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_inner_corner_piece",
+        "y": 90
+      },
+      "when": {
+        "connections": "26|27|28|29|30|31|32|33|42|43|44|45|46"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_inner_corner_piece",
+        "y": 180
+      },
+      "when": {
+        "connections": "34|35|36|37|38|39|40|41|42|43|44|45|46"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_inner_corner_piece",
+        "y": 270
+      },
+      "when": {
+        "connections": "16|17|18|19|24|25|30|33|38|39|41|44|46"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner_piece"
+      },
+      "when": {
+        "connections": "6|7|14|15|17|19|28|29|30|37|39|43|44"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner_piece",
+        "y": 90
+      },
+      "when": {
+        "connections": "12|13|14|15|19|22|23|25|36|37|39|40|41"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner_piece",
+        "y": 180
+      },
+      "when": {
+        "connections": "9|11|13|15|18|19|23|25|27|29|30|32|33"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner_piece",
+        "y": 270
+      },
+      "when": {
+        "connections": "3|7|11|15|21|23|29|32|35|37|40|43|45"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner"
+      },
+      "when": {
+        "connections": "6|20"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner",
+        "y": 90
+      },
+      "when": {
+        "connections": "12|26"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner",
+        "y": 180
+      },
+      "when": {
+        "connections": "9|34"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_corner",
+        "y": 270
+      },
+      "when": {
+        "connections": "3|16"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_side"
+      },
+      "when": {
+        "connections": "14|22|28|31"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_side",
+        "y": 90
+      },
+      "when": {
+        "connections": "13|27|36|42"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_side",
+        "y": 180
+      },
+      "when": {
+        "connections": "11|18|35|38"
+      }
+    },
+    {
+      "apply": {
+        "model": "cozyhome:block/mangrove_large_stump_side",
+        "y": 270
+      },
+      "when": {
+        "connections": "7|17|21|24"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "cozyhome_dyed",
+  "result": {
+    "id": "cozyhome:dark_oak_couch"
+  },
+  "target": "cozyhome:dark_oak_couch"
+}
