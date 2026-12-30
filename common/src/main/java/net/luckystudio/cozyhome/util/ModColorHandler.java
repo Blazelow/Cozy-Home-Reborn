@@ -32,6 +32,22 @@ public class ModColorHandler {
         COLOR_MAP.put(-7785800, Component.translatable("cozyhome.color.purple"));
         COLOR_MAP.put(-3715395, Component.translatable("cozyhome.color.magenta"));
         COLOR_MAP.put(-816214, Component.translatable("cozyhome.color.pink"));
+        COLOR_MAP.put(0xFF7B2713, Component.translatable("cozyhome.color.maroon"));
+        COLOR_MAP.put(0xFFFF5E64, Component.translatable("cozyhome.color.rose"));
+        COLOR_MAP.put(0xFFDF7758, Component.translatable("cozyhome.color.coral"));
+        COLOR_MAP.put(0xFF331E57, Component.translatable("cozyhome.color.indigo"));
+        COLOR_MAP.put(0xFF153D64, Component.translatable("cozyhome.color.navy"));
+        COLOR_MAP.put(0xFF4C5E86, Component.translatable("cozyhome.color.slate"));
+        COLOR_MAP.put(0xFF8C8F2A, Component.translatable("cozyhome.color.olive"));
+        COLOR_MAP.put(0xFFD7AF00, Component.translatable("cozyhome.color.amber"));
+        COLOR_MAP.put(0xFFE1D5A3, Component.translatable("cozyhome.color.beige"));
+        COLOR_MAP.put(0xFF2F7B67, Component.translatable("cozyhome.color.teal"));
+        COLOR_MAP.put(0xFF38CE7D, Component.translatable("cozyhome.color.mint"));
+        COLOR_MAP.put(0xFF5EF0CC, Component.translatable("cozyhome.color.aqua"));
+        COLOR_MAP.put(0xFF255714, Component.translatable("cozyhome.color.verdant"));
+        COLOR_MAP.put(0xFF32A326, Component.translatable("cozyhome.color.forest"));
+        COLOR_MAP.put(0xFFCF6121, Component.translatable("cozyhome.color.ginger"));
+        COLOR_MAP.put(0xFFF49C5D, Component.translatable("cozyhome.color.tan"));
     }
 
     public static Component getColorName(int color) {
