@@ -19,11 +19,10 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 
 <p align="center"><img src=".github/readme/changes.png" alt="Changes"></p>
 
-<p align="center"><img src=".github/readme/changes-list.png" alt="Added: back from older versions (benches, mirror stands, tent, footstools and tool racks), shader water, category buttons, new recipes, large stumps and the Oak Stump Chair, 10 new stump chairs. Improved: telescope spyglass, chimneys, separate cushion and seat dye, fewer blockstates, tooltips."></p>
+<p align="center"><img src=".github/readme/changes-list.png" alt="Added: back from older versions (benches, footstools, mirror stands, Oak Stump Chair, tent and tool racks), category buttons in the creative tab, any liquid with a bucket in sinks and bathtubs, water that works with shader packs. Improved: chimneys, separate cushion and seat dye, fewer blockstates, telescope spyglass, tooltips."></p>
 
 <p align="center"><img src=".github/readme/compatibility.png" alt="Compatibility"></p>
 
-- **Modded liquids**: sinks and bathtubs take any liquid that has a bucket, such as Create's honey and chocolate
 - **[Dyenamics](https://www.curseforge.com/minecraft/mc-mods/dyenamics) 3.5.0** (1.21.1 and 26.1.2, NeoForge): its 18 extra dyes colour seats, cushions, lamps and the tent
 
 <p align="center"><img src=".github/readme/links.png" alt="Links"></p>
