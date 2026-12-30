@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:dyes",
+    {
+      "id": "#c:dyes",
+      "required": false
+    }
+  ]
+}
