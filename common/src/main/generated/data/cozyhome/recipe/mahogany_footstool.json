@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "biomesoplenty"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "minecraft:white_wool"
+    },
+    "@": {
+      "item": "biomesoplenty:mahogany_planks"
+    }
+  },
+  "pattern": [
+    "###",
+    "@ @"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cozyhome:mahogany_footstool"
+  }
+}

@@ -148,6 +148,162 @@
     "cozyhome:iron_chair",
     "cozyhome:glass_chair",
     "cozyhome:undead_chair",
-    "cozyhome:ominous_chair"
+    "cozyhome:ominous_chair",
+    {
+      "id": "cozyhome:fir_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_sink_counter",
+      "required": false
+    }
   ]
 }

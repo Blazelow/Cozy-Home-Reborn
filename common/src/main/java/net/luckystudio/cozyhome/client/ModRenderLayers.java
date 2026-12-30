@@ -1,5 +1,6 @@
 package net.luckystudio.cozyhome.client;
 
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.minecraft.world.level.block.Blocks;
 
 import net.luckystudio.cozyhome.block.ModBlocks;
@@ -35,7 +36,7 @@ public class ModRenderLayers {
     }
 
     public static Block[] cutoutBlocks() {
-        return new Block[]{
+        return CompatWoods.with(new Block[]{
                 ModBlocks.OAK_TOOL_RACK,
                 ModBlocks.SPRUCE_TOOL_RACK,
                 ModBlocks.BIRCH_TOOL_RACK,
@@ -116,7 +117,7 @@ public class ModRenderLayers {
                 ModBlocks.CRIMSON_WALL_CLOCK,
                 ModBlocks.WARPED_WALL_CLOCK,
                 ModBlocks.TELESCOPE
-        };
+        }, "tool_rack", "sink_counter", "table", "lamp", "wall_mirror", "wall_clock");
     }
 
     /** Fountains and spouts draw their water as part of the block, so they need the translucent layer to show it see-through (also with shaders). */
@@ -162,7 +163,7 @@ public class ModRenderLayers {
     }
 
     public static Block[] containsBlocks() {
-        return new Block[]{
+        return CompatWoods.with(new Block[]{
                 ModBlocks.OAK_SINK_COUNTER,
                 ModBlocks.SPRUCE_SINK_COUNTER,
                 ModBlocks.BIRCH_SINK_COUNTER,
@@ -251,11 +252,11 @@ public class ModRenderLayers {
                 ModBlocks.PURPUR_FOUNTAIN,
                 ModBlocks.PURPUR_FOUNTAIN_SPOUT,
                 ModBlocks.FALLING_LIQUID
-        };
+        }, "sink_counter");
     }
 
     public static Block[] dyedBlocks() {
-        return new Block[]{
+        return CompatWoods.with(new Block[]{
                 ModBlocks.TENT,
                 ModBlocks.OAK_FOOTSTOOL,
                 ModBlocks.SPRUCE_FOOTSTOOL,
@@ -327,11 +328,11 @@ public class ModRenderLayers {
                 ModBlocks.GLASS_LAMP,
                 ModBlocks.UNDEAD_LAMP,
                 ModBlocks.OMINOUS_LAMP
-        };
+        }, "footstool", "mirror_stand", "bench", "couch", "lamp", "stump_chair");
     }
 
     public static Item[] dyedItems() {
-        return new Item[]{
+        return CompatWoods.items(new Item[]{
                 ModItems.CUSHION,
                 ModBlocks.TENT.asItem(),
                 ModBlocks.OAK_FOOTSTOOL.asItem(),
@@ -371,6 +372,6 @@ public class ModRenderLayers {
                 ModBlocks.GLASS_LAMP.asItem(),
                 ModBlocks.UNDEAD_LAMP.asItem(),
                 ModBlocks.OMINOUS_LAMP.asItem()
-        };
+        }, "footstool", "couch", "lamp");
     }
 }

@@ -1,5 +1,6 @@
 package net.luckystudio.cozyhome.item;
 
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.block.ModBlocks;
 import net.minecraft.core.Registry;
@@ -30,6 +31,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_COUNTER);
                         output.accept(ModBlocks.CRIMSON_COUNTER);
                         output.accept(ModBlocks.WARPED_COUNTER);
+                        CompatWoods.of("counter").forEach(output::accept);
 
                         // Storage Counters
                         output.accept(ModBlocks.OAK_STORAGE_COUNTER);
@@ -43,6 +45,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_STORAGE_COUNTER);
                         output.accept(ModBlocks.CRIMSON_STORAGE_COUNTER);
                         output.accept(ModBlocks.WARPED_STORAGE_COUNTER);
+                        CompatWoods.of("storage_counter").forEach(output::accept);
 
                         // Sink Counters
                         output.accept(ModBlocks.OAK_SINK_COUNTER);
@@ -56,6 +59,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_SINK_COUNTER);
                         output.accept(ModBlocks.CRIMSON_SINK_COUNTER);
                         output.accept(ModBlocks.WARPED_SINK_COUNTER);
+                        CompatWoods.of("sink_counter").forEach(output::accept);
 
                         // Tables
                         output.accept(ModBlocks.OAK_TABLE);
@@ -69,6 +73,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_TABLE);
                         output.accept(ModBlocks.CRIMSON_TABLE);
                         output.accept(ModBlocks.WARPED_TABLE);
+                        CompatWoods.of("table").forEach(output::accept);
                         output.accept(ModBlocks.IRON_TABLE);
                         output.accept(ModBlocks.GLASS_TABLE);
                         output.accept(ModBlocks.UNDEAD_TABLE);
@@ -86,6 +91,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_CHAIR);
                         output.accept(ModBlocks.CRIMSON_CHAIR);
                         output.accept(ModBlocks.WARPED_CHAIR);
+                        CompatWoods.of("chair").forEach(output::accept);
                         output.accept(ModBlocks.IRON_CHAIR);
                         output.accept(ModBlocks.GLASS_CHAIR);
                         output.accept(ModBlocks.UNDEAD_CHAIR);
@@ -103,6 +109,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_WALL_CLOCK);
                         output.accept(ModBlocks.CRIMSON_WALL_CLOCK);
                         output.accept(ModBlocks.WARPED_WALL_CLOCK);
+                        CompatWoods.of("wall_clock").forEach(output::accept);
                         output.accept(ModBlocks.IRON_WALL_CLOCK);
                         output.accept(ModBlocks.GLASS_WALL_CLOCK);
                         output.accept(ModBlocks.UNDEAD_WALL_CLOCK);
@@ -120,6 +127,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_GRANDFATHER_CLOCK);
                         output.accept(ModBlocks.CRIMSON_GRANDFATHER_CLOCK);
                         output.accept(ModBlocks.WARPED_GRANDFATHER_CLOCK);
+                        CompatWoods.of("grandfather_clock").forEach(output::accept);
                         output.accept(ModBlocks.IRON_GRANDFATHER_CLOCK);
                         output.accept(ModBlocks.GLASS_GRANDFATHER_CLOCK);
                         output.accept(ModBlocks.UNDEAD_GRANDFATHER_CLOCK);
@@ -137,6 +145,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_FOOTSTOOL);
                         output.accept(ModBlocks.CRIMSON_FOOTSTOOL);
                         output.accept(ModBlocks.WARPED_FOOTSTOOL);
+                        CompatWoods.of("footstool").forEach(output::accept);
                         output.accept(ModBlocks.OAK_MIRROR_STAND);
                         output.accept(ModBlocks.SPRUCE_MIRROR_STAND);
                         output.accept(ModBlocks.BIRCH_MIRROR_STAND);
@@ -148,6 +157,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_MIRROR_STAND);
                         output.accept(ModBlocks.CRIMSON_MIRROR_STAND);
                         output.accept(ModBlocks.WARPED_MIRROR_STAND);
+                        CompatWoods.of("mirror_stand").forEach(output::accept);
                         output.accept(ModBlocks.STUMP_CHAIR);
                         output.accept(ModBlocks.SPRUCE_STUMP_CHAIR);
                         output.accept(ModBlocks.BIRCH_STUMP_CHAIR);
@@ -159,6 +169,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_STUMP_CHAIR);
                         output.accept(ModBlocks.CRIMSON_STUMP_CHAIR);
                         output.accept(ModBlocks.WARPED_STUMP_CHAIR);
+                        CompatWoods.of("stump_chair").forEach(output::accept);
                         output.accept(ModBlocks.OAK_BENCH);
                         output.accept(ModBlocks.SPRUCE_BENCH);
                         output.accept(ModBlocks.BIRCH_BENCH);
@@ -170,6 +181,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_BENCH);
                         output.accept(ModBlocks.CRIMSON_BENCH);
                         output.accept(ModBlocks.WARPED_BENCH);
+                        CompatWoods.of("bench").forEach(output::accept);
                         output.accept(ModBlocks.OAK_TOOL_RACK);
                         output.accept(ModBlocks.SPRUCE_TOOL_RACK);
                         output.accept(ModBlocks.BIRCH_TOOL_RACK);
@@ -181,6 +193,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_TOOL_RACK);
                         output.accept(ModBlocks.CRIMSON_TOOL_RACK);
                         output.accept(ModBlocks.WARPED_TOOL_RACK);
+                        CompatWoods.of("tool_rack").forEach(output::accept);
                         output.accept(ModBlocks.IRON_TOOL_RACK);
                         output.accept(ModBlocks.GLASS_TOOL_RACK);
                         output.accept(ModBlocks.UNDEAD_TOOL_RACK);
@@ -198,6 +211,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_LAMP);
                         output.accept(ModBlocks.CRIMSON_LAMP);
                         output.accept(ModBlocks.WARPED_LAMP);
+                        CompatWoods.of("lamp").forEach(output::accept);
                         output.accept(ModBlocks.IRON_LAMP);
                         output.accept(ModBlocks.GLASS_LAMP);
                         output.accept(ModBlocks.UNDEAD_LAMP);
@@ -215,6 +229,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_SOFA);
                         output.accept(ModBlocks.CRIMSON_SOFA);
                         output.accept(ModBlocks.WARPED_SOFA);
+                        CompatWoods.of("sofa").forEach(output::accept);
 
                         // Couches
                         output.accept(ModBlocks.OAK_COUCH);
@@ -228,6 +243,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_COUCH);
                         output.accept(ModBlocks.CRIMSON_COUCH);
                         output.accept(ModBlocks.WARPED_COUCH);
+                        CompatWoods.of("couch").forEach(output::accept);
 
                         // Desks
                         output.accept(ModBlocks.OAK_DESK);
@@ -241,6 +257,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_DESK);
                         output.accept(ModBlocks.CRIMSON_DESK);
                         output.accept(ModBlocks.WARPED_DESK);
+                        CompatWoods.of("desk").forEach(output::accept);
 
                         // Drawer
                         output.accept(ModBlocks.OAK_DRAWER);
@@ -254,6 +271,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_DRAWER);
                         output.accept(ModBlocks.CRIMSON_DRAWER);
                         output.accept(ModBlocks.WARPED_DRAWER);
+                        CompatWoods.of("drawer").forEach(output::accept);
 
                         // Wall Mirrors
                         output.accept(ModBlocks.OAK_WALL_MIRROR);
@@ -267,6 +285,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_WALL_MIRROR);
                         output.accept(ModBlocks.CRIMSON_WALL_MIRROR);
                         output.accept(ModBlocks.WARPED_WALL_MIRROR);
+                        CompatWoods.of("wall_mirror").forEach(output::accept);
 
                         // SINKS
                         output.accept(ModBlocks.STONE_BRICK_SINK);
@@ -324,6 +343,7 @@ public class ModItemGroups {
                         output.accept(ModBlocks.BAMBOO_LARGE_STUMP);
                         output.accept(ModBlocks.CRIMSON_LARGE_STUMP);
                         output.accept(ModBlocks.WARPED_LARGE_STUMP);
+                        CompatWoods.of("large_stump").forEach(output::accept);
 
                         // FOUNTAINS
                         output.accept(ModBlocks.STONE_BRICK_FOUNTAIN);

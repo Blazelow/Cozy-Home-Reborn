@@ -1,5 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
 
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import com.google.common.collect.Maps;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.client.ModEntityModelLayers;
@@ -41,6 +42,7 @@ public class ChairBlockEntityRenderer implements BlockEntityRenderer<ChairBlockE
         map.put(ChairBlock.Type.GLASS, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/glass_chair.png"));
         map.put(ChairBlock.Type.UNDEAD, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/undead_chair.png"));
         map.put(ChairBlock.Type.OMINOUS, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/ominous_chair_inactive.png"));
+        CompatWoods.TYPES.forEach((wood, type) -> map.put(type, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/" + wood + "_chair.png")));
     });
 
     private static final Map<Item, ResourceLocation> CUSHION_TEXTURES = Util.make(Maps.newHashMap(), map -> {

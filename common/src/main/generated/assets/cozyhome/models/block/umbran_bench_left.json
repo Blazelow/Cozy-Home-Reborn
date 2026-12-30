@@ -1,0 +1,11 @@
+{
+  "parent": "cozyhome:restored_old/bench_generic_right",
+  "textures": {
+    "all": "cozyhome:block/bench_umbran",
+    "particle": "biomesoplenty:block/umbran_planks",
+    "0": "cozyhome:block/bench_umbran",
+    "1": "cozyhome:block/bench_umbran",
+    "2": "cozyhome:block/bench_umbran"
+  },
+  "render_type": "minecraft:cutout"
+}

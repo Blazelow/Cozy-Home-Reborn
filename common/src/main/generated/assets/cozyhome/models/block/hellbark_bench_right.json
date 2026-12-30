@@ -1,0 +1,11 @@
+{
+  "parent": "cozyhome:restored_old/bench_generic_left",
+  "textures": {
+    "all": "cozyhome:block/bench_hellbark",
+    "particle": "biomesoplenty:block/hellbark_planks",
+    "0": "cozyhome:block/bench_hellbark",
+    "1": "cozyhome:block/bench_hellbark",
+    "2": "cozyhome:block/bench_hellbark"
+  },
+  "render_type": "minecraft:cutout"
+}

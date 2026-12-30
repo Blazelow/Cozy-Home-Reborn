@@ -1,5 +1,6 @@
 package net.luckystudio.cozyhome.client;
 
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import java.util.function.Supplier;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -74,6 +75,7 @@ public class ClientRegistrations {
                 ModBlocks.GLASS_CHAIR.asItem(),
                 ModBlocks.UNDEAD_CHAIR.asItem(),
                 ModBlocks.OMINOUS_CHAIR.asItem());
+        CompatWoods.of("chair").forEach(block -> registrar.register(ChairItemRenderer::new, block.asItem()));
         registrar.register(SofaItemRenderer::new,
                 ModBlocks.OAK_SOFA.asItem(),
                 ModBlocks.SPRUCE_SOFA.asItem(),
@@ -86,6 +88,7 @@ public class ClientRegistrations {
                 ModBlocks.BAMBOO_SOFA.asItem(),
                 ModBlocks.CRIMSON_SOFA.asItem(),
                 ModBlocks.WARPED_SOFA.asItem());
+        CompatWoods.of("sofa").forEach(block -> registrar.register(SofaItemRenderer::new, block.asItem()));
         registrar.register(WallClockItemRenderer::new,
                 ModBlocks.OAK_WALL_CLOCK.asItem(),
                 ModBlocks.SPRUCE_WALL_CLOCK.asItem(),
@@ -102,6 +105,7 @@ public class ClientRegistrations {
                 ModBlocks.GLASS_WALL_CLOCK.asItem(),
                 ModBlocks.UNDEAD_WALL_CLOCK.asItem(),
                 ModBlocks.OMINOUS_WALL_CLOCK.asItem());
+        CompatWoods.of("wall_clock").forEach(block -> registrar.register(WallClockItemRenderer::new, block.asItem()));
         registrar.register(BathtubItemRenderer::new,
                 ModBlocks.STONE_BRICK_BATHTUB.asItem(),
                 ModBlocks.MOSSY_STONE_BRICK_BATHTUB.asItem(),

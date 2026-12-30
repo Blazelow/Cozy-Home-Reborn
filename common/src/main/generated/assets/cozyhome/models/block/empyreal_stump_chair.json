@@ -1,0 +1,9 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/empyreal_stump",
+    "particle": "biomesoplenty:block/stripped_empyreal_log",
+    "1": "cozyhome:block/empyreal_stump"
+  },
+  "render_type": "minecraft:cutout"
+}

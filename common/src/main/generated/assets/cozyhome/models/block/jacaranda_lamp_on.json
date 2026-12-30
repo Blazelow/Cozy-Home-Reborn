@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhome:block/lamp/jacaranda_lamp",
+  "textures": {
+    "all": "cozyhome:block/lamp/jacaranda_lamp_on",
+    "particle": "biomesoplenty:block/jacaranda_planks"
+  }
+}

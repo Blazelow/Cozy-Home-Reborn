@@ -1,5 +1,7 @@
 package net.luckystudio.cozyhome.block.util;
 
+import net.minecraft.world.level.block.Block;
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.block.ModBlocks;
 import net.luckystudio.cozyhome.block.custom.water_holding_blocks.bathtub.BathTubBlockEntity;
@@ -26,22 +28,24 @@ public class ModBlockEntityTypes {
     public static final BlockEntityType<StorageCounterBlockEntity> STORAGE_COUNTER_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "storage_counter_block_entity"),
         BlockEntityType.Builder.of(StorageCounterBlockEntity::new,
-                ModBlocks.OAK_STORAGE_COUNTER,
-                ModBlocks.SPRUCE_STORAGE_COUNTER,
-                ModBlocks.BIRCH_STORAGE_COUNTER,
-                ModBlocks.JUNGLE_STORAGE_COUNTER,
-                ModBlocks.ACACIA_STORAGE_COUNTER,
-                ModBlocks.DARK_OAK_STORAGE_COUNTER,
-                ModBlocks.MANGROVE_STORAGE_COUNTER,
-                ModBlocks.CHERRY_STORAGE_COUNTER,
-                ModBlocks.BAMBOO_STORAGE_COUNTER,
-                ModBlocks.CRIMSON_STORAGE_COUNTER,
-                ModBlocks.WARPED_STORAGE_COUNTER
-            ).build(null));
+                CompatWoods.with(new Block[]{
+                    ModBlocks.OAK_STORAGE_COUNTER,
+                    ModBlocks.SPRUCE_STORAGE_COUNTER,
+                    ModBlocks.BIRCH_STORAGE_COUNTER,
+                    ModBlocks.JUNGLE_STORAGE_COUNTER,
+                    ModBlocks.ACACIA_STORAGE_COUNTER,
+                    ModBlocks.DARK_OAK_STORAGE_COUNTER,
+                    ModBlocks.MANGROVE_STORAGE_COUNTER,
+                    ModBlocks.CHERRY_STORAGE_COUNTER,
+                    ModBlocks.BAMBOO_STORAGE_COUNTER,
+                    ModBlocks.CRIMSON_STORAGE_COUNTER,
+                    ModBlocks.WARPED_STORAGE_COUNTER
+            }, "storage_counter")).build(null));
 
     public static final BlockEntityType<DrawerBlockEntity> DRAWER_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "drawer_block_entity"),
             BlockEntityType.Builder.of(DrawerBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_DRAWER,
                     ModBlocks.SPRUCE_DRAWER,
                     ModBlocks.BIRCH_DRAWER,
@@ -53,11 +57,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_DRAWER,
                     ModBlocks.CRIMSON_DRAWER,
                     ModBlocks.WARPED_DRAWER
-            ).build(null));
+            }, "drawer")).build(null));
 
     public static final BlockEntityType<ChairBlockEntity> CHAIR_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "chair_block_entity"),
             BlockEntityType.Builder.of(ChairBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_CHAIR,
                     ModBlocks.SPRUCE_CHAIR,
                     ModBlocks.BIRCH_CHAIR,
@@ -73,11 +78,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.GLASS_CHAIR,
                     ModBlocks.UNDEAD_CHAIR,
                     ModBlocks.OMINOUS_CHAIR
-            ).build(null));
+            }, "chair")).build(null));
 
     public static final BlockEntityType<LampBlockEntity> LAMP_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "lamp_block_entity"),
             BlockEntityType.Builder.of(LampBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_LAMP,
                     ModBlocks.SPRUCE_LAMP,
                     ModBlocks.BIRCH_LAMP,
@@ -93,11 +99,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.GLASS_LAMP,
                     ModBlocks.UNDEAD_LAMP,
                     ModBlocks.OMINOUS_LAMP
-            ).build(null));
+            }, "lamp")).build(null));
 
     public static final BlockEntityType<ItemRackBlockEntity> ITEM_RACK_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "item_rack_block_entity"),
             BlockEntityType.Builder.of(ItemRackBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_TOOL_RACK,
                     ModBlocks.SPRUCE_TOOL_RACK,
                     ModBlocks.BIRCH_TOOL_RACK,
@@ -113,11 +120,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.GLASS_TOOL_RACK,
                     ModBlocks.UNDEAD_TOOL_RACK,
                     ModBlocks.OMINOUS_TOOL_RACK
-            ).build(null));
+            }, "tool_rack")).build(null));
 
     public static final BlockEntityType<FootstoolBlockEntity> FOOTSTOOL_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "footstool_block_entity"),
             BlockEntityType.Builder.of(FootstoolBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_FOOTSTOOL,
                     ModBlocks.SPRUCE_FOOTSTOOL,
                     ModBlocks.BIRCH_FOOTSTOOL,
@@ -129,7 +137,7 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_FOOTSTOOL,
                     ModBlocks.CRIMSON_FOOTSTOOL,
                     ModBlocks.WARPED_FOOTSTOOL
-            ).build(null));
+            }, "footstool")).build(null));
 
     public static final BlockEntityType<TentBlockEntity> TENT_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "tent_block_entity"),
@@ -138,6 +146,7 @@ public class ModBlockEntityTypes {
     public static final BlockEntityType<SofaBlockEntity> SOFA_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "sofa_block_entity"),
             BlockEntityType.Builder.of(SofaBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_SOFA,
                     ModBlocks.SPRUCE_SOFA,
                     ModBlocks.BIRCH_SOFA,
@@ -149,11 +158,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_SOFA,
                     ModBlocks.CRIMSON_SOFA,
                     ModBlocks.WARPED_SOFA
-            ).build(null));
+            }, "sofa")).build(null));
 
     public static final BlockEntityType<CouchBlockEntity> COUCH_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "couch_block_entity"),
             BlockEntityType.Builder.of(CouchBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_COUCH,
                     ModBlocks.SPRUCE_COUCH,
                     ModBlocks.BIRCH_COUCH,
@@ -165,11 +175,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_COUCH,
                     ModBlocks.CRIMSON_COUCH,
                     ModBlocks.WARPED_COUCH
-            ).build(null));
+            }, "couch")).build(null));
 
     public static final BlockEntityType<WallClockBlockEntity> WALL_CLOCK_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "clock_block_entity"),
             BlockEntityType.Builder.of(WallClockBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_WALL_CLOCK,
                     ModBlocks.SPRUCE_WALL_CLOCK,
                     ModBlocks.BIRCH_WALL_CLOCK,
@@ -185,11 +196,12 @@ public class ModBlockEntityTypes {
                     ModBlocks.GLASS_WALL_CLOCK,
                     ModBlocks.UNDEAD_WALL_CLOCK,
                     ModBlocks.OMINOUS_WALL_CLOCK
-            ).build(null));
+            }, "wall_clock")).build(null));
 
     public static final BlockEntityType<GrandfatherClockBlockEntity> GRANDFATHER_CLOCK_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "grandfather_clock_block_entity"),
             BlockEntityType.Builder.of(GrandfatherClockBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.OAK_GRANDFATHER_CLOCK,
                     ModBlocks.SPRUCE_GRANDFATHER_CLOCK,
                     ModBlocks.BIRCH_GRANDFATHER_CLOCK,
@@ -205,7 +217,7 @@ public class ModBlockEntityTypes {
                     ModBlocks.GLASS_GRANDFATHER_CLOCK,
                     ModBlocks.UNDEAD_GRANDFATHER_CLOCK,
                     ModBlocks.OMINOUS_GRANDFATHER_CLOCK
-            ).build(null));
+            }, "grandfather_clock")).build(null));
 
     public static final BlockEntityType<ChimneyBlockEntity> CHIMNEY_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "chimney_block_entity"),
@@ -260,6 +272,7 @@ public class ModBlockEntityTypes {
     public static final BlockEntityType<SinkBlockEntity> SINK_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "sink_block_entity"),
             BlockEntityType.Builder.of(SinkBlockEntity::new,
+                    CompatWoods.with(new Block[]{
                     ModBlocks.STONE_BRICK_SINK,
                     ModBlocks.MOSSY_STONE_BRICK_SINK,
                     ModBlocks.GRANITE_SINK,
@@ -280,7 +293,6 @@ public class ModBlockEntityTypes {
                     ModBlocks.PURPUR_SINK,
                     ModBlocks.IRON_SINK,
                     ModBlocks.GOLD_SINK,
-
                     ModBlocks.OAK_SINK_COUNTER,
                     ModBlocks.SPRUCE_SINK_COUNTER,
                     ModBlocks.BIRCH_SINK_COUNTER,
@@ -292,7 +304,7 @@ public class ModBlockEntityTypes {
                     ModBlocks.BAMBOO_SINK_COUNTER,
                     ModBlocks.CRIMSON_SINK_COUNTER,
                     ModBlocks.WARPED_SINK_COUNTER
-            ).build(null));
+            }, "sink_counter")).build(null));
 
     public static final BlockEntityType<TelescopeBlockEntity> TELESCOPE_BLOCK_ENTITY = Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(CozyHome.MOD_ID, "telescope_block_entity"),

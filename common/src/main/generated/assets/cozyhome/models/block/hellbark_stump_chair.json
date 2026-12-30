@@ -1,0 +1,9 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/hellbark_stump",
+    "particle": "biomesoplenty:block/stripped_hellbark_log",
+    "1": "cozyhome:block/hellbark_stump"
+  },
+  "render_type": "minecraft:cutout"
+}

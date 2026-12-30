@@ -1,0 +1,10 @@
+{
+  "parent": "cozyhome:block/drawer/template_drawer_middle",
+  "textures": {
+    "back": "cozyhome:block/drawer/hellbark_drawer_back_middle",
+    "bottom": "cozyhome:block/drawer/hellbark_drawer_bottom_middle",
+    "front": "cozyhome:block/drawer/hellbark_drawer_front_middle",
+    "particle": "biomesoplenty:block/hellbark_planks",
+    "top": "cozyhome:block/drawer/hellbark_drawer_top_middle"
+  }
+}

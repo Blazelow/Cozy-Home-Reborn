@@ -1,0 +1,9 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/jacaranda_stump",
+    "particle": "biomesoplenty:block/stripped_jacaranda_log",
+    "1": "cozyhome:block/jacaranda_stump"
+  },
+  "render_type": "minecraft:cutout"
+}

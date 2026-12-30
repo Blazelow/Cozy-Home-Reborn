@@ -1,5 +1,6 @@
 package net.luckystudio.cozyhome.util;
 
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.luckystudio.cozyhome.block.ModBlocks;
 import net.minecraft.world.level.block.Block;
 
@@ -21,6 +22,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_COUNTER, 5, 20);
         fire.accept(ModBlocks.CHERRY_COUNTER, 5, 20);
         fire.accept(ModBlocks.BAMBOO_COUNTER, 5, 20);
+        CompatWoods.of("counter").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_STORAGE_COUNTER, 5, 20);
         fire.accept(ModBlocks.SPRUCE_STORAGE_COUNTER, 5, 20);
         fire.accept(ModBlocks.BIRCH_STORAGE_COUNTER, 5, 20);
@@ -30,6 +32,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_STORAGE_COUNTER, 5, 20);
         fire.accept(ModBlocks.CHERRY_STORAGE_COUNTER, 5, 20);
         fire.accept(ModBlocks.BAMBOO_STORAGE_COUNTER, 5, 20);
+        CompatWoods.of("storage_counter").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_SINK_COUNTER, 5, 20);
         fire.accept(ModBlocks.SPRUCE_SINK_COUNTER, 5, 20);
         fire.accept(ModBlocks.BIRCH_SINK_COUNTER, 5, 20);
@@ -39,6 +42,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_SINK_COUNTER, 5, 20);
         fire.accept(ModBlocks.CHERRY_SINK_COUNTER, 5, 20);
         fire.accept(ModBlocks.BAMBOO_SINK_COUNTER, 5, 20);
+        CompatWoods.of("sink_counter").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_TABLE, 5, 20);
         fire.accept(ModBlocks.SPRUCE_TABLE, 5, 20);
         fire.accept(ModBlocks.BIRCH_TABLE, 5, 20);
@@ -48,6 +52,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_TABLE, 5, 20);
         fire.accept(ModBlocks.CHERRY_TABLE, 5, 20);
         fire.accept(ModBlocks.BAMBOO_TABLE, 5, 20);
+        CompatWoods.of("table").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_BENCH, 5, 15);
         fire.accept(ModBlocks.SPRUCE_BENCH, 5, 15);
         fire.accept(ModBlocks.BIRCH_BENCH, 5, 15);
@@ -57,6 +62,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_BENCH, 5, 15);
         fire.accept(ModBlocks.CHERRY_BENCH, 5, 15);
         fire.accept(ModBlocks.BAMBOO_BENCH, 5, 15);
+        CompatWoods.of("bench").forEach(block -> fire.accept(block, 5, 15));
         fire.accept(ModBlocks.OAK_FOOTSTOOL, 5, 20);
         fire.accept(ModBlocks.SPRUCE_FOOTSTOOL, 5, 20);
         fire.accept(ModBlocks.BIRCH_FOOTSTOOL, 5, 20);
@@ -66,6 +72,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_FOOTSTOOL, 5, 20);
         fire.accept(ModBlocks.CHERRY_FOOTSTOOL, 5, 20);
         fire.accept(ModBlocks.BAMBOO_FOOTSTOOL, 5, 20);
+        CompatWoods.of("footstool").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_CHAIR, 5, 15);
         fire.accept(ModBlocks.SPRUCE_CHAIR, 5, 15);
         fire.accept(ModBlocks.BIRCH_CHAIR, 5, 15);
@@ -75,6 +82,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_CHAIR, 5, 15);
         fire.accept(ModBlocks.CHERRY_CHAIR, 5, 15);
         fire.accept(ModBlocks.BAMBOO_CHAIR, 5, 15);
+        CompatWoods.of("chair").forEach(block -> fire.accept(block, 5, 15));
         fire.accept(ModBlocks.OAK_WALL_CLOCK, 5, 20);
         fire.accept(ModBlocks.SPRUCE_WALL_CLOCK, 5, 20);
         fire.accept(ModBlocks.BIRCH_WALL_CLOCK, 5, 20);
@@ -84,6 +92,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_WALL_CLOCK, 5, 20);
         fire.accept(ModBlocks.CHERRY_WALL_CLOCK, 5, 20);
         fire.accept(ModBlocks.BAMBOO_WALL_CLOCK, 5, 20);
+        CompatWoods.of("wall_clock").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_GRANDFATHER_CLOCK, 5, 20);
         fire.accept(ModBlocks.SPRUCE_GRANDFATHER_CLOCK, 5, 20);
         fire.accept(ModBlocks.BIRCH_GRANDFATHER_CLOCK, 5, 20);
@@ -93,6 +102,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_GRANDFATHER_CLOCK, 5, 20);
         fire.accept(ModBlocks.CHERRY_GRANDFATHER_CLOCK, 5, 20);
         fire.accept(ModBlocks.BAMBOO_GRANDFATHER_CLOCK, 5, 20);
+        CompatWoods.of("grandfather_clock").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_SOFA, 5, 20);
         fire.accept(ModBlocks.SPRUCE_SOFA, 5, 20);
         fire.accept(ModBlocks.BIRCH_SOFA, 5, 20);
@@ -102,6 +112,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_SOFA, 5, 20);
         fire.accept(ModBlocks.CHERRY_SOFA, 5, 20);
         fire.accept(ModBlocks.BAMBOO_SOFA, 5, 20);
+        CompatWoods.of("sofa").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_COUCH, 5, 20);
         fire.accept(ModBlocks.SPRUCE_COUCH, 5, 20);
         fire.accept(ModBlocks.BIRCH_COUCH, 5, 20);
@@ -111,6 +122,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_COUCH, 5, 20);
         fire.accept(ModBlocks.CHERRY_COUCH, 5, 20);
         fire.accept(ModBlocks.BAMBOO_COUCH, 5, 20);
+        CompatWoods.of("couch").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_DESK, 5, 20);
         fire.accept(ModBlocks.SPRUCE_DESK, 5, 20);
         fire.accept(ModBlocks.BIRCH_DESK, 5, 20);
@@ -120,6 +132,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_DESK, 5, 20);
         fire.accept(ModBlocks.CHERRY_DESK, 5, 20);
         fire.accept(ModBlocks.BAMBOO_DESK, 5, 20);
+        CompatWoods.of("desk").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_DRAWER, 5, 20);
         fire.accept(ModBlocks.SPRUCE_DRAWER, 5, 20);
         fire.accept(ModBlocks.BIRCH_DRAWER, 5, 20);
@@ -129,6 +142,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_DRAWER, 5, 20);
         fire.accept(ModBlocks.CHERRY_DRAWER, 5, 20);
         fire.accept(ModBlocks.BAMBOO_DRAWER, 5, 20);
+        CompatWoods.of("drawer").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_WALL_MIRROR, 5, 20);
         fire.accept(ModBlocks.SPRUCE_WALL_MIRROR, 5, 20);
         fire.accept(ModBlocks.BIRCH_WALL_MIRROR, 5, 20);
@@ -138,6 +152,7 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_WALL_MIRROR, 5, 20);
         fire.accept(ModBlocks.CHERRY_WALL_MIRROR, 5, 20);
         fire.accept(ModBlocks.BAMBOO_WALL_MIRROR, 5, 20);
+        CompatWoods.of("wall_mirror").forEach(block -> fire.accept(block, 5, 20));
         fire.accept(ModBlocks.OAK_LARGE_STUMP, 5, 20);
         fire.accept(ModBlocks.SPRUCE_LARGE_STUMP, 5, 20);
         fire.accept(ModBlocks.BIRCH_LARGE_STUMP, 5, 20);
@@ -147,5 +162,6 @@ public class ModFlammableBlocks {
         fire.accept(ModBlocks.MANGROVE_LARGE_STUMP, 5, 20);
         fire.accept(ModBlocks.CHERRY_LARGE_STUMP, 5, 20);
         fire.accept(ModBlocks.BAMBOO_LARGE_STUMP, 5, 20);
+        CompatWoods.of("large_stump").forEach(block -> fire.accept(block, 5, 20));
     }
 }

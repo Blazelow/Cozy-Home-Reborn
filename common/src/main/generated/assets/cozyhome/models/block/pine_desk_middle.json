@@ -1,0 +1,9 @@
+{
+  "parent": "cozyhome:block/desk/template_desk_middle",
+  "textures": {
+    "back": "cozyhome:block/drawer/pine_drawer_back_middle",
+    "bottom": "cozyhome:block/drawer/pine_drawer_bottom_middle",
+    "particle": "biomesoplenty:block/pine_planks",
+    "top": "cozyhome:block/drawer/pine_drawer_top_middle"
+  }
+}

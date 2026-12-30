@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhome:block/couch/couch",
+  "textures": {
+    "all": "cozyhome:block/couch/redwood_couch",
+    "particle": "biomesoplenty:block/redwood_planks"
+  }
+}
