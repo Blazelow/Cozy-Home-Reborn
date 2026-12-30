@@ -13,39 +13,13 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 
 <p align="center"><img src=".github/readme/how-to-use.png" alt="How to use it"></p>
 
-- **Colours:** dye seats, cushions, lamps or the tent
-- **Cushions:** shears take them off
-- **Chimneys:** light with flint and steel, put out with a shovel
-- **Water:** place a source block behind, then sneak and right-click with an empty hand
-- **Warm bath:** a magma block under the tub heals you
-- **Telescope:** sit, scroll to zoom, find the moon at night
-- **Mirrors:** right-click with an empty hand
+<p align="center"><img src=".github/readme/how-to-list.png" alt="How to use it. Colours: dye seats, cushions, lamps or the tent. Cushions: shears take them off. Chimneys: light with flint and steel, put out with a shovel. Water: place a source block behind, then sneak and right-click with an empty hand. Warm bath: a magma block under the tub heals you. Telescope: sit, scroll to zoom, find the moon at night. Mirrors: right-click with an empty hand."></p>
 
 <p align="center"><img src=".github/readme/mirrors.png" alt="A mirror stand and a wall mirror"></p>
 
 <p align="center"><img src=".github/readme/changes.png" alt="Changes"></p>
 
-**Added**
-
-- Back from older versions: benches, mirror stands, tent, footstools and tool racks
-- Shader water in sinks, bathtubs and fountains, with running water from sink taps
-- Category buttons in the creative tab
-- New recipes for pieces that had none
-- Large stumps and the Oak Stump Chair, from an older version
-- 10 new stump chairs in vanilla woods
-
-**Improved**
-
-- Telescope works as a spyglass, with moon facts (don't stare at the sun!)
-- Chimneys can be lit and put out
-- Cushion and seat are dyed separately
-- Reduced blockstates and code optimisation
-- Tooltips that say what each piece does
-
-**Fixed**
-
-- Collisions, seating, dyeing and water
-- Mirrors show your character, not the room
+<p align="center"><img src=".github/readme/changes-list.png" alt="Added: back from older versions (benches, mirror stands, tent, footstools and tool racks), shader water, category buttons, new recipes, large stumps and the Oak Stump Chair, 10 new stump chairs. Improved: telescope spyglass, chimneys, separate cushion and seat dye, fewer blockstates, tooltips."></p>
 
 <p align="center"><img src=".github/readme/compatibility.png" alt="Compatibility"></p>
 
