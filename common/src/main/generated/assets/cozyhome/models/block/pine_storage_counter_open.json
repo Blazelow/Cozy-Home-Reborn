@@ -1,0 +1,12 @@
+{
+  "parent": "cozyhome:block/counter/storage_counter",
+  "textures": {
+    "back": "cozyhome:block/counter/pine_counter_front",
+    "bottom": "cozyhome:block/counter/pine_counter_bottom",
+    "closed": "cozyhome:block/counter/pine_counter_closed",
+    "open": "cozyhome:block/counter/pine_counter_open",
+    "particle": "cozyhome:block/break/pine_furniture",
+    "side": "cozyhome:block/counter/pine_counter_side",
+    "top": "cozyhome:block/counter/pine_counter_top"
+  }
+}

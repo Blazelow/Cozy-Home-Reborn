@@ -1,0 +1,10 @@
+{
+  "parent": "cozyhome:restored_old/bench_generic_right",
+  "textures": {
+    "all": "cozyhome:block/bench_jacaranda",
+    "particle": "biomesoplenty:block/jacaranda_planks",
+    "0": "cozyhome:block/bench_jacaranda",
+    "1": "cozyhome:block/bench_jacaranda",
+    "2": "cozyhome:block/bench_jacaranda"
+  }
+}

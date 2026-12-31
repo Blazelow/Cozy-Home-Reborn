@@ -1,0 +1,11 @@
+{
+  "parent": "cozyhome:block/counter/counter",
+  "textures": {
+    "back": "cozyhome:block/counter/palm_counter_front",
+    "bottom": "cozyhome:block/counter/palm_counter_bottom",
+    "front": "cozyhome:block/counter/palm_counter_front",
+    "particle": "cozyhome:block/break/palm_furniture",
+    "side": "cozyhome:block/counter/palm_counter_side",
+    "top": "cozyhome:block/counter/palm_counter_top"
+  }
+}

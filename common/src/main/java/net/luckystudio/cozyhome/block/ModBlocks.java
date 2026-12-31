@@ -1,4 +1,6 @@
 package net.luckystudio.cozyhome.block;
+import net.luckystudio.cozyhome.platform.Platform;
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.luckystudio.cozyhome.item.custom.CozyBlockItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -600,6 +602,32 @@ public class ModBlocks {
 
     private static BlockBehaviour.Properties copyProps(BlockBehaviour block) {
         return BlockBehaviour.Properties.ofFullCopy(block).setId(ResourceKey.create(Registries.BLOCK, currentId));
+    }
+
+    static {
+        if (Platform.get().isModLoaded(CompatWoods.BIOMES_O_PLENTY)) {
+            CompatWoods.TYPES.forEach((wood, type) -> {
+                CompatWoods.add("counter", registerBlock(wood + "_counter", () -> createCounterBlock(Blocks.OAK_PLANKS, false, true)));
+                CompatWoods.add("storage_counter", registerBlock(wood + "_storage_counter", () -> createStorageCounterBlock(Blocks.OAK_PLANKS, false, true)));
+                CompatWoods.add("sink_counter", registerBlock(wood + "_sink_counter", () -> createSinkCounterBlock(Blocks.OAK_PLANKS)));
+                CompatWoods.add("table", registerBlock(wood + "_table", () -> createTable(Blocks.OAK_PLANKS)));
+                CompatWoods.add("chair", registerBlock(wood + "_chair", () -> createChair(type,  2, 3, SoundType.WOOD, false, true)));
+                CompatWoods.add("wall_clock", registerBlock(wood + "_wall_clock", () -> createWallClock(type, Blocks.OAK_PLANKS)));
+                CompatWoods.add("grandfather_clock", registerBlock(wood + "_grandfather_clock", () -> createGrandfatherClock(type, SoundType.WOOD)));
+                CompatWoods.add("bench", registerBlock(wood + "_bench", () -> new BenchBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape())));
+                CompatWoods.add("mirror_stand", registerBlock(wood + "_mirror_stand", () -> new MirrorStandBlock(copyProps(Blocks.GLASS).noOcclusion().dynamicShape())));
+                CompatWoods.add("stump_chair", registerBlock(wood + "_stump_chair", () -> new StumpChairBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape())));
+                CompatWoods.add("footstool", registerDyedBlock(wood + "_footstool", () -> new FootstoolBlock(copyProps(Blocks.OAK_PLANKS).ignitedByLava().noOcclusion().dynamicShape())));
+                CompatWoods.add("tool_rack", registerBlock(wood + "_tool_rack", () -> new ToolRackBlock(copyProps(Blocks.OAK_PLANKS).noOcclusion())));
+                CompatWoods.add("wall_mirror", registerBlock(wood + "_wall_mirror", () -> new WallMirrorBlock(copyProps(Blocks.GLASS))));
+                CompatWoods.add("lamp", registerDyedBlock(wood + "_lamp", () -> new SpruceLampBlock(copyProps(ModBlocks.OAK_LAMP))));
+                CompatWoods.add("sofa", registerDyedBlock(wood + "_sofa", () -> createSofa(type, Blocks.OAK_PLANKS)));
+                CompatWoods.add("couch", registerDyedBlock(wood + "_couch", () -> createCouch(Blocks.OAK_PLANKS)));
+                CompatWoods.add("desk", registerBlock(wood + "_desk", () -> createDesk(Blocks.OAK_PLANKS)));
+                CompatWoods.add("drawer", registerBlock(wood + "_drawer", () -> createDrawer(Blocks.OAK_PLANKS)));
+                CompatWoods.add("large_stump", registerBlock(wood + "_large_stump", () -> createLargeStump(SoundType.WOOD)));
+            });
+        }
     }
 
     private static <T extends Block> T registerBlock(String name, Supplier<T> factory) {
