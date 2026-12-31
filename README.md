@@ -23,12 +23,11 @@ Over 300 blocks of furniture and decoration, in 11 woods and 18 stones.
 
 <p align="center"><img src=".github/readme/compatibility.png" alt="Compatibility"></p>
 
-- **[Biomes O' Plenty](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty)** (all versions): wood furniture in its 13 woods
+<p align="center"><a href="https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty"><img src=".github/readme/compat-biomes.png" alt="Biomes O' Plenty (all versions): wood furniture in its 13 woods"></a></p>
 
-  ![Biomes O' Plenty furniture in its 13 woods](https://raw.githubusercontent.com/Blazelow/Cozy-Home-Reborn/1.21.1/.github/readme/changelog-biomes.png)
+<p align="center"><a href="https://www.curseforge.com/minecraft/mc-mods/dye-depot"><img src=".github/readme/compat-dyedepot.png" alt="Dye Depot (1.21.1, and 26.1.2 on NeoForge): its 16 extra dyes colour seats, cushions, lamps and the tent"></a></p>
 
-- **[Dye Depot](https://www.curseforge.com/minecraft/mc-mods/dye-depot)** (1.21.1, and 26.1.2 on NeoForge): its 16 extra dyes colour seats, cushions, lamps and the tent
-- **[Dyenamics](https://www.curseforge.com/minecraft/mc-mods/dyenamics) 3.5.0** (1.21.1 and 26.1.2, NeoForge): its 18 extra dyes colour seats, cushions, lamps and the tent
+<p align="center"><a href="https://www.curseforge.com/minecraft/mc-mods/dyenamics"><img src=".github/readme/compat-dyenamics.png" alt="Dyenamics (1.21.1 and 26.1.2, NeoForge): its 18 extra dyes colour seats, cushions, lamps and the tent"></a></p>
 
 <p align="center"><img src=".github/readme/links.png" alt="Links"></p>
 
