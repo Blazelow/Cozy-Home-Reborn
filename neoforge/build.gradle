@@ -19,6 +19,7 @@ sourceSets.main {
 	resources {
 		srcDir '../common/src/main/resources'
 		srcDir '../common/src/main/generated'
+		file('../common/src/compat').listFiles()?.each { srcDir new File(it, 'resources') }
 		exclude '.cache'
 	}
 }

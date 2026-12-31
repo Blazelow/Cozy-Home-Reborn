@@ -1,5 +1,6 @@
-package net.luckystudio.cozyhome.block.compat;
+package net.luckystudio.cozyhome.compat;
 
+import net.luckystudio.cozyhome.compat.biomesoplenty.BiomesOPlentyWoods;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -10,14 +11,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public final class CompatWoods {
-    public static final String BIOMES_O_PLENTY = "biomesoplenty";
-
     public static final Map<String, CompatWoodType> TYPES = new LinkedHashMap<>();
 
     private static final Map<String, List<Block>> BLOCKS = new HashMap<>();
 
     static {
-        for (String id : List.of("fir", "pine", "maple", "redwood", "mahogany", "jacaranda", "palm", "willow", "dead", "magic", "umbran", "hellbark", "empyreal")) {
+        for (String id : BiomesOPlentyWoods.WOODS) {
             TYPES.put(id, CompatWoodType.register(id));
         }
     }
