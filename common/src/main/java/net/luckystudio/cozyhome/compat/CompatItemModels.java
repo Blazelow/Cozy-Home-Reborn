@@ -1,10 +1,10 @@
-package net.luckystudio.cozyhome.client;
+package net.luckystudio.cozyhome.compat;
 
+import net.luckystudio.cozyhome.compat.biomesoplenty.BiomesOPlentyWoods;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.luckystudio.cozyhome.CozyHome;
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.luckystudio.cozyhome.platform.Platform;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.resources.model.ClientItemInfoLoader;
@@ -16,7 +16,7 @@ public final class CompatItemModels {
     }
 
     public static CompletableFuture<ClientItemInfoLoader.LoadedClientInfos> filtered(CompletableFuture<ClientItemInfoLoader.LoadedClientInfos> loading) {
-        if (Platform.get().isModLoaded(CompatWoods.BIOMES_O_PLENTY)) return loading;
+        if (Platform.get().isModLoaded(BiomesOPlentyWoods.MOD_ID)) return loading;
         return loading.thenApply(infos -> {
             Map<Identifier, ClientItem> contents = new HashMap<>(infos.contents());
             contents.keySet().removeIf(CompatItemModels::isAbsentWood);

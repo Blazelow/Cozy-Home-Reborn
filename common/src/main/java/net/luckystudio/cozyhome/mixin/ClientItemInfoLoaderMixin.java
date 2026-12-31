@@ -2,7 +2,7 @@ package net.luckystudio.cozyhome.mixin;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
-import net.luckystudio.cozyhome.client.CompatItemModels;
+import net.luckystudio.cozyhome.compat.CompatItemModels;
 import net.minecraft.client.resources.model.ClientItemInfoLoader;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.spongepowered.asm.mixin.Mixin;

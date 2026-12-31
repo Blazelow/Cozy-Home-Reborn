@@ -1,6 +1,7 @@
 package net.luckystudio.cozyhome.block;
+import net.luckystudio.cozyhome.compat.biomesoplenty.BiomesOPlentyWoods;
 import net.luckystudio.cozyhome.platform.Platform;
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import net.luckystudio.cozyhome.item.custom.CozyBlockItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -605,7 +606,7 @@ public class ModBlocks {
     }
 
     static {
-        if (Platform.get().isModLoaded(CompatWoods.BIOMES_O_PLENTY)) {
+        if (Platform.get().isModLoaded(BiomesOPlentyWoods.MOD_ID)) {
             CompatWoods.TYPES.forEach((wood, type) -> {
                 CompatWoods.add("counter", registerBlock(wood + "_counter", () -> createCounterBlock(Blocks.OAK_PLANKS, false, true)));
                 CompatWoods.add("storage_counter", registerBlock(wood + "_storage_counter", () -> createStorageCounterBlock(Blocks.OAK_PLANKS, false, true)));
