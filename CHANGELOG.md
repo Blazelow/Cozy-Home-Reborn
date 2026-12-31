@@ -10,3 +10,7 @@
 
 - Creative categories are in alphabetical order
 - The telescope and the tent have their own category buttons
+
+**Fixed**
+
+- The bars inside spruce lamps no longer move when the lamp is lit
