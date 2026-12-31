@@ -1,4 +1,4 @@
-package net.luckystudio.cozyhome.block.compat;
+package net.luckystudio.cozyhome.compat;
 
 import net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock.GrandfatherClockBlock;
 import net.luckystudio.cozyhome.block.custom.clocks.wall_clock.WallClockBlock;
