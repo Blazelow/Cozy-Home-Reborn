@@ -1,0 +1,8 @@
+{
+  "parent": "cozyhome:block/large_stump/template_large_stump_middle",
+  "textures": {
+    "particle": "biomesoplenty:block/mahogany_log",
+    "side": "biomesoplenty:block/mahogany_log",
+    "top": "cozyhome:block/large_stump/mahogany_large_stump_middle_top"
+  }
+}

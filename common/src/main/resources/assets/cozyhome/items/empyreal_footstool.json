@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "cozyhome:item/empyreal_footstool",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -17170434
+      }
+    ]
+  }
+}

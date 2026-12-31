@@ -9,31 +9,32 @@ import net.minecraft.world.level.ItemLike;
 import java.util.function.Supplier;
 
 public enum CreativeCategory {
-    CHAIRS(() -> ModBlocks.OAK_CHAIR),
-    SOFAS(() -> ModBlocks.OAK_SOFA),
-    COUCHES(() -> ModBlocks.OAK_COUCH),
-    BENCHES(() -> ModBlocks.OAK_BENCH),
-    FOOTSTOOLS(() -> ModBlocks.OAK_FOOTSTOOL),
-    TABLES(() -> ModBlocks.OAK_TABLE),
-    STUMPS(() -> ModBlocks.OAK_LARGE_STUMP),
-    STUMP_CHAIRS(() -> ModBlocks.STUMP_CHAIR),
-    DESKS(() -> ModBlocks.OAK_DESK),
-    COUNTERS(() -> ModBlocks.OAK_COUNTER),
-    STORAGE_COUNTERS(() -> ModBlocks.OAK_STORAGE_COUNTER),
-    DRAWERS(() -> ModBlocks.OAK_DRAWER),
-    TOOL_RACKS(() -> ModBlocks.OAK_TOOL_RACK),
-    SINKS(() -> ModBlocks.STONE_BRICK_SINK),
-    SINK_COUNTERS(() -> ModBlocks.OAK_SINK_COUNTER),
     BATHTUBS(() -> ModBlocks.STONE_BRICK_BATHTUB),
-    FOUNTAINS(() -> ModBlocks.STONE_BRICK_FOUNTAIN),
-    FOUNTAIN_SPOUTS(() -> ModBlocks.STONE_BRICK_FOUNTAIN_SPOUT),
-    LAMPS(() -> ModBlocks.OAK_LAMP),
+    BENCHES(() -> ModBlocks.OAK_BENCH),
+    CHAIRS(() -> ModBlocks.OAK_CHAIR),
     CHIMNEYS(() -> ModBlocks.STONE_BRICK_CHIMNEY),
-    WALL_CLOCKS(() -> ModBlocks.OAK_WALL_CLOCK),
+    COUCHES(() -> ModBlocks.OAK_COUCH),
+    COUNTERS(() -> ModBlocks.OAK_COUNTER),
+    DESKS(() -> ModBlocks.OAK_DESK),
+    DRAWERS(() -> ModBlocks.OAK_DRAWER),
+    FOOTSTOOLS(() -> ModBlocks.OAK_FOOTSTOOL),
+    FOUNTAIN_SPOUTS(() -> ModBlocks.STONE_BRICK_FOUNTAIN_SPOUT),
+    FOUNTAINS(() -> ModBlocks.STONE_BRICK_FOUNTAIN),
     GRANDFATHER_CLOCKS(() -> ModBlocks.OAK_GRANDFATHER_CLOCK),
-    WALL_MIRRORS(() -> ModBlocks.OAK_WALL_MIRROR),
+    LAMPS(() -> ModBlocks.OAK_LAMP),
     MIRROR_STANDS(() -> ModBlocks.OAK_MIRROR_STAND),
-    EXTRAS(() -> ModBlocks.TELESCOPE);
+    SINK_COUNTERS(() -> ModBlocks.OAK_SINK_COUNTER),
+    SINKS(() -> ModBlocks.STONE_BRICK_SINK),
+    SOFAS(() -> ModBlocks.OAK_SOFA),
+    STORAGE_COUNTERS(() -> ModBlocks.OAK_STORAGE_COUNTER),
+    STUMP_CHAIRS(() -> ModBlocks.STUMP_CHAIR),
+    STUMPS(() -> ModBlocks.OAK_LARGE_STUMP),
+    TABLES(() -> ModBlocks.OAK_TABLE),
+    TELESCOPE(() -> ModBlocks.TELESCOPE),
+    TENTS(() -> ModBlocks.TENT),
+    TOOL_RACKS(() -> ModBlocks.OAK_TOOL_RACK),
+    WALL_CLOCKS(() -> ModBlocks.OAK_WALL_CLOCK),
+    WALL_MIRRORS(() -> ModBlocks.OAK_WALL_MIRROR);
 
     private final Supplier<ItemLike> icon;
 
@@ -78,7 +79,8 @@ public enum CreativeCategory {
         if (ends(path, "_grandfather_clock")) return GRANDFATHER_CLOCKS;
         if (ends(path, "_wall_mirror")) return WALL_MIRRORS;
         if (ends(path, "_mirror_stand")) return MIRROR_STANDS;
-        return EXTRAS;
+        if (ends(path, "telescope")) return TELESCOPE;
+        return TENTS;
     }
 
     private static boolean ends(String path, String... suffixes) {

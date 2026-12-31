@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhome:block/lamp/palm_lamp",
+  "textures": {
+    "all": "cozyhome:block/lamp/palm_lamp_on",
+    "particle": "biomesoplenty:block/palm_planks"
+  }
+}

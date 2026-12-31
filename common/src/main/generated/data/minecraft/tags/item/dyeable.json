@@ -46,6 +46,214 @@
     "cozyhome:cherry_footstool",
     "cozyhome:bamboo_footstool",
     "cozyhome:crimson_footstool",
-    "cozyhome:warped_footstool"
+    "cozyhome:warped_footstool",
+    {
+      "id": "cozyhome:fir_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_lamp",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_footstool",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "cozyhome:restored_old/stump",
+  "textures": {
+    "all": "cozyhome:block/umbran_stump",
+    "particle": "biomesoplenty:block/stripped_umbran_log",
+    "1": "cozyhome:block/umbran_stump"
+  }
+}

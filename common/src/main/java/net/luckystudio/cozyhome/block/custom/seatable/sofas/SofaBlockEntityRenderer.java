@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.sofas;
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelPart;
@@ -45,6 +46,7 @@ public class SofaBlockEntityRenderer implements BlockEntityRenderer<SofaBlockEnt
         map.put(SofaBlock.Type.GLASS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/sofa/glass_sofa.png"));
         map.put(SofaBlock.Type.UNDEAD, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/sofa/undead_sofa.png"));
         map.put(SofaBlock.Type.OMINOUS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/sofa/ominous_sofa_inactive.png"));
+        CompatWoods.TYPES.forEach((wood, type) -> map.put(type, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/sofa/" + wood + "_sofa.png")));
     });
 
     public static Identifier getSofaTexture(SofaBlock.SofaType type) {

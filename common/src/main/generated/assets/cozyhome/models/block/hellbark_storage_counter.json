@@ -1,0 +1,11 @@
+{
+  "parent": "cozyhome:block/counter/counter",
+  "textures": {
+    "back": "cozyhome:block/counter/hellbark_counter_front",
+    "bottom": "cozyhome:block/counter/hellbark_counter_bottom",
+    "front": "cozyhome:block/counter/hellbark_counter_closed",
+    "particle": "cozyhome:block/break/hellbark_furniture",
+    "side": "cozyhome:block/counter/hellbark_counter_side",
+    "top": "cozyhome:block/counter/hellbark_counter_top"
+  }
+}
