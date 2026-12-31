@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhome:block/lamp/redwood_lamp_head",
+  "textures": {
+    "all": "cozyhome:block/lamp/redwood_lamp",
+    "particle": "biomesoplenty:block/redwood_planks"
+  }
+}

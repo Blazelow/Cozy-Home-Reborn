@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.luckystudio.cozyhome.client.CrumblingParts;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -46,6 +47,7 @@ public class ChairBlockEntityRenderer implements BlockEntityRenderer<ChairBlockE
         map.put(ChairBlock.Type.GLASS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/glass_chair.png"));
         map.put(ChairBlock.Type.UNDEAD, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/undead_chair.png"));
         map.put(ChairBlock.Type.OMINOUS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/ominous_chair_inactive.png"));
+        CompatWoods.TYPES.forEach((wood, type) -> map.put(type, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/chair/" + wood + "_chair.png")));
     });
 
     private static final Map<Item, Identifier> CUSHION_TEXTURES = Util.make(Maps.newHashMap(), map -> {

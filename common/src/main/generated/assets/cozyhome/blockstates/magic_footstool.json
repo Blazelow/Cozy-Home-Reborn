@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cozyhome:block/magic_footstool"
+    },
+    "facing=east": {
+      "model": "cozyhome:block/magic_footstool",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cozyhome:block/magic_footstool",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cozyhome:block/magic_footstool",
+      "y": 270
+    }
+  }
+}

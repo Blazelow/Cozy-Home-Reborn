@@ -10,7 +10,8 @@ import java.util.List;
 import java.util.Map;
 
 public class ModFuels {
-    private static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo");
+    private static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo",
+            "fir", "pine", "maple", "redwood", "mahogany", "jacaranda", "palm", "willow", "dead", "magic", "umbran", "hellbark", "empyreal");
     private static final Map<String, Integer> TICKS = Map.ofEntries(
             Map.entry("table", 300),
             Map.entry("bench", 150),

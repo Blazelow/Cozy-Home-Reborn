@@ -18,6 +18,7 @@
     "SodiumWaterMixin",
     "CreativeScreenMixin",
     "GuiGraphicsExtractorMixin",
-    "ClientTextTooltipAccessor"
+    "ClientTextTooltipAccessor",
+    "ClientItemInfoLoaderMixin"
   ]
 }

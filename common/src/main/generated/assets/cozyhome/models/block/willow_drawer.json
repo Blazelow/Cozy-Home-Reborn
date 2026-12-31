@@ -1,0 +1,11 @@
+{
+  "parent": "cozyhome:block/drawer/template_drawer",
+  "textures": {
+    "bottom": "cozyhome:block/drawer/willow_drawer_bottom",
+    "front": "cozyhome:block/drawer/willow_drawer_front",
+    "inner_side": "cozyhome:block/drawer/willow_drawer_side_inner",
+    "particle": "biomesoplenty:block/willow_planks",
+    "side": "cozyhome:block/drawer/willow_drawer_side",
+    "top": "cozyhome:block/drawer/willow_drawer_top"
+  }
+}

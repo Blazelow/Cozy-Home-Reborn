@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "biomesoplenty"
+      ]
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "cozyhome:umbran_stump_chair"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_umbran_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomesoplenty:umbran_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_umbran_log"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "cozyhome:umbran_stump_chair"
+    ]
+  }
+}
