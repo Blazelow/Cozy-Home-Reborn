@@ -1,5 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.seatable.chairs;
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelPart;

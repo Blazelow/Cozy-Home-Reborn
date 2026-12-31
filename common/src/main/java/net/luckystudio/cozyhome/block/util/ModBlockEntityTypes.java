@@ -1,6 +1,6 @@
 package net.luckystudio.cozyhome.block.util;
 import net.minecraft.world.level.block.Block;
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
