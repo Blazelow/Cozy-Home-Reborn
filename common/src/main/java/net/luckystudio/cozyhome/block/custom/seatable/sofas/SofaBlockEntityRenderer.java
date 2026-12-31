@@ -1,6 +1,6 @@
 package net.luckystudio.cozyhome.block.custom.seatable.sofas;
 
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import com.google.common.collect.Maps;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.block.util.ModProperties;

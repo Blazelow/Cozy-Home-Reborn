@@ -1,6 +1,6 @@
 package net.luckystudio.cozyhome.client;
 
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import net.minecraft.world.level.block.Blocks;
 
 import net.luckystudio.cozyhome.block.ModBlocks;

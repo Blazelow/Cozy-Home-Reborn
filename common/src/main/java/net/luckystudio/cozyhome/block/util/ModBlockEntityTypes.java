@@ -1,7 +1,7 @@
 package net.luckystudio.cozyhome.block.util;
 
 import net.minecraft.world.level.block.Block;
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import net.luckystudio.cozyhome.CozyHome;
 import net.luckystudio.cozyhome.block.ModBlocks;
 import net.luckystudio.cozyhome.block.custom.water_holding_blocks.bathtub.BathTubBlockEntity;

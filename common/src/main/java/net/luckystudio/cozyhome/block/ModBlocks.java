@@ -1,6 +1,7 @@
 package net.luckystudio.cozyhome.block;
 
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.biomesoplenty.BiomesOPlentyWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import net.luckystudio.cozyhome.platform.Platform;
 import net.luckystudio.cozyhome.item.custom.CozyBlockItem;
 import net.luckystudio.cozyhome.CozyHome;
@@ -591,7 +592,7 @@ public class ModBlocks {
             .sound(SoundType.COPPER)));
 
     static {
-        if (Platform.isModLoaded(CompatWoods.BIOMES_O_PLENTY)) {
+        if (Platform.isModLoaded(BiomesOPlentyWoods.MOD_ID)) {
             CompatWoods.TYPES.forEach((wood, type) -> {
                 CompatWoods.add("counter", registerBlock(wood + "_counter", createCounterBlock(Blocks.OAK_PLANKS, false, true)));
                 CompatWoods.add("storage_counter", registerBlock(wood + "_storage_counter", createStorageCounterBlock(Blocks.OAK_PLANKS, false, true)));

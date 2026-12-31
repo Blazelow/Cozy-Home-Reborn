@@ -1,6 +1,6 @@
 package net.luckystudio.cozyhome.client;
 
-import net.luckystudio.cozyhome.block.compat.CompatWoods;
+import net.luckystudio.cozyhome.compat.CompatWoods;
 import java.util.function.Supplier;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
