@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.clocks.grandfather_clock;
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -43,6 +44,7 @@ public class GrandfatherClockBlockEntityRenderer implements BlockEntityRenderer<
         map.put(GrandfatherClockBlock.Type.GLASS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/grandfather_clock/glass_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.UNDEAD, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/grandfather_clock/undead_grandfather_clock.png"));
         map.put(GrandfatherClockBlock.Type.OMINOUS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/grandfather_clock/ominous_grandfather_clock_inactive.png"));
+        CompatWoods.TYPES.forEach((wood, type) -> map.put(type, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/grandfather_clock/" + wood + "_grandfather_clock.png")));
     });
 
     // How far does this block render.

@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhome:block/lamp/generic_lamp_base",
+  "textures": {
+    "all": "cozyhome:block/lamp/empyreal_lamp",
+    "particle": "biomesoplenty:block/empyreal_planks"
+  }
+}

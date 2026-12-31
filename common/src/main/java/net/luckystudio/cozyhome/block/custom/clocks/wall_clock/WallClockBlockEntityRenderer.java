@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.block.custom.clocks.wall_clock;
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -38,6 +39,7 @@ public class WallClockBlockEntityRenderer implements BlockEntityRenderer<WallClo
         map.put(WallClockBlock.Type.GLASS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/wall_clock/glass_wall_clock.png"));
         map.put(WallClockBlock.Type.UNDEAD, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/wall_clock/undead_wall_clock.png"));
         map.put(WallClockBlock.Type.OMINOUS, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/wall_clock/ominous_wall_clock_inactive.png"));
+        CompatWoods.TYPES.forEach((wood, type) -> map.put(type, Identifier.fromNamespaceAndPath(CozyHome.MOD_ID, "textures/block/wall_clock/" + wood + "_wall_clock.png")));
     });
 
     // How far does this block render.

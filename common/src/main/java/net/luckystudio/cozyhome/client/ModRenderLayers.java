@@ -1,4 +1,5 @@
 package net.luckystudio.cozyhome.client;
+import net.luckystudio.cozyhome.block.compat.CompatWoods;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
@@ -56,7 +57,7 @@ public class ModRenderLayers {
     }
 
     public static Block[] containsBlocks() {
-        return new Block[]{
+        return CompatWoods.with(new Block[]{
                 ModBlocks.OAK_SINK_COUNTER,
                 ModBlocks.SPRUCE_SINK_COUNTER,
                 ModBlocks.BIRCH_SINK_COUNTER,
@@ -145,11 +146,11 @@ public class ModRenderLayers {
                 ModBlocks.PURPUR_FOUNTAIN,
                 ModBlocks.PURPUR_FOUNTAIN_SPOUT,
                 ModBlocks.FALLING_LIQUID
-        };
+        }, "sink_counter");
     }
 
     public static Block[] dyedBlocks() {
-        return new Block[]{
+        return CompatWoods.with(new Block[]{
                 ModBlocks.TENT,
                 ModBlocks.OAK_FOOTSTOOL,
                 ModBlocks.SPRUCE_FOOTSTOOL,
@@ -188,11 +189,11 @@ public class ModRenderLayers {
                 ModBlocks.GLASS_LAMP,
                 ModBlocks.UNDEAD_LAMP,
                 ModBlocks.OMINOUS_LAMP
-        };
+        }, "footstool", "couch", "lamp");
     }
 
     private static Item[] dyedItems() {
-        return new Item[]{
+        return CompatWoods.items(new Item[]{
                 ModBlocks.TENT.asItem(),
                 ModBlocks.OAK_FOOTSTOOL.asItem(),
                 ModBlocks.SPRUCE_FOOTSTOOL.asItem(),
@@ -232,6 +233,6 @@ public class ModRenderLayers {
                 ModBlocks.GLASS_LAMP.asItem(),
                 ModBlocks.UNDEAD_LAMP.asItem(),
                 ModBlocks.OMINOUS_LAMP.asItem()
-        };
+        }, "footstool", "couch", "lamp");
     }
 }

@@ -13,6 +13,58 @@
     "cozyhome:crimson_table",
     "cozyhome:warped_table",
     "cozyhome:undead_table",
-    "cozyhome:ominous_table"
+    "cozyhome:ominous_table",
+    {
+      "id": "cozyhome:fir_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_table",
+      "required": false
+    }
   ]
 }

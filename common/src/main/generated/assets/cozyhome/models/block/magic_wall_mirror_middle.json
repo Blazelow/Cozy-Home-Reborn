@@ -1,0 +1,8 @@
+{
+  "parent": "cozyhome:block/wall_mirror/wall_mirror_middle",
+  "textures": {
+    "back": "cozyhome:block/shared/magic_board_middle",
+    "front": "cozyhome:block/shared/magic_frame_middle",
+    "particle": "cozyhome:block/mirror/mirror"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "cozyhome:block/counter/counter",
+  "textures": {
+    "back": "cozyhome:block/counter/empyreal_counter_front",
+    "bottom": "cozyhome:block/counter/empyreal_counter_bottom",
+    "front": "cozyhome:block/counter/empyreal_counter_closed",
+    "particle": "cozyhome:block/break/empyreal_furniture",
+    "side": "cozyhome:block/counter/empyreal_counter_side",
+    "top": "cozyhome:block/counter/empyreal_counter_top"
+  }
+}

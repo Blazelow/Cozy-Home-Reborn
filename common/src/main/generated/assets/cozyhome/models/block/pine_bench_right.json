@@ -1,0 +1,10 @@
+{
+  "parent": "cozyhome:restored_old/bench_generic_left",
+  "textures": {
+    "all": "cozyhome:block/bench_pine",
+    "particle": "biomesoplenty:block/pine_planks",
+    "0": "cozyhome:block/bench_pine",
+    "1": "cozyhome:block/bench_pine",
+    "2": "cozyhome:block/bench_pine"
+  }
+}

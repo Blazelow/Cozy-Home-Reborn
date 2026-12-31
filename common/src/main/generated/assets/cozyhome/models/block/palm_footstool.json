@@ -1,0 +1,7 @@
+{
+  "parent": "cozyhome:block/footstool/footstool",
+  "textures": {
+    "0": "cozyhome:block/couch/palm_couch",
+    "particle": "cozyhome:block/couch/palm_couch"
+  }
+}

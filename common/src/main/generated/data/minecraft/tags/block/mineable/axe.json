@@ -197,6 +197,942 @@
     "cozyhome:cherry_footstool",
     "cozyhome:bamboo_footstool",
     "cozyhome:crimson_footstool",
-    "cozyhome:warped_footstool"
+    "cozyhome:warped_footstool",
+    {
+      "id": "cozyhome:fir_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:fir_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:pine_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:maple_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:redwood_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:mahogany_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:jacaranda_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:palm_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:willow_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:dead_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:magic_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:umbran_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:hellbark_footstool",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_storage_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_sink_counter",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_table",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_wall_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_sofa",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_couch",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_desk",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_wall_mirror",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_drawer",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_large_stump",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_tool_rack",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_bench",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_mirror_stand",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_stump_chair",
+      "required": false
+    },
+    {
+      "id": "cozyhome:empyreal_footstool",
+      "required": false
+    }
   ]
 }
